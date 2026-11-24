@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "38662931149",
+    "project_id": "boomers-focusnflow-82bff",
+    "storage_bucket": "boomers-focusnflow-82bff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38662931149:android:5d9a6c90bd6385d9dfdf84",
+        "android_client_info": {
+          "package_name": "com.example.focus_n_flow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBl9z9nIABQl0SPJKiyqojfVR_ja9Zx3cc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

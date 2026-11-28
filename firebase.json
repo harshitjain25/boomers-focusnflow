@@ -1,1 +1,24 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"boomers-focusnflow-82bff","appId":"1:38662931149:android:5d9a6c90bd6385d9dfdf84","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"boomers-focusnflow-82bff","configurations":{"android":"1:38662931149:android:5d9a6c90bd6385d9dfdf84"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "boomers-focusnflow-82bff",
+          "appId": "1:38662931149:android:5d9a6c90bd6385d9dfdf84",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "boomers-focusnflow-82bff",
+          "configurations": {
+            "android": "1:38662931149:android:5d9a6c90bd6385d9dfdf84"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

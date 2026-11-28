@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'screens/profile_screen.dart';
 import 'firebase_options.dart';
 import 'screens/auth_screen.dart';
 import 'services/auth_service.dart';
@@ -72,6 +73,16 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('FocusNFlow'),
         actions: [
+          IconButton(
+            tooltip: 'My profile',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ProfileScreen()),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),

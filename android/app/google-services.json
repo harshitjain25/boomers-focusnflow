@@ -12,7 +12,20 @@
           "package_name": "com.example.focus_n_flow"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "38662931149-6somulcojgmcd64m9fjepovfngac6lhn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.focus_n_flow",
+            "certificate_hash": "3363f8da2390f2c7c2101933b4b7858d9cda9e99"
+          }
+        },
+        {
+          "client_id": "38662931149-j0up75u7kkm4tisfqmtvslcekglginj3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBl9z9nIABQl0SPJKiyqojfVR_ja9Zx3cc"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "38662931149-j0up75u7kkm4tisfqmtvslcekglginj3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

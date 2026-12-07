@@ -1,0 +1,274 @@
+import 'package:flutter/material.dart';
+
+import '../models/study_task.dart';
+import '../services/study_task_service.dart';
+
+class StudyPlannerScreen extends StatefulWidget {
+  const StudyPlannerScreen({super.key, required this.userId});
+
+  final String userId;
+
+  @override
+  State<StudyPlannerScreen> createState() => _StudyPlannerScreenState();
+}
+
+class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
+  late final _service = StudyTaskService(widget.userId);
+  late var _tasks = _service.watchTasks();
+
+  Future<void> _openEditor([StudyTask? task]) async {
+    final draft = await showDialog<_TaskDraft>(
+      context: context,
+      builder: (_) => _TaskEditor(task: task),
+    );
+    if (draft == null || !mounted) return;
+
+    await _write(
+      () => _service.saveTask(
+        taskId: task?.id,
+        title: draft.title,
+        dueAt: draft.dueAt,
+        durationMinutes: draft.durationMinutes,
+      ),
+    );
+  }
+
+  Future<void> _write(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not save the task. Try again.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Row(
+            children: [
+              Expanded(child: Text('Study Planner', style: text.titleLarge)),
+              FilledButton.icon(
+                onPressed: _openEditor,
+                icon: const Icon(Icons.add),
+                label: const Text('Add task'),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: StreamBuilder<List<StudyTask>>(
+            stream: _tasks,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('Could not load your tasks.'),
+                      TextButton(
+                        onPressed: () {
+                          setState(() => _tasks = _service.watchTasks());
+                        },
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              final tasks = snapshot.data;
+              if (tasks == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (tasks.isEmpty) {
+                return const Center(
+                  child: Text('You have no study tasks yet.'),
+                );
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  final task = tasks[index];
+                  return Card(
+                    child: ListTile(
+                      leading: Checkbox(
+                        value: task.completed,
+                        semanticLabel: 'Complete ${task.title}',
+                        onChanged: (value) => _write(
+                          () => _service.setCompleted(task.id, value!),
+                        ),
+                      ),
+                      title: Text(task.title),
+                      subtitle: Text(
+                        '${_formatDueAt(context, task.dueAt)}'
+                        ' · ${task.durationMinutes} min',
+                      ),
+                      trailing: IconButton(
+                        tooltip: 'Edit ${task.title}',
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: () => _openEditor(task),
+                      ),
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+typedef _TaskDraft = ({String title, DateTime dueAt, int durationMinutes});
+
+class _TaskEditor extends StatefulWidget {
+  const _TaskEditor({this.task});
+
+  final StudyTask? task;
+
+  @override
+  State<_TaskEditor> createState() => _TaskEditorState();
+}
+
+class _TaskEditorState extends State<_TaskEditor> {
+  final _formKey = GlobalKey<FormState>();
+  late final _title = TextEditingController(text: widget.task?.title);
+  late final _duration = TextEditingController(
+    text: widget.task?.durationMinutes.toString(),
+  );
+  late DateTime? _dueAt = widget.task?.dueAt;
+  bool _showMissingDeadline = false;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _duration.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDeadline() async {
+    final now = DateTime.now();
+    final initial = _dueAt ?? now;
+    final firstYear = initial.year < now.year ? initial.year : now.year;
+    final lastYear = initial.year > now.year ? initial.year : now.year;
+    final date = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(firstYear),
+      lastDate: DateTime(lastYear + 10, 12, 31),
+    );
+    if (date == null || !mounted) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(initial),
+    );
+    if (time == null || !mounted) return;
+
+    setState(() {
+      _dueAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
+      _showMissingDeadline = false;
+    });
+  }
+
+  void _save() {
+    final valid = _formKey.currentState!.validate();
+    final dueAt = _dueAt;
+    if (dueAt == null) {
+      setState(() => _showMissingDeadline = true);
+      return;
+    }
+    if (!valid) return;
+
+    Navigator.pop<_TaskDraft>(context, (
+      title: _title.text.trim(),
+      dueAt: dueAt,
+      durationMinutes: int.parse(_duration.text.trim(), radix: 10),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dueAt = _dueAt;
+    return AlertDialog(
+      title: Text(widget.task == null ? 'Add task' : 'Edit task'),
+      scrollable: true,
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: _title,
+              decoration: const InputDecoration(labelText: 'Task title'),
+              validator: (value) {
+                return value == null || value.trim().isEmpty
+                    ? 'Enter a task title.'
+                    : null;
+              },
+            ),
+            TextFormField(
+              controller: _duration,
+              decoration: const InputDecoration(
+                labelText: 'Duration (minutes)',
+              ),
+              keyboardType: TextInputType.number,
+              validator: (value) {
+                final minutes = int.tryParse(value?.trim() ?? '', radix: 10);
+                return minutes == null || minutes < 1
+                    ? 'Enter a positive whole number.'
+                    : null;
+              },
+            ),
+            const SizedBox(height: 12),
+            TextButton.icon(
+              onPressed: _pickDeadline,
+              icon: const Icon(Icons.event_outlined),
+              label: Text(
+                dueAt == null
+                    ? 'Choose due date and time'
+                    : _formatDueAt(context, dueAt),
+              ),
+            ),
+            if (_showMissingDeadline)
+              Text(
+                'Choose a due date and time.',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(onPressed: _save, child: const Text('Save')),
+      ],
+    );
+  }
+}
+
+String _formatDueAt(BuildContext context, DateTime dueAt) {
+  final localizations = MaterialLocalizations.of(context);
+  final date = localizations.formatMediumDate(dueAt);
+  final time = TimeOfDay.fromDateTime(dueAt).format(context);
+  return '$date at $time';
+}

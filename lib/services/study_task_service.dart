@@ -15,7 +15,18 @@ class StudyTaskService {
     return _tasks
         .orderBy('dueAt')
         .snapshots()
-        .map((snapshot) => snapshot.docs.map(StudyTask.fromSnapshot).toList());
+        .map((snapshot) => snapshot.docs.map(_readTask).toList());
+  }
+
+  StudyTask _readTask(QueryDocumentSnapshot<Map<String, dynamic>> snapshot) {
+    final data = snapshot.data();
+    return StudyTask(
+      id: snapshot.id,
+      title: data['title'] as String,
+      dueAt: (data['dueAt'] as Timestamp).toDate(),
+      durationMinutes: data['durationMinutes'] as int,
+      completed: data['completed'] as bool,
+    );
   }
 
   Future<void> saveTask({

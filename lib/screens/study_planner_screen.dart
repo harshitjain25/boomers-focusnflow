@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/study_task.dart';
+import '../services/earliest_deadline_scheduler.dart';
+import '../services/profile_service.dart';
 import '../services/study_task_service.dart';
 
 class StudyPlannerScreen extends StatefulWidget {
@@ -15,6 +17,77 @@ class StudyPlannerScreen extends StatefulWidget {
 class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
   late final _service = StudyTaskService(widget.userId);
   late var _tasks = _service.watchTasks();
+  bool _generatingSchedule = false;
+
+  Future<void> _generateSchedule(List<StudyTask> tasks) async {
+    setState(() => _generatingSchedule = true);
+    try {
+      final profile = await ProfileService().getProfile();
+      if (!mounted) return;
+
+      final availability = profile?.availability ?? [];
+      if (availability.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Add your study availability in My profile first.'),
+          ),
+        );
+        return;
+      }
+
+      final schedule = scheduleByEarliestDeadline(
+        tasks: tasks,
+        availability: availability,
+        now: DateTime.now(),
+      );
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Earliest-deadline schedule'),
+          scrollable: true,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Today and the next six days'),
+              const SizedBox(height: 12),
+              Text('Scheduled tasks: ${schedule.blocks.length}'),
+              for (final block in schedule.blocks)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    '${block.task.title}\n'
+                    '${_formatDueAt(context, block.start)} to '
+                    '${_formatDueAt(context, block.end)}',
+                  ),
+                ),
+              if (schedule.unscheduled.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text('Unscheduled tasks: ${schedule.unscheduled.length}'),
+                for (final task in schedule.unscheduled)
+                  Text('${task.title} · ${task.durationMinutes} min'),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not generate your schedule. Try again.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _generatingSchedule = false);
+    }
+  }
 
   Future<void> _openEditor([StudyTask? task]) async {
     final draft = await showDialog<_TaskDraft>(
@@ -95,9 +168,28 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
 
               return ListView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                itemCount: tasks.length,
+                itemCount: tasks.length + 1,
                 itemBuilder: (context, index) {
-                  final task = tasks[index];
+                  if (index == 0) {
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        onPressed:
+                            _generatingSchedule ||
+                                tasks.every((task) => task.completed)
+                            ? null
+                            : () => _generateSchedule(tasks),
+                        icon: const Icon(Icons.event_available_outlined),
+                        label: Text(
+                          _generatingSchedule
+                              ? 'Generating schedule…'
+                              : 'Generate schedule',
+                        ),
+                      ),
+                    );
+                  }
+
+                  final task = tasks[index - 1];
                   return Card(
                     child: ListTile(
                       leading: Checkbox(

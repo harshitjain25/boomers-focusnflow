@@ -1,0 +1,86 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_n_flow/models/study_task.dart';
+import 'package:focus_n_flow/models/user_profile.dart';
+import 'package:focus_n_flow/services/earliest_deadline_scheduler.dart';
+
+void main() {
+  final monday = DateTime(2026, 12, 7, 16);
+  const fourToFive = StudyWindow(
+    weekday: DateTime.monday,
+    startMinute: 960,
+    endMinute: 1020,
+  );
+
+  StudyTask task(
+    String id,
+    DateTime dueAt,
+    int duration, {
+    bool completed = false,
+  }) {
+    return StudyTask(
+      id: id,
+      title: id,
+      dueAt: dueAt,
+      durationMinutes: duration,
+      completed: completed,
+    );
+  }
+
+  test('gives the only exact-fit slot to the earliest deadline', () {
+    final early = task('early', monday.add(const Duration(hours: 1)), 60);
+    final later = task('later', monday.add(const Duration(hours: 2)), 60);
+    final schedule = scheduleByEarliestDeadline(
+      tasks: [later, early],
+      availability: [fourToFive],
+      now: monday,
+    );
+
+    expect(schedule.blocks.single.task, early);
+    expect(schedule.blocks.single.start, monday);
+    expect(schedule.blocks.single.end, early.dueAt);
+    expect(schedule.unscheduled, [later]);
+  });
+
+  test('merges overlapping availability without double-booking it', () {
+    const overlapping = StudyWindow(
+      weekday: DateTime.monday,
+      startMinute: 990,
+      endMinute: 1050,
+    );
+    final deadline = monday.add(const Duration(hours: 2));
+    final first = task('a', deadline, 60);
+    final second = task('b', deadline, 30);
+    final third = task('c', deadline, 30);
+    final schedule = scheduleByEarliestDeadline(
+      tasks: [third, second, first],
+      availability: [overlapping, fourToFive],
+      now: monday,
+    );
+
+    expect(schedule.blocks.map((block) => block.task), [first, second]);
+    expect(schedule.blocks.first.end, schedule.blocks.last.start);
+    expect(schedule.blocks.last.end, monday.add(const Duration(minutes: 90)));
+    expect(schedule.unscheduled, [third]);
+  });
+
+  test('skips finished tasks and cannot schedule before now or after due', () {
+    final now = monday.add(const Duration(minutes: 15, seconds: 10));
+    final deadline = monday.add(const Duration(minutes: 45));
+    final tooLong = task('too long', deadline, 30);
+    final fits = task('fits', deadline, 29);
+    final done = task('done', deadline, 29, completed: true);
+    final schedule = scheduleByEarliestDeadline(
+      tasks: [tooLong, fits, done],
+      availability: [fourToFive],
+      now: now,
+    );
+
+    expect(schedule.blocks.single.task, fits);
+    expect(
+      schedule.blocks.single.start,
+      monday.add(const Duration(minutes: 16)),
+    );
+    expect(schedule.blocks.single.end, deadline);
+    expect(schedule.unscheduled, [tooLong]);
+  });
+}

@@ -5,6 +5,7 @@ import '../models/user_profile.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 import 'profile_screen.dart';
+import 'study_planner_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.user});
@@ -257,7 +258,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final pages = [
       _dashboard(),
-      _pendingFeature('Study Planner', Icons.checklist),
+      StudyPlannerScreen(
+        key: ValueKey(widget.user.uid),
+        userId: widget.user.uid,
+      ),
       _pendingFeature('Study Rooms', Icons.meeting_room_outlined),
       _pendingFeature('Study Groups', Icons.groups_outlined),
     ];

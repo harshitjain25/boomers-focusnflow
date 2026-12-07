@@ -6,6 +6,11 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, create, update: if request.auth != null
         && request.auth.uid == userId;
+
+      match /tasks/{taskId} {
+        allow read, create, update: if request.auth != null
+          && request.auth.uid == userId;
+      }
     }
 
   }

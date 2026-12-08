@@ -24,7 +24,7 @@ class StudyTaskService {
       id: snapshot.id,
       title: data['title'] as String,
       dueAt: (data['dueAt'] as Timestamp).toDate(),
-      durationMinutes: data['durationMinutes'] as int,
+      durationMinutes: data['durationMinutes'] as int? ?? 0,
       completed: data['completed'] as bool,
     );
   }

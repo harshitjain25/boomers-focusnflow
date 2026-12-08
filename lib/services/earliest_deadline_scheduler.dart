@@ -16,10 +16,19 @@ StudySchedule scheduleByEarliestDeadline({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,
   required DateTime now,
+  bool prioritizeBySlack = false,
 }) {
   final free = _nextSevenDays(availability, now.toLocal());
   final pending = tasks.where((task) => !task.completed).toList()
     ..sort((first, second) {
+      if (prioritizeBySlack) {
+        final firstSlack =
+            first.dueAt.difference(now).inMinutes - first.durationMinutes;
+        final secondSlack =
+            second.dueAt.difference(now).inMinutes - second.durationMinutes;
+        final bySlack = firstSlack.compareTo(secondSlack);
+        if (bySlack != 0) return bySlack;
+      }
       final byDeadline = first.dueAt.compareTo(second.dueAt);
       return byDeadline == 0 ? first.id.compareTo(second.id) : byDeadline;
     });

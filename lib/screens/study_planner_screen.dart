@@ -21,6 +21,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
 
   Future<void> _generateSchedule(List<StudyTask> tasks) async {
     setState(() => _generatingSchedule = true);
+
     try {
       final profile = await ProfileService().getProfile();
       if (!mounted) return;
@@ -35,47 +36,78 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         return;
       }
 
-      final schedule = scheduleByEarliestDeadline(
+      final now = DateTime.now();
+      final baseline = scheduleByEarliestDeadline(
         tasks: tasks,
         availability: availability,
-        now: DateTime.now(),
+        now: now,
       );
+      final needsEstimate = tasks.any(
+        (task) => !task.completed && task.durationMinutes <= 0,
+      );
+      final slack = needsEstimate
+          ? null
+          : scheduleByEarliestDeadline(
+              tasks: tasks,
+              availability: availability,
+              now: now,
+              prioritizeBySlack: true,
+            );
+
       await showDialog<void>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Earliest-deadline schedule'),
-          scrollable: true,
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Today and the next six days'),
-              const SizedBox(height: 12),
-              Text('Scheduled tasks: ${schedule.blocks.length}'),
+        builder: (dialogContext) {
+          String summarize(StudySchedule schedule) {
+            final scheduled = schedule.blocks.length;
+            final total = scheduled + schedule.unscheduled.length;
+            final percent = total == 0 ? 0 : (100 * scheduled / total).round();
+            final minutes = schedule.unscheduled
+                .where((task) => task.durationMinutes > 0)
+                .fold<int>(0, (sum, task) => sum + task.durationMinutes);
+
+            return [
+              'Scheduled by deadline: $scheduled of $total ($percent%)',
+              'Unscheduled work: $minutes min',
               for (final block in schedule.blocks)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    '${block.task.title}\n'
-                    '${_formatDueAt(context, block.start)} to '
-                    '${_formatDueAt(context, block.end)}',
-                  ),
-                ),
-              if (schedule.unscheduled.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text('Unscheduled tasks: ${schedule.unscheduled.length}'),
-                for (final task in schedule.unscheduled)
-                  Text('${task.title} · ${task.durationMinutes} min'),
+                '${block.task.title}\n'
+                    '${_formatDueAt(dialogContext, block.start)} to '
+                    '${_formatDueAt(dialogContext, block.end)}',
+              if (schedule.unscheduled.isNotEmpty) 'Unscheduled tasks',
+              for (final task in schedule.unscheduled) '• ${task.title}',
+            ].join('\n');
+          }
+
+          return AlertDialog(
+            title: const Text('Compare study schedules'),
+            scrollable: true,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Today and the next six days'),
+                const SizedBox(height: 12),
+                const Text('Earliest deadline'),
+                Text(summarize(baseline)),
+                const Divider(height: 24),
+                if (slack == null)
+                  const Text(
+                    'Add a positive time estimate to each unfinished task '
+                    'to compare schedules.',
+                  )
+                else ...[
+                  const Text('Slack priority'),
+                  Text(summarize(slack)),
+                ],
               ],
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
             ),
-          ],
-        ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
       );
     } catch (_) {
       if (!mounted) return;

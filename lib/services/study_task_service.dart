@@ -26,6 +26,9 @@ class StudyTaskService {
       dueAt: (data['dueAt'] as Timestamp).toDate(),
       durationMinutes: data['durationMinutes'] as int? ?? 0,
       completed: data['completed'] as bool,
+      prerequisiteIds: (data['prerequisiteIds'] as List<dynamic>? ?? const [])
+          .whereType<String>()
+          .toList(),
     );
   }
 
@@ -34,11 +37,13 @@ class StudyTaskService {
     required String title,
     required DateTime dueAt,
     required int durationMinutes,
+    required List<String> prerequisiteIds,
   }) async {
     final data = {
       'title': title,
       'dueAt': Timestamp.fromDate(dueAt),
       'durationMinutes': durationMinutes,
+      'prerequisiteIds': prerequisiteIds,
     };
 
     if (taskId == null) {

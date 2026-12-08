@@ -5,6 +5,7 @@ class StudyTask {
     required this.dueAt,
     required this.durationMinutes,
     required this.completed,
+    this.prerequisiteIds = const [],
   });
 
   final String id;
@@ -12,4 +13,5 @@ class StudyTask {
   final DateTime dueAt;
   final int durationMinutes;
   final bool completed;
+  final List<String> prerequisiteIds;
 }

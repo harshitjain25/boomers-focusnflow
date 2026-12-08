@@ -122,9 +122,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
   }
 
   Future<void> _openEditor([StudyTask? task]) async {
+    final taskOptions = _service.watchTasks();
     final draft = await showDialog<_TaskDraft>(
       context: context,
-      builder: (_) => _TaskEditor(task: task),
+      builder: (_) => _TaskEditor(task: task, taskOptions: taskOptions),
     );
     if (draft == null || !mounted) return;
 
@@ -134,6 +135,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         title: draft.title,
         dueAt: draft.dueAt,
         durationMinutes: draft.durationMinutes,
+        prerequisiteIds: draft.prerequisiteIds,
       ),
     );
   }
@@ -253,12 +255,18 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
   }
 }
 
-typedef _TaskDraft = ({String title, DateTime dueAt, int durationMinutes});
+typedef _TaskDraft = ({
+  String title,
+  DateTime dueAt,
+  int durationMinutes,
+  List<String> prerequisiteIds,
+});
 
 class _TaskEditor extends StatefulWidget {
-  const _TaskEditor({this.task});
+  const _TaskEditor({this.task, required this.taskOptions});
 
   final StudyTask? task;
+  final Stream<List<StudyTask>> taskOptions;
 
   @override
   State<_TaskEditor> createState() => _TaskEditorState();
@@ -270,6 +278,7 @@ class _TaskEditorState extends State<_TaskEditor> {
   late final _duration = TextEditingController(
     text: widget.task?.durationMinutes.toString(),
   );
+  late final _prerequisiteIds = <String>{...?widget.task?.prerequisiteIds};
   late DateTime? _dueAt = widget.task?.dueAt;
   bool _showMissingDeadline = false;
 
@@ -324,6 +333,7 @@ class _TaskEditorState extends State<_TaskEditor> {
       title: _title.text.trim(),
       dueAt: dueAt,
       durationMinutes: int.parse(_duration.text.trim(), radix: 10),
+      prerequisiteIds: _prerequisiteIds.toList(),
     ));
   }
 
@@ -376,6 +386,50 @@ class _TaskEditorState extends State<_TaskEditor> {
                 'Choose a due date and time.',
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
+            const SizedBox(height: 16),
+            const Text('Prerequisites (optional)'),
+            StreamBuilder<List<StudyTask>>(
+              stream: widget.taskOptions,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return const Text('Could not load prerequisite options.');
+                }
+
+                final tasks = snapshot.data;
+                if (tasks == null) {
+                  return const LinearProgressIndicator();
+                }
+
+                final options = tasks
+                    .where((task) => task.id != widget.task?.id)
+                    .toList();
+                if (options.isEmpty) {
+                  return const Text(
+                    'Add another task to use as a prerequisite.',
+                  );
+                }
+
+                return Column(
+                  children: [
+                    for (final option in options)
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(option.title),
+                        value: _prerequisiteIds.contains(option.id),
+                        onChanged: (selected) {
+                          setState(() {
+                            if (selected == true) {
+                              _prerequisiteIds.add(option.id);
+                            } else {
+                              _prerequisiteIds.remove(option.id);
+                            }
+                          });
+                        },
+                      ),
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),

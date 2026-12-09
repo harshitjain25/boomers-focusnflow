@@ -17,7 +17,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   final _service = ProfileService();
   final _availability = <StudyWindow>[];
-
+final _classBlocks = <StudyWindow>[];
   bool _allowGroupContact = false;
   bool _loading = true;
   bool _saving = false;
@@ -56,6 +56,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _availability
           ..clear()
           ..addAll(profile.availability);
+          _classBlocks..clear()..addAll(profile.classBlocks);
         _allowGroupContact = profile.allowGroupContact;
       } else {
         _nameController.text =
@@ -81,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
   }
 
-  Future<void> _addAvailability() async {
+  Future<void> _addTimeWindow(List<StudyWindow> windows) async {
     final weekday = await showDialog<int>(
       context: context,
       builder: (context) => SimpleDialog(
@@ -120,21 +121,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return;
     }
 
-    final overlaps = _availability.any(
-      (window) =>
+final overlaps = windows.any(
+        (window) =>
           window.weekday == weekday &&
           startMinute < window.endMinute &&
           endMinute > window.startMinute,
     );
 
     if (overlaps) {
-      _showMessage('This time overlaps an existing study window.');
-      return;
+_showMessage('This time overlaps another entry in this section.');      return;
     }
 
     setState(() {
-      _availability.add(
-        StudyWindow(
+windows.add(
+          StudyWindow(
           weekday: weekday,
           startMinute: startMinute,
           endMinute: endMinute,
@@ -142,7 +142,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
       );
     });
   }
-
+  Widget _timeSection({
+    required String title,
+    required String addLabel,
+    required String emptyMessage,
+    required List<StudyWindow> windows,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleLarge),
+        if (windows.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Text(emptyMessage),
+          ),
+        for (final entry in windows.asMap().entries)
+          Card(
+            child: ListTile(
+              title: Text(_days[entry.value.weekday - 1]),
+              subtitle: Text(
+                '${_formatTime(entry.value.startMinute)} to '
+                '${_formatTime(entry.value.endMinute)}',
+              ),
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _saving
+                    ? null
+                    : () => setState(() => windows.removeAt(entry.key)),
+              ),
+            ),
+          ),
+        OutlinedButton.icon(
+          onPressed: _saving ? null : () => _addTimeWindow(windows),
+          icon: const Icon(Icons.add),
+          label: Text(addLabel),
+        ),
+      ],
+    );
+  }
   Future<void> _saveProfile() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -170,6 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           courseIds: courses,
           allowGroupContact: _allowGroupContact,
           availability: List.of(_availability),
+          classBlocks: List.of(_classBlocks),
         ),
       );
 
@@ -256,45 +295,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 const SizedBox(height: 20),
 
-                Text(
-                  'Study availability',
-                  style: Theme.of(context).textTheme.titleLarge,
+                _timeSection(
+                  title: 'Study availability',
+                  addLabel: 'Add study time',
+                  emptyMessage: 'No study availability added yet.',
+                  windows: _availability,
                 ),
-
-                if (_availability.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text('No study availability added yet.'),
-                  ),
-
-                ..._availability.asMap().entries.map((entry) {
-                  final window = entry.value;
-
-                  return Card(
-                    child: ListTile(
-                      title: Text(_days[window.weekday - 1]),
-                      subtitle: Text(
-                        '${_formatTime(window.startMinute)} to '
-                        '${_formatTime(window.endMinute)}',
-                      ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: _saving
-                            ? null
-                            : () {
-                                setState(() {
-                                  _availability.removeAt(entry.key);
-                                });
-                              },
-                      ),
-                    ),
-                  );
-                }),
-
-                OutlinedButton.icon(
-                  onPressed: _saving ? null : _addAvailability,
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add study time'),
+                const SizedBox(height: 20),
+                _timeSection(
+                  title: 'Class times',
+                  addLabel: 'Add class time',
+                  emptyMessage: 'No class times added yet.',
+                  windows: _classBlocks,
                 ),
 
                 const SizedBox(height: 24),

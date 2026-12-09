@@ -110,7 +110,7 @@ functions/.secrets.local
 
 # Node.js
 node_modules/
-
+s
 # Temporary files
 *.tmp
 *.bak

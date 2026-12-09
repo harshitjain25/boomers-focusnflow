@@ -59,6 +59,11 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         now: now,
         respectPrerequisites: true,
       );
+      final boundedSearch = scheduleWithBoundedSearch(
+        tasks: tasks,
+        availability: availability,
+        now: now,
+      );
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -107,6 +112,14 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 const Divider(height: 24),
                 const Text('Prerequisite-aware'),
                 Text(summarize(prerequisiteAware)),
+                const Divider(height: 24),
+                const Text('Bounded search'),
+                Text(summarize(boundedSearch.schedule)),
+                Text('Runtime: ${boundedSearch.elapsedMicroseconds} µs'),
+                if (boundedSearch.hitLimit)
+                  const Text(
+                    'Search limit reached. Showing the best result found.',
+                  ),
               ],
             ),
             actions: [

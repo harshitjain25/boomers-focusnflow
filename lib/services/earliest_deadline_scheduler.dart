@@ -6,10 +6,15 @@ typedef ScheduledStudyBlock = ({StudyTask task, DateTime start, DateTime end});
 typedef _TimeRange = ({DateTime start, DateTime end});
 
 class StudySchedule {
-  const StudySchedule({required this.blocks, required this.unscheduled});
+  const StudySchedule({
+    required this.blocks,
+    required this.unscheduled,
+    this.unscheduledReasons = const {},
+  });
 
   final List<ScheduledStudyBlock> blocks;
   final List<StudyTask> unscheduled;
+  final Map<String, String> unscheduledReasons;
 }
 
 StudySchedule scheduleByEarliestDeadline({
@@ -17,9 +22,11 @@ StudySchedule scheduleByEarliestDeadline({
   required List<StudyWindow> availability,
   required DateTime now,
   bool prioritizeBySlack = false,
+  bool respectPrerequisites = false,
 }) {
   final free = _nextSevenDays(availability, now.toLocal());
-  final pending = tasks.where((task) => !task.completed).toList()
+  final tasksById = {for (final task in tasks) task.id: task};
+  final remaining = tasksById.values.where((task) => !task.completed).toList()
     ..sort((first, second) {
       if (prioritizeBySlack) {
         final firstSlack =
@@ -29,35 +36,99 @@ StudySchedule scheduleByEarliestDeadline({
         final bySlack = firstSlack.compareTo(secondSlack);
         if (bySlack != 0) return bySlack;
       }
+
       final byDeadline = first.dueAt.compareTo(second.dueAt);
       return byDeadline == 0 ? first.id.compareTo(second.id) : byDeadline;
     });
+
+  final pendingIds = remaining.map((task) => task.id).toSet();
+  final scheduledEnds = <String, DateTime>{};
   final blocks = <ScheduledStudyBlock>[];
   final unscheduled = <StudyTask>[];
+  final reasons = <String, String>{};
 
-  for (final task in pending) {
-    final index = free.indexWhere((window) {
-      final cutoff = window.end.isBefore(task.dueAt) ? window.end : task.dueAt;
-      return task.durationMinutes > 0 &&
-          cutoff.difference(window.start).inMinutes >= task.durationMinutes;
-    });
-    if (index == -1) {
+  while (remaining.isNotEmpty) {
+    final nextIndex = respectPrerequisites
+        ? remaining.indexWhere(
+            (task) => !task.prerequisiteIds.any(pendingIds.contains),
+          )
+        : 0;
+
+    if (nextIndex == -1) {
+      for (final task in remaining) {
+        unscheduled.add(task);
+        reasons[task.id] = 'Circular prerequisite or depends on one';
+      }
+      break;
+    }
+
+    final task = remaining.removeAt(nextIndex);
+    pendingIds.remove(task.id);
+    var earliestStart = now;
+    String? reason;
+
+    if (task.durationMinutes <= 0) {
+      reason = 'Add a positive time estimate';
+    } else if (respectPrerequisites) {
+      for (final prerequisiteId in task.prerequisiteIds) {
+        final prerequisite = tasksById[prerequisiteId];
+        if (prerequisite == null) {
+          reason = 'A prerequisite is missing';
+          break;
+        }
+        if (prerequisite.completed) continue;
+
+        final prerequisiteEnd = scheduledEnds[prerequisiteId];
+        if (prerequisiteEnd == null) {
+          reason = 'Prerequisite could not be scheduled: ${prerequisite.title}';
+          break;
+        }
+        if (prerequisiteEnd.isAfter(earliestStart)) {
+          earliestStart = prerequisiteEnd;
+        }
+      }
+    }
+
+    if (reason != null) {
       unscheduled.add(task);
+      reasons[task.id] = reason;
       continue;
     }
 
-    final window = free[index];
-    final end = window.start.add(Duration(minutes: task.durationMinutes));
-    blocks.add((task: task, start: window.start, end: end));
-    if (end.isAtSameMomentAs(window.end)) {
-      free.removeAt(index);
-    } else {
-      free[index] = (start: end, end: window.end);
+    final windowIndex = free.indexWhere((window) {
+      final start = window.start.isAfter(earliestStart)
+          ? window.start
+          : earliestStart;
+      final cutoff = window.end.isBefore(task.dueAt) ? window.end : task.dueAt;
+      return cutoff.difference(start).inMinutes >= task.durationMinutes;
+    });
+
+    if (windowIndex == -1) {
+      unscheduled.add(task);
+      reasons[task.id] = 'No available slot before the deadline';
+      continue;
     }
+
+    final window = free.removeAt(windowIndex);
+    final start = window.start.isAfter(earliestStart)
+        ? window.start
+        : earliestStart;
+    final end = start.add(Duration(minutes: task.durationMinutes));
+    blocks.add((task: task, start: start, end: end));
+    scheduledEnds[task.id] = end;
+
+    free.insertAll(windowIndex, [
+      if (window.start.isBefore(start)) (start: window.start, end: start),
+      if (end.isBefore(window.end)) (start: end, end: window.end),
+    ]);
   }
 
   blocks.sort((first, second) => first.start.compareTo(second.start));
-  return StudySchedule(blocks: blocks, unscheduled: unscheduled);
+  return StudySchedule(
+    blocks: blocks,
+    unscheduled: unscheduled,
+    unscheduledReasons: reasons,
+  );
 }
 
 List<_TimeRange> _nextSevenDays(List<StudyWindow> availability, DateTime now) {

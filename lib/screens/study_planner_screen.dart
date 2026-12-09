@@ -26,11 +26,13 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       final profile = await ProfileService().getProfile();
       if (!mounted) return;
 
-      final availability = profile?.availability ?? [];
+      final availability = profile?.schedulingAvailability ?? [];
       if (availability.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Add your study availability in My profile first.'),
+            content: Text(
+              'Add study availability outside your class times in My Profile.',
+            ),
           ),
         );
         return;

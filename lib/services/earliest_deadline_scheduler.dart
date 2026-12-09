@@ -173,3 +173,131 @@ List<_TimeRange> _nextSevenDays(List<StudyWindow> availability, DateTime now) {
 DateTime _atMinute(DateTime day, int minute) {
   return DateTime(day.year, day.month, day.day, minute ~/ 60, minute % 60);
 }
+
+({StudySchedule schedule, bool hitLimit, int elapsedMicroseconds})
+scheduleWithBoundedSearch({
+  required Iterable<StudyTask> tasks,
+  required List<StudyWindow> availability,
+  required DateTime now,
+}) {
+  final stopwatch = Stopwatch()..start();
+  const maxStates = 10000;
+  const maxDepth = 64;
+
+  final allTasks = tasks.toList();
+  final pending = allTasks.where((task) => !task.completed).toList()
+    ..sort((first, second) {
+      final byDeadline = first.dueAt.compareTo(second.dueAt);
+      return byDeadline == 0 ? first.id.compareTo(second.id) : byDeadline;
+    });
+  final completedIds = allTasks
+      .where((task) => task.completed)
+      .map((task) => task.id)
+      .toSet();
+  final windows = _nextSevenDays(availability, now.toLocal());
+
+  final initialSchedule = scheduleByEarliestDeadline(
+    tasks: allTasks,
+    availability: availability,
+    now: now,
+    respectPrerequisites: true,
+  );
+
+  var bestBlocks = initialSchedule.blocks;
+  var bestMinutes = bestBlocks.fold<int>(
+    0,
+    (sum, block) => sum + block.task.durationMinutes,
+  );
+  final current = <ScheduledStudyBlock>[];
+  final scheduledIds = <String>{};
+  var states = 0;
+  var hitLimit = false;
+
+  void search(DateTime nextStart, int scheduledMinutes) {
+    if (states >= maxStates) {
+      hitLimit = true;
+      return;
+    }
+    states++;
+
+    if (current.length > bestBlocks.length ||
+        (current.length == bestBlocks.length &&
+            scheduledMinutes > bestMinutes)) {
+      bestBlocks = List.of(current);
+      bestMinutes = scheduledMinutes;
+    }
+
+    if (bestBlocks.length == pending.length) return;
+    if (current.length >= maxDepth) {
+      hitLimit = true;
+      return;
+    }
+
+    for (final task in pending) {
+      if (scheduledIds.contains(task.id) || task.durationMinutes <= 0) {
+        continue;
+      }
+
+      final prerequisitesReady = task.prerequisiteIds.every(
+        (id) => completedIds.contains(id) || scheduledIds.contains(id),
+      );
+      if (!prerequisitesReady) continue;
+
+      for (final window in windows) {
+        final start = window.start.isAfter(nextStart)
+            ? window.start
+            : nextStart;
+        final cutoff = window.end.isBefore(task.dueAt)
+            ? window.end
+            : task.dueAt;
+        if (cutoff.difference(start).inMinutes < task.durationMinutes) {
+          continue;
+        }
+
+        final end = start.add(Duration(minutes: task.durationMinutes));
+        current.add((task: task, start: start, end: end));
+        scheduledIds.add(task.id);
+
+        search(end, scheduledMinutes + task.durationMinutes);
+
+        scheduledIds.remove(task.id);
+        current.removeLast();
+        break;
+      }
+
+      if (bestBlocks.length == pending.length) return;
+      if (states >= maxStates) {
+        hitLimit = true;
+        return;
+      }
+    }
+  }
+
+  search(now, 0);
+
+  var result = initialSchedule;
+  if (!identical(bestBlocks, initialSchedule.blocks)) {
+    final bestIds = bestBlocks.map((block) => block.task.id).toSet();
+    final unscheduled = pending
+        .where((task) => !bestIds.contains(task.id))
+        .toList();
+
+    result = StudySchedule(
+      blocks: bestBlocks,
+      unscheduled: unscheduled,
+      unscheduledReasons: {
+        for (final task in unscheduled)
+          task.id: task.durationMinutes <= 0
+              ? 'Add a positive time estimate'
+              : 'Could not fit in the selected schedule',
+      },
+    );
+  }
+
+  stopwatch.stop();
+  return (
+    schedule: result,
+    hitLimit: hitLimit,
+    elapsedMicroseconds: stopwatch.elapsedMicroseconds,
+  );
+}

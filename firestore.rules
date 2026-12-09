@@ -1,8 +1,10 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // User profiles and personal study tasks.
     match /users/{userId} {
       allow read, create, update: if request.auth != null
         && request.auth.uid == userId;
@@ -13,5 +15,15 @@ service cloud.firestore {
       }
     }
 
+    // Campus study room discovery.
+    match /rooms/{roomId} {
+
+      // Only authenticated students can view rooms.
+      allow read: if request.auth != null;
+
+      // Normal application clients cannot modify
+      // simulated occupancy or room information.
+      allow write: if false;
+    }
   }
 }

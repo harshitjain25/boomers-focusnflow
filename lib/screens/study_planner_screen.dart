@@ -53,7 +53,12 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               now: now,
               prioritizeBySlack: true,
             );
-
+      final prerequisiteAware = scheduleByEarliestDeadline(
+        tasks: tasks,
+        availability: availability,
+        now: now,
+        respectPrerequisites: true,
+      );
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -73,7 +78,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                     '${_formatDueAt(dialogContext, block.start)} to '
                     '${_formatDueAt(dialogContext, block.end)}',
               if (schedule.unscheduled.isNotEmpty) 'Unscheduled tasks',
-              for (final task in schedule.unscheduled) '• ${task.title}',
+              for (final task in schedule.unscheduled)
+                '• ${task.title} (${schedule.unscheduledReasons[task.id]})',
             ].join('\n');
           }
 
@@ -98,6 +104,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   const Text('Slack priority'),
                   Text(summarize(slack)),
                 ],
+                const Divider(height: 24),
+                const Text('Prerequisite-aware'),
+                Text(summarize(prerequisiteAware)),
               ],
             ),
             actions: [

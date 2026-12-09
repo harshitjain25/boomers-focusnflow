@@ -1,4 +1,7 @@
+
+# =====================================
 # Miscellaneous
+# =====================================
 *.class
 *.log
 *.pyc
@@ -18,12 +21,12 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
+# VS Code
 #.vscode/
 
+# =====================================
 # Flutter/Dart/Pub related
+# =====================================
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -33,16 +36,81 @@ migrate_working_dir/
 /build/
 /coverage/
 
-# Symbolication related
+# Symbolication
 app.*.symbols
 
-# Obfuscation related
+# Obfuscation
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android build artifacts
 /android/app/debug
 /android/app/profile
 /android/app/release
 
-# Widget Preview related
+# Widget Preview
 .widget_preview/
+
+# =====================================
+# Private credentials and secrets
+# =====================================
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Android configuration and signing
+key.properties
+local.properties
+
+# Firebase administrative credentials
+service-account.json
+serviceAccountKey.json
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+application_default_credentials.json
+
+# Private directories
+secrets/
+credentials/
+.secret.local
+.secrets.local
+
+# =====================================
+# Firebase local development
+# =====================================
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+storage-debug.log*
+database-debug.log*
+ui-debug.log*
+
+# Emulator-generated data
+firebase-emulator-data/
+emulator-data/
+firebase-export-*/
+
+# Cloud Functions
+functions/node_modules/
+functions/.env*
+!functions/.env.example
+functions/.runtimeconfig.json
+functions/.secret.local
+functions/.secrets.local
+
+# Node.js
+node_modules/
+
+# Temporary files
+*.tmp
+*.bak

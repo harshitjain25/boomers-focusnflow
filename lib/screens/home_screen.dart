@@ -6,6 +6,7 @@ import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 import 'profile_screen.dart';
 import 'study_planner_screen.dart';
+import 'room_discovery_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.user});
@@ -262,7 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
         key: ValueKey(widget.user.uid),
         userId: widget.user.uid,
       ),
-      _pendingFeature('Study Rooms', Icons.meeting_room_outlined),
+      const RoomDiscoveryScreen(),
       _pendingFeature('Study Groups', Icons.groups_outlined),
     ];
 

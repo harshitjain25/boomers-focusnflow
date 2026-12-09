@@ -1,11 +1,65 @@
+
+# =====================================
+# Miscellaneous
+# =====================================
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+#.vscode/
+
+# =====================================
+# Flutter/Dart/Pub related
+# =====================================
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication
+app.*.symbols
+
+# Obfuscation
+app.*.map.json
+
+# Android build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview
+.widget_preview/
+
 # =====================================
 # Private credentials and secrets
 # =====================================
 
+# Environment files
 .env
 .env.*
 !.env.example
 
+# Private keys and certificates
 *.pem
 *.key
 *.p12
@@ -13,9 +67,11 @@
 *.jks
 *.keystore
 
+# Android configuration and signing
 key.properties
 local.properties
 
+# Firebase administrative credentials
 service-account.json
 serviceAccountKey.json
 *service-account*.json
@@ -23,12 +79,15 @@ serviceAccountKey.json
 *firebase-adminsdk*.json
 application_default_credentials.json
 
+# Private directories
 secrets/
 credentials/
 .secret.local
 .secrets.local
 
-# Firebase emulator files
+# =====================================
+# Firebase local development
+# =====================================
 .firebase/
 firebase-debug.log*
 firestore-debug.log*
@@ -36,6 +95,7 @@ storage-debug.log*
 database-debug.log*
 ui-debug.log*
 
+# Emulator-generated data
 firebase-emulator-data/
 emulator-data/
 firebase-export-*/

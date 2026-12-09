@@ -26,11 +26,13 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       final profile = await ProfileService().getProfile();
       if (!mounted) return;
 
-      final availability = profile?.availability ?? [];
+      final availability = profile?.schedulingAvailability ?? [];
       if (availability.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Add your study availability in My profile first.'),
+            content: Text(
+              'Add study availability outside your class times in My Profile.',
+            ),
           ),
         );
         return;
@@ -58,6 +60,11 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         availability: availability,
         now: now,
         respectPrerequisites: true,
+      );
+      final boundedSearch = scheduleWithBoundedSearch(
+        tasks: tasks,
+        availability: availability,
+        now: now,
       );
       await showDialog<void>(
         context: context,
@@ -107,6 +114,14 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 const Divider(height: 24),
                 const Text('Prerequisite-aware'),
                 Text(summarize(prerequisiteAware)),
+                const Divider(height: 24),
+                const Text('Bounded search'),
+                Text(summarize(boundedSearch.schedule)),
+                Text('Runtime: ${boundedSearch.elapsedMicroseconds} µs'),
+                if (boundedSearch.hitLimit)
+                  const Text(
+                    'Search limit reached. Showing the best result found.',
+                  ),
               ],
             ),
             actions: [

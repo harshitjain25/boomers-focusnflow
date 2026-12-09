@@ -25,5 +25,268 @@ service cloud.firestore {
       // simulated occupancy or room information.
       allow write: if false;
     }
+
+// ========================================
+// Course Groups and Membership Management
+// ========================================
+
+function groupSignedIn() {
+  return request.auth != null;
+}
+
+function groupDocPath(groupId) {
+  return /databases/$(database)/documents/groups/$(groupId);
+}
+
+function groupMemberPath(groupId, uid) {
+  return /databases/$(database)/documents/groups/$(groupId)/members/$(uid);
+}
+
+function groupDetailsPath(groupId) {
+  return /databases/$(database)/documents/groups/$(groupId)/private/details;
+}
+
+function groupOperationPath(groupId) {
+  return /databases/$(database)/documents/groups/$(groupId)/membershipOps/current;
+}
+
+function isGroupMember(groupId) {
+  return groupSignedIn()
+    && exists(groupMemberPath(groupId, request.auth.uid));
+}
+
+function isGroupOwner(groupId) {
+  return groupSignedIn()
+    && get(groupMemberPath(
+      groupId, request.auth.uid
+    )).data.role == 'owner';
+}
+
+// Validate the publicly discoverable group summary.
+function validGroupSummary(data) {
+  return data.keys().hasOnly([
+      'courseId',
+      'name',
+      'capacity',
+      'memberCount',
+      'membershipVersion',
+      'createdAt'
+    ])
+    && data.courseId is string
+    && data.courseId.size() > 0
+    && data.name is string
+    && data.name.size() > 0
+    && data.name.size() <= 80
+    && data.capacity is int
+    && data.capacity >= 2
+    && data.capacity <= 20
+    && data.memberCount is int
+    && data.memberCount >= 1
+    && data.memberCount <= data.capacity
+    && data.membershipVersion is int
+    && data.membershipVersion >= 0
+    && data.createdAt is timestamp;
+}
+
+function validGroupMember(data, role) {
+  return data.keys().hasOnly(['role', 'joinedAt'])
+    && data.role == role
+    && data.joinedAt == request.time;
+}
+
+// Validate the initial group creation.
+function validNewGroup(groupId) {
+  let data = request.resource.data;
+
+  return validGroupSummary(data)
+    && data.memberCount == 1
+    && data.membershipVersion == 0
+    && data.createdAt == request.time
+    && exists(
+      /databases/$(database)/documents/courses/$(data.courseId)
+    )
+    && getAfter(
+      groupDetailsPath(groupId)
+    ).data.ownerId == request.auth.uid
+    && getAfter(
+      groupMemberPath(groupId, request.auth.uid)
+    ).data.role == 'owner';
+}
+
+// Ensure the operation, membership record and
+// group count change are linked atomically.
+function validGroupCountChange(groupId) {
+  let before = resource.data;
+  let after = request.resource.data;
+  let operation = getAfter(
+    groupOperationPath(groupId)
+  ).data;
+
+  return validGroupSummary(after)
+    && after.diff(before).affectedKeys().hasOnly([
+      'memberCount',
+      'membershipVersion'
+    ])
+    && after.membershipVersion ==
+      before.membershipVersion + 1
+    && operation.version == after.membershipVersion
+    && operation.targetUid is string
+    && (
+      (
+        operation.action == 'join'
+        && operation.targetUid == request.auth.uid
+        && after.memberCount == before.memberCount + 1
+        && !exists(groupMemberPath(
+          groupId, operation.targetUid
+        ))
+        && existsAfter(groupMemberPath(
+          groupId, operation.targetUid
+        ))
+      )
+      ||
+      (
+        operation.action == 'remove'
+        && (
+          operation.targetUid == request.auth.uid
+          || isGroupOwner(groupId)
+        )
+        && after.memberCount == before.memberCount - 1
+        && get(groupMemberPath(
+          groupId, operation.targetUid
+        )).data.role == 'member'
+        && !existsAfter(groupMemberPath(
+          groupId, operation.targetUid
+        ))
+      )
+    );
+}
+
+// Verify that an individual membership write is
+// accompanied by the correct group version change.
+function linkedMembershipChange(groupId, uid, action) {
+  let before = get(groupDocPath(groupId)).data;
+  let after = getAfter(groupDocPath(groupId)).data;
+  let operation = getAfter(
+    groupOperationPath(groupId)
+  ).data;
+
+  return after.membershipVersion ==
+      before.membershipVersion + 1
+    && operation.version == after.membershipVersion
+    && operation.targetUid == uid
+    && operation.action == action;
+}
+
+// Courses are administered through the Firebase Console.
+match /courses/{courseId} {
+  allow read: if groupSignedIn();
+  allow write: if false;
+}
+
+// Discoverable group summaries.
+match /groups/{groupId} {
+  allow read: if groupSignedIn();
+
+  allow create: if groupSignedIn()
+    && validNewGroup(groupId);
+
+  allow update: if groupSignedIn()
+    && validGroupCountChange(groupId);
+
+  allow delete: if false;
+
+  // Private details are visible to current members only.
+  match /private/{detailId} {
+    allow read: if detailId == 'details'
+      && isGroupMember(groupId);
+
+    allow create: if groupSignedIn()
+      && detailId == 'details'
+      && !exists(groupDocPath(groupId))
+      && existsAfter(groupDocPath(groupId))
+      && request.resource.data.keys().hasOnly([
+        'ownerId', 'description'
+      ])
+      && request.resource.data.ownerId ==
+        request.auth.uid
+      && request.resource.data.description is string
+      && request.resource.data.description.size() <= 500;
+
+    allow update, delete: if false;
+  }
+
+  // Membership documents.
+  match /members/{uid} {
+
+    // A user can inspect their own membership status.
+    // Existing members can inspect other memberships.
+    allow get: if groupSignedIn()
+      && (
+        uid == request.auth.uid
+        || isGroupMember(groupId)
+      );
+
+    allow list: if isGroupMember(groupId);
+
+    allow create: if groupSignedIn()
+      && uid == request.auth.uid
+      && (
+        (
+          // Owner membership during group creation.
+          !exists(groupDocPath(groupId))
+          && existsAfter(groupDocPath(groupId))
+          && validGroupMember(
+            request.resource.data, 'owner'
+          )
+        )
+        ||
+        (
+          // Ordinary membership during a valid join.
+          exists(groupDocPath(groupId))
+          && validGroupMember(
+            request.resource.data, 'member'
+          )
+          && linkedMembershipChange(
+            groupId, uid, 'join'
+          )
+        )
+      );
+
+    allow delete: if groupSignedIn()
+      && resource.data.role == 'member'
+      && (
+        uid == request.auth.uid
+        || isGroupOwner(groupId)
+      )
+      && linkedMembershipChange(
+        groupId, uid, 'remove'
+      );
+
+    // Prevent self-promotion to owner.
+    allow update: if false;
+  }
+
+  // Internal transaction validation record.
+  match /membershipOps/{operationId} {
+    allow read, delete: if false;
+
+    allow create, update: if groupSignedIn()
+      && operationId == 'current'
+      && request.resource.data.keys().hasOnly([
+        'targetUid', 'action', 'version'
+      ])
+      && request.resource.data.targetUid is string
+      && request.resource.data.action in [
+        'join', 'remove'
+      ]
+      && request.resource.data.version is int
+      && exists(groupDocPath(groupId))
+      && request.resource.data.version ==
+        get(groupDocPath(groupId)).data.membershipVersion + 1
+      && request.resource.data.version ==
+        getAfter(groupDocPath(groupId)).data.membershipVersion;
+  }
+}
+
   }
 }

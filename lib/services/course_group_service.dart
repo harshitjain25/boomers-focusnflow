@@ -18,6 +18,9 @@ class GroupActionException implements Exception {
 class CourseGroupService {
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
+  FirebaseFirestore get firestore => _firestore;
+
+  FirebaseAuth get auth => _auth;
 
   CourseGroupService({FirebaseFirestore? firestore, FirebaseAuth? auth})
     : _firestore = firestore ?? FirebaseFirestore.instance,

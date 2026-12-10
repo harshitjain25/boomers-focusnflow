@@ -17,6 +17,31 @@ class StudySchedule {
   final Map<String, String> unscheduledReasons;
 }
 
+int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
+  final dailyMinutes = <DateTime, int>{};
+
+  for (final block in blocks) {
+    var start = block.start.toLocal();
+    final end = block.end.toLocal();
+
+    while (start.isBefore(end)) {
+      final day = DateTime(start.year, start.month, start.day);
+      final nextDay = DateTime(start.year, start.month, start.day + 1);
+      final cutoff = end.isBefore(nextDay) ? end : nextDay;
+
+      dailyMinutes[day] =
+          (dailyMinutes[day] ?? 0) + cutoff.difference(start).inMinutes;
+
+      start = cutoff;
+    }
+  }
+
+  return dailyMinutes.values.fold<int>(
+    0,
+    (maximum, minutes) => minutes > maximum ? minutes : maximum,
+  );
+}
+
 StudySchedule scheduleByEarliestDeadline({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,
@@ -248,6 +273,7 @@ scheduleWithBoundedSearch({
     0,
     (sum, block) => sum + block.task.durationMinutes,
   );
+  var bestDailyLoad = busiestDayMinutes(bestBlocks);
   final current = <ScheduledStudyBlock>[];
   final scheduledIds = <String>{};
   var states = 0;
@@ -260,14 +286,20 @@ scheduleWithBoundedSearch({
     }
     states++;
 
+    final dailyLoad = busiestDayMinutes(current);
+
     if (current.length > bestBlocks.length ||
         (current.length == bestBlocks.length &&
-            scheduledMinutes > bestMinutes)) {
+            scheduledMinutes > bestMinutes) ||
+        (current.length == bestBlocks.length &&
+            scheduledMinutes == bestMinutes &&
+            dailyLoad < bestDailyLoad)) {
       bestBlocks = List.of(current);
       bestMinutes = scheduledMinutes;
+      bestDailyLoad = dailyLoad;
     }
 
-    if (bestBlocks.length == pending.length) return;
+    if (current.length == pending.length) return;
     if (current.length >= maxDepth) {
       hitLimit = true;
       return;
@@ -307,10 +339,13 @@ scheduleWithBoundedSearch({
         );
         scheduledIds.remove(task.id);
         current.removeLast();
-        break;
+
+        if (states >= maxStates) {
+          hitLimit = true;
+          return;
+        }
       }
 
-      if (bestBlocks.length == pending.length) return;
       if (states >= maxStates) {
         hitLimit = true;
         return;

@@ -83,4 +83,37 @@ void main() {
     expect(schedule.blocks.single.end, deadline);
     expect(schedule.unscheduled, [tooLong]);
   });
+
+  test('bounded search balances workload across two days', () {
+    final deadline = DateTime(2026, 12, 8, 17);
+
+    const tuesdayWindow = StudyWindow(
+      weekday: DateTime.tuesday,
+      startMinute: 960,
+      endMinute: 1020,
+    );
+
+    final tasks = [task('a', deadline, 30), task('b', deadline, 30)];
+
+    final availability = [fourToFive, tuesdayWindow];
+
+    final baseline = scheduleByEarliestDeadline(
+      tasks: tasks,
+      availability: availability,
+      now: monday,
+    );
+
+    final balanced = scheduleWithBoundedSearch(
+      tasks: tasks,
+      availability: availability,
+      now: monday,
+    ).schedule;
+
+    expect(baseline.blocks.length, 2);
+    expect(busiestDayMinutes(baseline.blocks), 60);
+
+    expect(balanced.blocks.length, 2);
+    expect(balanced.unscheduled, isEmpty);
+    expect(busiestDayMinutes(balanced.blocks), 30);
+  });
 }

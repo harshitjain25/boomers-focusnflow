@@ -18,8 +18,13 @@ class StudyTaskService {
         .map((snapshot) => snapshot.docs.map(_readTask).toList());
   }
 
+  int _readLevel(dynamic value) {
+    return value is int && value >= 1 && value <= 3 ? value : 2;
+  }
+
   StudyTask _readTask(QueryDocumentSnapshot<Map<String, dynamic>> snapshot) {
     final data = snapshot.data();
+
     return StudyTask(
       id: snapshot.id,
       title: data['title'] as String,
@@ -29,6 +34,8 @@ class StudyTaskService {
       prerequisiteIds: (data['prerequisiteIds'] as List<dynamic>? ?? const [])
           .whereType<String>()
           .toList(),
+      importance: _readLevel(data['importance']),
+      difficulty: _readLevel(data['difficulty']),
     );
   }
 
@@ -38,12 +45,16 @@ class StudyTaskService {
     required DateTime dueAt,
     required int durationMinutes,
     required List<String> prerequisiteIds,
+    required int importance,
+    required int difficulty,
   }) async {
     final data = {
       'title': title,
       'dueAt': Timestamp.fromDate(dueAt),
       'durationMinutes': durationMinutes,
       'prerequisiteIds': prerequisiteIds,
+      'importance': importance,
+      'difficulty': difficulty,
     };
 
     if (taskId == null) {

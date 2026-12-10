@@ -116,4 +116,36 @@ void main() {
     expect(balanced.unscheduled, isEmpty);
     expect(busiestDayMinutes(balanced.blocks), 30);
   });
+  test('bounded search prefers important and difficult tasks', () {
+    final tasks = [
+      StudyTask(
+        id: 'a',
+        title: 'Low priority task',
+        dueAt: monday.add(const Duration(hours: 1)),
+        durationMinutes: 60,
+        completed: false,
+        importance: 1,
+        difficulty: 1,
+      ),
+      StudyTask(
+        id: 'b',
+        title: 'High priority task',
+        dueAt: monday.add(const Duration(hours: 1)),
+        durationMinutes: 60,
+        completed: false,
+        importance: 3,
+        difficulty: 3,
+      ),
+    ];
+
+    final result = scheduleWithBoundedSearch(
+      tasks: tasks,
+      availability: [fourToFive],
+      now: monday,
+    ).schedule;
+
+    expect(result.blocks.length, 1);
+    expect(result.blocks.single.task.id, 'b');
+    expect(result.unscheduled.single.id, 'a');
+  });
 }

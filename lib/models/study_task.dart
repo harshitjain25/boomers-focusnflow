@@ -6,6 +6,8 @@ class StudyTask {
     required this.durationMinutes,
     required this.completed,
     this.prerequisiteIds = const [],
+    this.importance = 2,
+    this.difficulty = 2,
   });
 
   final String id;
@@ -14,4 +16,20 @@ class StudyTask {
   final int durationMinutes;
   final bool completed;
   final List<String> prerequisiteIds;
+  final int importance;
+  final int difficulty;
+
+  int get priorityScore => importance * 3 + difficulty;
+
+  String get importanceLabel => switch (importance) {
+    1 => 'Low',
+    3 => 'High',
+    _ => 'Medium',
+  };
+
+  String get difficultyLabel => switch (difficulty) {
+    1 => 'Easy',
+    3 => 'Hard',
+    _ => 'Medium',
+  };
 }

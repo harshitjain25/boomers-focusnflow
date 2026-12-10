@@ -62,6 +62,87 @@ function isGroupOwner(groupId) {
     )).data.role == 'owner';
 }
 
+
+// ========================================
+// Group Chat Security
+// ========================================
+
+match /groups/{groupId}/messages/{messageId} {
+
+  function validNewMessage(data) {
+    return data.keys().hasAll([
+        'senderId',
+        'text',
+        'createdAt',
+        'clientCreatedAt',
+        'isDeleted',
+        'deletedAt'
+      ])
+      && data.keys().hasOnly([
+        'senderId',
+        'text',
+        'createdAt',
+        'clientCreatedAt',
+        'isDeleted',
+        'deletedAt'
+      ])
+
+      // Sender identity cannot be forged.
+      && data.senderId == request.auth.uid
+
+      // Validate message content.
+      && data.text is string
+      && data.text.size() > 0
+      && data.text.size() <= 1000
+      && !data.text.matches('[[:space:]]*')
+
+      // Require an authoritative server timestamp.
+      && data.createdAt == request.time
+      && data.clientCreatedAt is timestamp
+
+      // A new message cannot begin as deleted.
+      && data.isDeleted == false
+      && data.deletedAt == null;
+  }
+
+  function validMessageDeletion() {
+    return resource.data.senderId ==
+        request.auth.uid
+
+      // Already deleted messages cannot be changed.
+      && resource.data.isDeleted == false
+
+      // Only deletion-related fields may change.
+      && request.resource.data
+        .diff(resource.data)
+        .affectedKeys()
+        .hasOnly([
+          'text',
+          'isDeleted',
+          'deletedAt'
+        ])
+
+      && request.resource.data.text == ''
+      && request.resource.data.isDeleted == true
+      && request.resource.data.deletedAt ==
+        request.time;
+  }
+
+  // Only current members can read messages.
+  allow get, list: if isGroupMember(groupId);
+
+  // Only current members can send messages.
+  allow create: if isGroupMember(groupId)
+    && validNewMessage(request.resource.data);
+
+  // Only the original sender may soft-delete.
+  allow update: if isGroupMember(groupId)
+    && validMessageDeletion();
+
+  // Hard deletion is not permitted.
+  allow delete: if false;
+}
+
 // Validate the publicly discoverable group summary.
 function validGroupSummary(data) {
   return data.keys().hasOnly([

@@ -42,6 +42,38 @@ int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
   );
 }
 
+List<String> deadlineRiskWarnings(StudySchedule schedule, DateTime now) {
+  final warnings = <String>[];
+  final localNow = now.toLocal();
+
+  final horizonEnd = DateTime(localNow.year, localNow.month, localNow.day + 7);
+
+  for (final task in schedule.unscheduled) {
+    if (!task.dueAt.isAfter(now)) {
+      warnings.add('${task.title}: Overdue');
+    } else if (task.durationMinutes <= 0) {
+      warnings.add('${task.title}: Missing duration estimate');
+    } else if (task.dueAt.isAfter(horizonEnd)) {
+      warnings.add('${task.title}: Outside planning horizon');
+    } else {
+      warnings.add('${task.title}: At risk of missing the deadline');
+    }
+  }
+
+  for (final block in schedule.blocks) {
+    final remaining = block.task.dueAt.difference(block.end);
+
+    if (remaining <= const Duration(minutes: 30)) {
+      warnings.add(
+        '${block.task.title}: Tight deadline '
+        '(${remaining.inMinutes} min remaining)',
+      );
+    }
+  }
+
+  return warnings;
+}
+
 StudySchedule scheduleByEarliestDeadline({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,

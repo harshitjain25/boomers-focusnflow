@@ -148,4 +148,55 @@ void main() {
     expect(result.blocks.single.task.id, 'b');
     expect(result.unscheduled.single.id, 'a');
   });
+  test('identifies deadline risk warnings correctly', () {
+    final safe = task('Safe task', monday.add(const Duration(hours: 2)), 30);
+
+    final tight = task('Tight task', monday.add(const Duration(hours: 1)), 30);
+
+    final overdue = task(
+      'Overdue task',
+      monday.subtract(const Duration(hours: 1)),
+      30,
+    );
+
+    final atRisk = task('Risky task', monday.add(const Duration(hours: 1)), 60);
+
+    final future = task('Future task', monday.add(const Duration(days: 8)), 60);
+
+    final missing = task(
+      'Missing estimate',
+      monday.add(const Duration(hours: 3)),
+      0,
+    );
+
+    final schedule = StudySchedule(
+      blocks: [
+        (
+          task: safe,
+          start: monday,
+          end: monday.add(const Duration(minutes: 30)),
+        ),
+        (
+          task: tight,
+          start: monday.add(const Duration(minutes: 30)),
+          end: monday.add(const Duration(hours: 1)),
+        ),
+      ],
+      unscheduled: [overdue, atRisk, future, missing],
+    );
+
+    final warnings = deadlineRiskWarnings(schedule, monday);
+
+    expect(warnings, hasLength(5));
+
+    expect(warnings, contains('Overdue task: Overdue'));
+
+    expect(warnings, contains('Risky task: At risk of missing the deadline'));
+
+    expect(warnings, contains('Future task: Outside planning horizon'));
+
+    expect(warnings, contains('Missing estimate: Missing duration estimate'));
+
+    expect(warnings, contains('Tight task: Tight deadline (0 min remaining)'));
+  });
 }

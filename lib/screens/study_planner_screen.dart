@@ -67,6 +67,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         now: now,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
+      final riskWarnings = deadlineRiskWarnings(boundedSearch.schedule, now);
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -120,6 +121,20 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 const Text('Bounded search'),
                 Text(summarize(boundedSearch.schedule)),
                 Text('Runtime: ${boundedSearch.elapsedMicroseconds} µs'),
+                const Divider(height: 24),
+                Text(
+                  'Deadline risk indicators',
+                  style: Theme.of(dialogContext).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                if (riskWarnings.isEmpty)
+                  const Text('No deadline risks detected in this schedule.')
+                else
+                  for (final warning in riskWarnings)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text('• $warning'),
+                    ),
                 if (boundedSearch.hitLimit)
                   const Text(
                     'Search limit reached. Showing the best result found.',

@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'course_groups_screen.dart';
 import '../models/user_profile.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
@@ -237,24 +238,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _pendingFeature(String title, IconData icon) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 8),
-            const Text('This feature is currently under development.'),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -264,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
         userId: widget.user.uid,
       ),
       const RoomDiscoveryScreen(),
-      _pendingFeature('Study Groups', Icons.groups_outlined),
+      const CourseGroupsScreen(),
     ];
 
     return Scaffold(

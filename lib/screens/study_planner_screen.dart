@@ -65,6 +65,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         tasks: tasks,
         availability: availability,
         now: now,
+        breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       await showDialog<void>(
         context: context,

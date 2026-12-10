@@ -31,6 +31,11 @@ class GroupChatService {
   final FirebaseAuth _auth;
 
   static const int pageSize = 50;
+  String? get currentUserId => _auth.currentUser?.uid;
+
+  Stream<String?> watchAuthUserId() {
+    return _auth.authStateChanges().map((user) => user?.uid);
+  }
 
   GroupChatService({FirebaseFirestore? firestore, FirebaseAuth? auth})
     : _firestore = firestore ?? FirebaseFirestore.instance,
@@ -101,17 +106,16 @@ class GroupChatService {
   // Listen for real-time messages.
   // ---------------------------------------
 
-  Stream<ChatSnapshot> watchMessages(String groupId) {
+  Stream<ChatSnapshot> watchMessages(String groupId, {int limit = pageSize}) {
     final uid = _uid;
+    final safeLimit = limit.clamp(1, 200).toInt();
 
     return _messages(groupId)
         .orderBy('createdAt', descending: true)
         .orderBy(FieldPath.documentId, descending: true)
-        .limit(pageSize)
+        .limit(safeLimit)
         .snapshots(includeMetadataChanges: true)
         .map((snapshot) {
-          // Do not return another user's cached chat
-          // after an authentication change.
           if (_auth.currentUser?.uid != uid) {
             throw const ChatActionException(
               'Your sign-in session has changed.',

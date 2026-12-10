@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models/study_group.dart';
 import '../services/course_group_service.dart';
+import 'group_chat_screen.dart';
 
 class GroupDetailsScreen extends StatefulWidget {
   final String groupId;
@@ -324,7 +325,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
-  Widget _buildPrivateDetails(bool isOwner) {
+  Widget _buildPrivateDetails(bool isOwner, StudyGroup group) {
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
       stream: _detailsStream,
       builder: (context, snapshot) {
@@ -392,25 +393,38 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
             const SizedBox(height: 8),
 
-            // Reserved for the upcoming feature branches.
-            const Card(
+            Card(
               child: Column(
                 children: [
                   ListTile(
-                    leading: Icon(Icons.chat_outlined),
-                    title: Text('Group Chat'),
-                    subtitle: Text('Coming in the next milestone'),
-                    enabled: false,
+                    leading: const Icon(Icons.chat_outlined),
+                    title: const Text('Group Chat'),
+                    subtitle: const Text(
+                      'Send messages and collaborate with members',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: _busy
+                        ? null
+                        : () {
+                            Navigator.of(context).push<void>(
+                              MaterialPageRoute<void>(
+                                builder: (_) => GroupChatScreen(
+                                  groupId: widget.groupId,
+                                  groupName: group.name,
+                                ),
+                              ),
+                            );
+                          },
                   ),
-                  Divider(height: 1),
-                  ListTile(
+                  const Divider(height: 1),
+                  const ListTile(
                     leading: Icon(Icons.event_outlined),
                     title: Text('Study Sessions'),
                     subtitle: Text('Coming in a future milestone'),
                     enabled: false,
                   ),
-                  Divider(height: 1),
-                  ListTile(
+                  const Divider(height: 1),
+                  const ListTile(
                     leading: Icon(Icons.timer_outlined),
                     title: Text('Shared Focus Timer'),
                     subtitle: Text('Integration pending'),
@@ -499,7 +513,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
           return _notice('Invalid membership information.');
         }
 
-        return _buildPrivateDetails(role == 'owner');
+        return _buildPrivateDetails(role == 'owner', group);
       },
     );
   }

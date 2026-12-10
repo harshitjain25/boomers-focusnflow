@@ -1,0 +1,120 @@
+
+rules_version = '2';
+
+service firebase.storage {
+
+  match /b/{bucket}/o {
+
+    // ==========================================
+    // Authentication
+    // ==========================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ==========================================
+    // Group membership verification
+    // ==========================================
+
+    function isGroupMember(groupId) {
+      return signedIn()
+        && firestore.exists(
+          /databases/(default)/documents/groups/$(groupId)/members/$(request.auth.uid)
+        );
+    }
+
+    // ==========================================
+    // File ownership
+    // ==========================================
+
+    function isFileOwner(userId) {
+      return signedIn()
+        && request.auth.uid == userId;
+    }
+
+    // ==========================================
+    // Image validation
+    // ==========================================
+
+    function isValidImage() {
+      return request.resource.size > 0
+
+        // Maximum allowed size: 5 MiB.
+        && request.resource.size <= 5 * 1024 * 1024
+
+        // Only JPEG and PNG images.
+        && (
+          request.resource.contentType == 'image/jpeg'
+          || request.resource.contentType == 'image/png'
+        );
+    }
+
+    // ==========================================
+    // Verify the linked chat message
+    // ==========================================
+
+    function isLinkedMessage(
+      groupId,
+      userId,
+      messageId
+    ) {
+
+      let message = firestore.get(
+        /databases/(default)/documents/groups/$(groupId)/messages/$(messageId)
+      ).data;
+
+      return message.senderId == userId
+
+        && message.type == 'image'
+
+        && message.isDeleted == false
+
+        && message.imagePath ==
+          'groups/' + groupId
+          + '/chatImages/' + userId
+          + '/' + messageId;
+    }
+
+    // ==========================================
+    // Group chat image attachments
+    // ==========================================
+
+    match /groups/{groupId}/chatImages/{userId}/{messageId} {
+
+      // A group member can upload only under
+      // their own user ID.
+      allow create: if isGroupMember(groupId)
+
+        && isFileOwner(userId)
+
+        && messageId.matches('[A-Za-z0-9_-]{1,128}')
+
+        && isValidImage();
+
+      // Images become readable once linked
+      // to a valid, non-deleted chat message.
+      allow get: if isGroupMember(groupId)
+
+        && isLinkedMessage(
+          groupId,
+          userId,
+          messageId
+        );
+
+      // Prevent image enumeration.
+      allow list: if false;
+
+      // Prevent replacement and direct deletion.
+      allow update, delete: if false;
+    }
+
+    // ==========================================
+    // Deny all other Storage access
+    // ==========================================
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

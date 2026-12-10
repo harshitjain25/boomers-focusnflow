@@ -84,6 +84,8 @@ secrets/
 credentials/
 .secret.local
 .secrets.local
+*.secret.local
+*.secrets.local
 
 # =====================================
 # Firebase local development
@@ -93,6 +95,7 @@ firebase-debug.log*
 firestore-debug.log*
 storage-debug.log*
 database-debug.log*
+functions-debug.log*
 ui-debug.log*
 
 # Emulator-generated data
@@ -114,3 +117,5 @@ node_modules/
 # Temporary files
 *.tmp
 *.bak
+
+

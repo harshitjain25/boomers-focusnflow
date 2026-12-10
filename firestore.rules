@@ -264,6 +264,122 @@ match /courses/{courseId} {
   allow write: if false;
 }
 
+// ========================================
+// Group Study Session Security
+// ========================================
+
+match /groups/{groupId}/sessions/{sessionId} {
+
+  // Only current group members can read sessions.
+  allow read: if isGroupMember(groupId);
+
+  // Only the trusted Cloud Function can modify sessions.
+  allow create, update, delete: if false;
+}
+
+match /groups/{groupId}/sessionRequests/{requestId} {
+
+  function validSessionRequest(data) {
+    return data.keys().hasAll([
+        'actorId',
+        'action',
+        'sessionId',
+        'expectedVersion',
+        'title',
+        'startAt',
+        'endAt',
+        'status',
+        'requestedAt'
+      ])
+      && data.keys().hasOnly([
+        'actorId',
+        'action',
+        'sessionId',
+        'expectedVersion',
+        'title',
+        'startAt',
+        'endAt',
+        'status',
+        'requestedAt'
+      ])
+
+      // Prevent identity impersonation.
+      && data.actorId == request.auth.uid
+
+      // Allow only supported operations.
+      && data.action in [
+        'propose',
+        'accept',
+        'revise'
+      ]
+
+      && data.sessionId is string
+      && data.sessionId.matches(
+        '[A-Za-z0-9_-]{1,128}'
+      )
+
+      && data.expectedVersion is int
+
+      // Clients cannot submit completed requests.
+      && data.status == 'pending'
+      && data.requestedAt == request.time
+
+      && data.title is string
+      && data.title.size() <= 80
+
+      && (
+        (
+          data.action == 'propose'
+          && data.sessionId == requestId
+          && data.expectedVersion == 0
+          && data.title.size() > 0
+          && data.startAt is timestamp
+          && data.endAt is timestamp
+        )
+        ||
+        (
+          data.action == 'accept'
+          && data.expectedVersion >= 1
+          && data.title == ''
+          && data.startAt == null
+          && data.endAt == null
+        )
+        ||
+        (
+          data.action == 'revise'
+          && data.expectedVersion >= 1
+          && data.title.size() > 0
+          && data.startAt is timestamp
+          && data.endAt is timestamp
+        )
+      );
+  }
+
+  // Users can read only their own request results.
+  allow get: if request.auth != null
+    && resource.data.actorId == request.auth.uid;
+
+  allow list: if false;
+
+  // Only current members can submit requests.
+  allow create: if isGroupMember(groupId)
+    && validSessionRequest(request.resource.data);
+
+  // Prevent changes to processing results.
+  allow update, delete: if false;
+}
+
+// ========================================
+// Private cross-group attendee calendars
+// ========================================
+
+match /sessionCalendars/{userId} {
+
+  // Only the trusted backend manages reservations.
+  allow read, write: if false;
+}
+
+
 // Discoverable group summaries.
 match /groups/{groupId} {
   allow read: if groupSignedIn();

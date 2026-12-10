@@ -274,6 +274,10 @@ scheduleWithBoundedSearch({
     (sum, block) => sum + block.task.durationMinutes,
   );
   var bestDailyLoad = busiestDayMinutes(bestBlocks);
+  var bestPriority = bestBlocks.fold<int>(
+    0,
+    (sum, block) => sum + block.task.priorityScore,
+  );
   final current = <ScheduledStudyBlock>[];
   final scheduledIds = <String>{};
   var states = 0;
@@ -288,15 +292,24 @@ scheduleWithBoundedSearch({
 
     final dailyLoad = busiestDayMinutes(current);
 
+    final priority = current.fold<int>(
+      0,
+      (sum, block) => sum + block.task.priorityScore,
+    );
+
     if (current.length > bestBlocks.length ||
+        (current.length == bestBlocks.length && priority > bestPriority) ||
         (current.length == bestBlocks.length &&
+            priority == bestPriority &&
             scheduledMinutes > bestMinutes) ||
         (current.length == bestBlocks.length &&
+            priority == bestPriority &&
             scheduledMinutes == bestMinutes &&
             dailyLoad < bestDailyLoad)) {
       bestBlocks = List.of(current);
       bestMinutes = scheduledMinutes;
       bestDailyLoad = dailyLoad;
+      bestPriority = priority;
     }
 
     if (current.length == pending.length) return;

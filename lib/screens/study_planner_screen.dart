@@ -162,6 +162,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         dueAt: draft.dueAt,
         durationMinutes: draft.durationMinutes,
         prerequisiteIds: draft.prerequisiteIds,
+        importance: draft.importance,
+        difficulty: draft.difficulty,
       ),
     );
   }
@@ -262,7 +264,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                       title: Text(task.title),
                       subtitle: Text(
                         '${_formatDueAt(context, task.dueAt)}'
-                        ' · ${task.durationMinutes} min',
+                        ' · ${task.durationMinutes} min\n'
+                        'Importance: ${task.importanceLabel}'
+                        ' · Difficulty: ${task.difficultyLabel}',
                       ),
                       trailing: IconButton(
                         tooltip: 'Edit ${task.title}',
@@ -286,6 +290,8 @@ typedef _TaskDraft = ({
   DateTime dueAt,
   int durationMinutes,
   List<String> prerequisiteIds,
+  int importance,
+  int difficulty,
 });
 
 class _TaskEditor extends StatefulWidget {
@@ -307,6 +313,8 @@ class _TaskEditorState extends State<_TaskEditor> {
   late final _prerequisiteIds = <String>{...?widget.task?.prerequisiteIds};
   late DateTime? _dueAt = widget.task?.dueAt;
   bool _showMissingDeadline = false;
+  late int _importance = widget.task?.importance ?? 2;
+  late int _difficulty = widget.task?.difficulty ?? 2;
 
   @override
   void dispose() {
@@ -360,6 +368,8 @@ class _TaskEditorState extends State<_TaskEditor> {
       dueAt: dueAt,
       durationMinutes: int.parse(_duration.text.trim(), radix: 10),
       prerequisiteIds: _prerequisiteIds.toList(),
+      importance: _importance,
+      difficulty: _difficulty,
     ));
   }
 
@@ -412,6 +422,36 @@ class _TaskEditorState extends State<_TaskEditor> {
                 'Choose a due date and time.',
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<int>(
+              initialValue: _importance,
+              decoration: const InputDecoration(labelText: 'Importance'),
+              items: const [
+                DropdownMenuItem(value: 1, child: Text('Low')),
+                DropdownMenuItem(value: 2, child: Text('Medium')),
+                DropdownMenuItem(value: 3, child: Text('High')),
+              ],
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() => _importance = value);
+                }
+              },
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<int>(
+              initialValue: _difficulty,
+              decoration: const InputDecoration(labelText: 'Difficulty'),
+              items: const [
+                DropdownMenuItem(value: 1, child: Text('Easy')),
+                DropdownMenuItem(value: 2, child: Text('Medium')),
+                DropdownMenuItem(value: 3, child: Text('Hard')),
+              ],
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() => _difficulty = value);
+                }
+              },
+            ),
             const SizedBox(height: 16),
             const Text('Prerequisites (optional)'),
             StreamBuilder<List<StudyTask>>(

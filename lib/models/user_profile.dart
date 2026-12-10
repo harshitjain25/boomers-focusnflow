@@ -33,6 +33,7 @@ class UserProfile {
   final bool allowGroupContact;
   final List<StudyWindow> availability;
   final List<StudyWindow> classBlocks;
+  final int breakAfterMinutes;
 
   const UserProfile({
     required this.uid,
@@ -41,14 +42,20 @@ class UserProfile {
     required this.allowGroupContact,
     required this.availability,
     this.classBlocks = const [],
+    this.breakAfterMinutes = 0,
   });
 
   factory UserProfile.fromMap(String uid, Map<String, dynamic> map) {
     List<StudyWindow> readWindows(String field) {
       return (map[field] as List? ?? const [])
-          .map((item) => StudyWindow.fromMap(Map<String, dynamic>.from(item as Map)))
+          .map(
+            (item) =>
+                StudyWindow.fromMap(Map<String, dynamic>.from(item as Map)),
+          )
           .toList();
     }
+
+    final savedBreak = map['breakAfterMinutes'];
 
     return UserProfile(
       uid: uid,
@@ -57,6 +64,10 @@ class UserProfile {
       allowGroupContact: map['allowGroupContact'] == true,
       availability: readWindows('availability'),
       classBlocks: readWindows('classBlocks'),
+      breakAfterMinutes:
+          savedBreak is int && const [30, 60, 90].contains(savedBreak)
+          ? savedBreak
+          : 0,
     );
   }
 
@@ -67,6 +78,7 @@ class UserProfile {
       'allowGroupContact': allowGroupContact,
       'availability': availability.map((window) => window.toMap()).toList(),
       'classBlocks': classBlocks.map((window) => window.toMap()).toList(),
+      'breakAfterMinutes': breakAfterMinutes,
     };
   }
 
@@ -85,19 +97,23 @@ class UserProfile {
         }
 
         if (window.startMinute < classBlock.startMinute) {
-          remaining.add(StudyWindow(
-            weekday: window.weekday,
-            startMinute: window.startMinute,
-            endMinute: classBlock.startMinute,
-          ));
+          remaining.add(
+            StudyWindow(
+              weekday: window.weekday,
+              startMinute: window.startMinute,
+              endMinute: classBlock.startMinute,
+            ),
+          );
         }
 
         if (classBlock.endMinute < window.endMinute) {
-          remaining.add(StudyWindow(
-            weekday: window.weekday,
-            startMinute: classBlock.endMinute,
-            endMinute: window.endMinute,
-          ));
+          remaining.add(
+            StudyWindow(
+              weekday: window.weekday,
+              startMinute: classBlock.endMinute,
+              endMinute: window.endMinute,
+            ),
+          );
         }
       }
 

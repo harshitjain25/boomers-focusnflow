@@ -17,7 +17,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   final _service = ProfileService();
   final _availability = <StudyWindow>[];
-final _classBlocks = <StudyWindow>[];
+  final _classBlocks = <StudyWindow>[];
+  int _breakAfterMinutes = 0;
   bool _allowGroupContact = false;
   bool _loading = true;
   bool _saving = false;
@@ -56,8 +57,11 @@ final _classBlocks = <StudyWindow>[];
         _availability
           ..clear()
           ..addAll(profile.availability);
-          _classBlocks..clear()..addAll(profile.classBlocks);
+        _classBlocks
+          ..clear()
+          ..addAll(profile.classBlocks);
         _allowGroupContact = profile.allowGroupContact;
+        _breakAfterMinutes = profile.breakAfterMinutes;
       } else {
         _nameController.text =
             FirebaseAuth.instance.currentUser?.displayName ?? '';
@@ -121,20 +125,21 @@ final _classBlocks = <StudyWindow>[];
       return;
     }
 
-final overlaps = windows.any(
-        (window) =>
+    final overlaps = windows.any(
+      (window) =>
           window.weekday == weekday &&
           startMinute < window.endMinute &&
           endMinute > window.startMinute,
     );
 
     if (overlaps) {
-_showMessage('This time overlaps another entry in this section.');      return;
+      _showMessage('This time overlaps another entry in this section.');
+      return;
     }
 
     setState(() {
-windows.add(
-          StudyWindow(
+      windows.add(
+        StudyWindow(
           weekday: weekday,
           startMinute: startMinute,
           endMinute: endMinute,
@@ -142,6 +147,7 @@ windows.add(
       );
     });
   }
+
   Widget _timeSection({
     required String title,
     required String addLabel,
@@ -181,6 +187,7 @@ windows.add(
       ],
     );
   }
+
   Future<void> _saveProfile() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -209,6 +216,7 @@ windows.add(
           allowGroupContact: _allowGroupContact,
           availability: List.of(_availability),
           classBlocks: List.of(_classBlocks),
+          breakAfterMinutes: _breakAfterMinutes,
         ),
       );
 
@@ -308,7 +316,36 @@ windows.add(
                   emptyMessage: 'No class times added yet.',
                   windows: _classBlocks,
                 ),
-
+                const SizedBox(height: 20),
+                DropdownButtonFormField<int>(
+                  initialValue: _breakAfterMinutes,
+                  decoration: const InputDecoration(
+                    labelText: 'Study breaks',
+                    helperText: 'Breaks last 10 minutes.',
+                  ),
+                  items: const [
+                    DropdownMenuItem(value: 0, child: Text('Off')),
+                    DropdownMenuItem(
+                      value: 30,
+                      child: Text('Every 30 minutes'),
+                    ),
+                    DropdownMenuItem(
+                      value: 60,
+                      child: Text('Every 60 minutes'),
+                    ),
+                    DropdownMenuItem(
+                      value: 90,
+                      child: Text('Every 90 minutes'),
+                    ),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (value) {
+                          if (value != null) {
+                            setState(() => _breakAfterMinutes = value);
+                          }
+                        },
+                ),
                 const SizedBox(height: 24),
 
                 FilledButton(

@@ -179,10 +179,12 @@ scheduleWithBoundedSearch({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,
   required DateTime now,
+  int breakAfterMinutes = 0,
 }) {
   final stopwatch = Stopwatch()..start();
   const maxStates = 10000;
   const maxDepth = 64;
+  const breakDuration = Duration(minutes: 10);
 
   final allTasks = tasks.toList();
   final pending = allTasks.where((task) => !task.completed).toList()
@@ -196,6 +198,19 @@ scheduleWithBoundedSearch({
       .toSet();
   final windows = _nextSevenDays(availability, now.toLocal());
 
+  DateTime earliestAfterBreak(
+    DateTime previousEnd,
+    int studyMinutes,
+    StudyTask task,
+  ) {
+    if (breakAfterMinutes > 0 &&
+        studyMinutes > 0 &&
+        studyMinutes + task.durationMinutes > breakAfterMinutes) {
+      return previousEnd.add(breakDuration);
+    }
+    return previousEnd;
+  }
+
   final initialSchedule = scheduleByEarliestDeadline(
     tasks: allTasks,
     availability: availability,
@@ -204,6 +219,31 @@ scheduleWithBoundedSearch({
   );
 
   var bestBlocks = initialSchedule.blocks;
+  if (breakAfterMinutes > 0) {
+    final validPrefix = <ScheduledStudyBlock>[];
+    var previousEnd = now;
+    var studyMinutes = 0;
+
+    for (final block in bestBlocks) {
+      if (block.start.isBefore(
+        earliestAfterBreak(previousEnd, studyMinutes, block.task),
+      )) {
+        break;
+      }
+
+      if (block.start.difference(previousEnd) >= breakDuration) {
+        studyMinutes = 0;
+      }
+      validPrefix.add(block);
+      studyMinutes += block.task.durationMinutes;
+      previousEnd = block.end;
+    }
+
+    if (validPrefix.length != bestBlocks.length) {
+      bestBlocks = validPrefix;
+    }
+  }
+
   var bestMinutes = bestBlocks.fold<int>(
     0,
     (sum, block) => sum + block.task.durationMinutes,
@@ -213,7 +253,7 @@ scheduleWithBoundedSearch({
   var states = 0;
   var hitLimit = false;
 
-  void search(DateTime nextStart, int scheduledMinutes) {
+  void search(DateTime nextStart, int scheduledMinutes, int studyMinutes) {
     if (states >= maxStates) {
       hitLimit = true;
       return;
@@ -243,10 +283,9 @@ scheduleWithBoundedSearch({
       );
       if (!prerequisitesReady) continue;
 
+      final earliest = earliestAfterBreak(nextStart, studyMinutes, task);
       for (final window in windows) {
-        final start = window.start.isAfter(nextStart)
-            ? window.start
-            : nextStart;
+        final start = window.start.isAfter(earliest) ? window.start : earliest;
         final cutoff = window.end.isBefore(task.dueAt)
             ? window.end
             : task.dueAt;
@@ -255,11 +294,17 @@ scheduleWithBoundedSearch({
         }
 
         final end = start.add(Duration(minutes: task.durationMinutes));
+        final continuedMinutes = start.difference(nextStart) >= breakDuration
+            ? 0
+            : studyMinutes;
+
         current.add((task: task, start: start, end: end));
         scheduledIds.add(task.id);
-
-        search(end, scheduledMinutes + task.durationMinutes);
-
+        search(
+          end,
+          scheduledMinutes + task.durationMinutes,
+          continuedMinutes + task.durationMinutes,
+        );
         scheduledIds.remove(task.id);
         current.removeLast();
         break;
@@ -273,7 +318,7 @@ scheduleWithBoundedSearch({
     }
   }
 
-  search(now, 0);
+  search(now, 0, 0);
 
   var result = initialSchedule;
   if (!identical(bestBlocks, initialSchedule.blocks)) {

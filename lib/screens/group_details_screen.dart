@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../services/notification_service.dart';
+import 'notifications_screen.dart';
 import '../models/study_group.dart';
 import '../services/course_group_service.dart';
 import '../services/group_chat_service.dart';
@@ -260,6 +262,35 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  void _openNotifications(StudyGroup group) {
+    if (_busy ||
+        !_sessionService.isAvailable ||
+        _uid == null ||
+        widget.service.auth.currentUser?.uid != _uid) {
+      return;
+    }
+
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => NotificationsScreen(
+          groupId: widget.groupId,
+          groupName: group.name,
+
+          service: NotificationService(
+            firestore: widget.service.firestore,
+            auth: widget.service.auth,
+          ),
+
+          sessionsBuilder: (_) => StudySessionsScreen(
+            groupId: widget.groupId,
+            groupName: group.name,
+            service: _sessionService,
+          ),
+        ),
+      ),
+    );
+  }
+
   // ============================================
   // Common UI helpers
   // ============================================
@@ -470,7 +501,29 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
           ),
 
           const Divider(height: 1),
+          const Divider(height: 1),
 
+          ListTile(
+            leading: const Icon(Icons.notifications_outlined),
+
+            title: const Text('Notifications'),
+
+            subtitle: Text(
+              schedulingAvailable
+                  ? 'View study session updates'
+                  : 'Available in the local emulator demo',
+            ),
+
+            enabled: schedulingAvailable && !_busy,
+
+            trailing: Icon(
+              schedulingAvailable ? Icons.chevron_right : Icons.lock_outline,
+            ),
+
+            onTap: !schedulingAvailable || _busy
+                ? null
+                : () => _openNotifications(group),
+          ),
           // Preserve the existing timer placeholder.
           const ListTile(
             leading: Icon(Icons.timer_outlined),

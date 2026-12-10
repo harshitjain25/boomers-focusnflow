@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 
 import '../models/study_group.dart';
 import '../services/course_group_service.dart';
+import '../services/group_chat_service.dart';
+import '../services/study_session_service.dart';
+
 import 'group_chat_screen.dart';
+import 'study_sessions_screen.dart';
 
 class GroupDetailsScreen extends StatefulWidget {
   final String groupId;
@@ -22,6 +26,7 @@ class GroupDetailsScreen extends StatefulWidget {
 
 class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
   late final String? _uid;
+
   late final Stream<User?> _authStream;
   late final Stream<StudyGroup?> _groupStream;
 
@@ -33,20 +38,31 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
   late final Stream<QuerySnapshot<Map<String, dynamic>>> _membersStream;
 
+  late final StudySessionService _sessionService;
+
   bool _busy = false;
 
   @override
   void initState() {
     super.initState();
 
-    _uid = FirebaseAuth.instance.currentUser?.uid;
-    _authStream = FirebaseAuth.instance.authStateChanges();
+    // Use the injected Firebase environment.
+    // Supports both live Firebase and local emulators.
+    _uid = widget.service.auth.currentUser?.uid;
 
-    _groupRef = FirebaseFirestore.instance
+    _authStream = widget.service.auth.authStateChanges();
+
+    _groupRef = widget.service.firestore
         .collection('groups')
         .doc(widget.groupId);
 
     _groupStream = widget.service.watchGroup(widget.groupId);
+
+    // Initialize scheduling with the same Firebase instances.
+    _sessionService = StudySessionService(
+      firestore: widget.service.firestore,
+      auth: widget.service.auth,
+    );
 
     if (_uid != null) {
       _membershipStream = _groupRef
@@ -65,6 +81,10 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
         .limit(StudyGroup.maximumCapacity)
         .snapshots(includeMetadataChanges: true);
   }
+
+  // ============================================
+  // Messages and confirmation dialogs
+  // ============================================
 
   void _message(String message) {
     if (!mounted) return;
@@ -100,13 +120,18 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
         false;
   }
 
+  // ============================================
+  // Membership operations
+  // ============================================
+
   Future<void> _runAction(
     Future<MembershipResult> Function() action,
     String successMessage,
   ) async {
     if (!mounted || _busy) return;
 
-    if (FirebaseAuth.instance.currentUser?.uid != _uid) {
+    // Verify authentication using the injected instance.
+    if (_uid == null || widget.service.auth.currentUser?.uid != _uid) {
       _message('Please sign in again.');
       return;
     }
@@ -116,7 +141,9 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     try {
       final result = await action();
 
-      if (!mounted) return;
+      if (!mounted || widget.service.auth.currentUser?.uid != _uid) {
+        return;
+      }
 
       switch (result) {
         case MembershipResult.changed:
@@ -189,6 +216,54 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  // ============================================
+  // Group activity navigation
+  // ============================================
+
+  void _openGroupChat(StudyGroup group) {
+    if (_busy || _uid == null || widget.service.auth.currentUser?.uid != _uid) {
+      return;
+    }
+
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GroupChatScreen(
+          groupId: widget.groupId,
+          groupName: group.name,
+
+          // Reuse the current Firebase environment.
+          service: GroupChatService(
+            firestore: widget.service.firestore,
+            auth: widget.service.auth,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openStudySessions(StudyGroup group) {
+    if (_busy ||
+        !_sessionService.isAvailable ||
+        _uid == null ||
+        widget.service.auth.currentUser?.uid != _uid) {
+      return;
+    }
+
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => StudySessionsScreen(
+          groupId: widget.groupId,
+          groupName: group.name,
+          service: _sessionService,
+        ),
+      ),
+    );
+  }
+
+  // ============================================
+  // Common UI helpers
+  // ============================================
+
   Widget _notice(String message) {
     return Card(
       child: Padding(padding: const EdgeInsets.all(16), child: Text(message)),
@@ -209,6 +284,10 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
     return 'Member $shortId';
   }
+
+  // ============================================
+  // Group summary and capacity
+  // ============================================
 
   Widget _buildHeader(StudyGroup group) {
     return Card(
@@ -255,9 +334,14 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  // ============================================
+  // Group member list
+  // ============================================
+
   Widget _buildMembers(bool isOwner) {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: _membersStream,
+
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return _notice('Member list access is unavailable.');
@@ -269,12 +353,14 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
         final data = snapshot.data!;
 
+        // Do not display unverified private information.
         if (data.metadata.isFromCache || data.metadata.hasPendingWrites) {
           return _notice('Reconnect to verify the current member list.');
         }
 
         final members = data.docs.toList();
 
+        // Display the owner first.
         members.sort((a, b) {
           final aOwner = a.data()['role'] == 'owner';
           final bOwner = b.data()['role'] == 'owner';
@@ -288,6 +374,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+
           children: [
             Text(
               'Members (${members.length})',
@@ -298,6 +385,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
             ...members.map((member) {
               final role = member.data()['role'];
+
               final memberIsOwner = role == 'owner';
 
               return Card(
@@ -305,14 +393,20 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
                   leading: const CircleAvatar(
                     child: Icon(Icons.person_outline),
                   ),
+
                   title: Text(_memberLabel(member.id)),
+
                   subtitle: Text(memberIsOwner ? 'Owner' : 'Member'),
+
+                  // Only owners can remove ordinary members.
                   trailing: isOwner && role == 'member' && member.id != _uid
                       ? IconButton(
                           tooltip: 'Remove member',
+
                           onPressed: _busy
                               ? null
                               : () => _removeMember(member.id),
+
                           icon: const Icon(Icons.person_remove_outlined),
                         )
                       : null,
@@ -325,9 +419,81 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  // ============================================
+  // Group activities
+  // ============================================
+
+  Widget _buildGroupActivities(StudyGroup group) {
+    final schedulingAvailable = _sessionService.isAvailable;
+
+    return Card(
+      child: Column(
+        children: [
+          // Group Chat works in both Firebase environments.
+          ListTile(
+            leading: const Icon(Icons.chat_outlined),
+
+            title: const Text('Group Chat'),
+
+            subtitle: const Text('Send messages and collaborate with members'),
+
+            enabled: !_busy,
+
+            trailing: const Icon(Icons.chevron_right),
+
+            onTap: _busy ? null : () => _openGroupChat(group),
+          ),
+
+          const Divider(height: 1),
+
+          // Scheduling is currently available only locally.
+          ListTile(
+            leading: const Icon(Icons.event_outlined),
+
+            title: const Text('Study Sessions'),
+
+            subtitle: Text(
+              schedulingAvailable
+                  ? 'Propose and accept study sessions'
+                  : 'Available in the local emulator demo',
+            ),
+
+            enabled: schedulingAvailable && !_busy,
+
+            trailing: Icon(
+              schedulingAvailable ? Icons.chevron_right : Icons.lock_outline,
+            ),
+
+            onTap: !schedulingAvailable || _busy
+                ? null
+                : () => _openStudySessions(group),
+          ),
+
+          const Divider(height: 1),
+
+          // Preserve the existing timer placeholder.
+          const ListTile(
+            leading: Icon(Icons.timer_outlined),
+
+            title: Text('Shared Focus Timer'),
+
+            subtitle: Text('Integration pending'),
+
+            enabled: false,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ============================================
+  // Private group details
+  // ============================================
+
   Widget _buildPrivateDetails(bool isOwner, StudyGroup group) {
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
       stream: _detailsStream,
+
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return _notice('Private group access is unavailable.');
@@ -339,6 +505,8 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
         final data = snapshot.data!;
 
+        // Hide private information when server
+        // confirmation is unavailable.
         if (data.metadata.isFromCache || data.metadata.hasPendingWrites) {
           return _notice('Reconnect to verify private group information.');
         }
@@ -353,15 +521,19 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+
           children: [
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
+
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
                     Text(
                       isOwner ? 'Your role: Owner' : 'Your role: Member',
+
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
 
@@ -369,6 +541,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
                     const Text(
                       'About this group',
+
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
 
@@ -393,46 +566,8 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
             const SizedBox(height: 8),
 
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.chat_outlined),
-                    title: const Text('Group Chat'),
-                    subtitle: const Text(
-                      'Send messages and collaborate with members',
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: _busy
-                        ? null
-                        : () {
-                            Navigator.of(context).push<void>(
-                              MaterialPageRoute<void>(
-                                builder: (_) => GroupChatScreen(
-                                  groupId: widget.groupId,
-                                  groupName: group.name,
-                                ),
-                              ),
-                            );
-                          },
-                  ),
-                  const Divider(height: 1),
-                  const ListTile(
-                    leading: Icon(Icons.event_outlined),
-                    title: Text('Study Sessions'),
-                    subtitle: Text('Coming in a future milestone'),
-                    enabled: false,
-                  ),
-                  const Divider(height: 1),
-                  const ListTile(
-                    leading: Icon(Icons.timer_outlined),
-                    title: Text('Shared Focus Timer'),
-                    subtitle: Text('Integration pending'),
-                    enabled: false,
-                  ),
-                ],
-              ),
-            ),
+            // Group Chat, Study Sessions and Focus Timer.
+            _buildGroupActivities(group),
 
             const SizedBox(height: 20),
 
@@ -443,7 +578,9 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
             if (!isOwner)
               OutlinedButton.icon(
                 onPressed: _busy ? null : _leaveGroup,
+
                 icon: const Icon(Icons.exit_to_app),
+
                 label: const Text('Leave Group'),
               )
             else
@@ -457,6 +594,10 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  // ============================================
+  // Verify group membership
+  // ============================================
+
   Widget _buildMembership(StudyGroup group) {
     if (_uid == null) {
       return _notice('Please sign in first.');
@@ -464,6 +605,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
       stream: _membershipStream,
+
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return _notice('Unable to verify your membership.');
@@ -475,15 +617,18 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
         final membership = snapshot.data!;
 
-        // Never grant private UI access from cached membership.
+        // Never grant private access using only cached data.
         if (membership.metadata.isFromCache ||
             membership.metadata.hasPendingWrites) {
-          return _notice('Connect to the internet to verify your membership.');
+          return _notice('Connect to the server to verify your membership.');
         }
 
+        // Nonmembers can see the public summary
+        // and join the group when space is available.
         if (!membership.exists) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+
             children: [
               _notice(
                 'Join this group to access private details '
@@ -494,7 +639,9 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
               FilledButton.icon(
                 onPressed: _busy || group.isFull ? null : _joinGroup,
+
                 icon: const Icon(Icons.group_add_outlined),
+
                 label: Text(
                   _busy
                       ? 'Please wait...'
@@ -518,26 +665,35 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     );
   }
 
+  // ============================================
+  // Main screen
+  // ============================================
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Group Details')),
+
       body: SafeArea(
         child: StreamBuilder<User?>(
           stream: _authStream,
+
           builder: (context, authSnapshot) {
             if (authSnapshot.connectionState == ConnectionState.waiting) {
               return _loading();
             }
 
+            // Prevent access after authentication changes.
             if (authSnapshot.hasError ||
                 _uid == null ||
-                authSnapshot.data?.uid != _uid) {
+                authSnapshot.data?.uid != _uid ||
+                widget.service.auth.currentUser?.uid != _uid) {
               return Center(child: _notice('Please sign in again.'));
             }
 
             return StreamBuilder<StudyGroup?>(
               stream: _groupStream,
+
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: _notice('Unable to load this group.'));
@@ -555,6 +711,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
                 return ListView(
                   padding: const EdgeInsets.all(16),
+
                   children: [
                     if (_busy) const LinearProgressIndicator(),
 

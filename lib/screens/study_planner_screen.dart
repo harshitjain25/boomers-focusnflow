@@ -81,6 +81,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
             return [
               'Scheduled by deadline: $scheduled of $total ($percent%)',
               'Unscheduled work: $minutes min',
+              'Busiest day: ${busiestDayMinutes(schedule.blocks)} min',
               for (final block in schedule.blocks)
                 '${block.task.title}\n'
                     '${_formatDueAt(dialogContext, block.start)} to '

@@ -38,16 +38,27 @@ service firebase.storage {
     // ==========================================
 
     function isValidImage() {
-      return request.resource.size > 0
+      return request.resource != null
 
-        // Maximum allowed size: 5 MiB.
-        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.size > 0
 
-        // Only JPEG and PNG images.
-        && (
-          request.resource.contentType == 'image/jpeg'
-          || request.resource.contentType == 'image/png'
-        );
+        && request.resource.size <=
+          5 * 1024 * 1024
+
+        && request.resource.contentType in [
+          'image/jpeg',
+          'image/png'
+        ];
+    }
+
+    // ==========================================
+    // Check whether a chat message exists
+    // ==========================================
+
+    function messageExists(groupId, messageId) {
+      return firestore.exists(
+        /databases/(default)/documents/groups/$(groupId)/messages/$(messageId)
+      );
     }
 
     // ==========================================
@@ -62,18 +73,30 @@ service firebase.storage {
 
       let message = firestore.get(
         /databases/(default)/documents/groups/$(groupId)/messages/$(messageId)
-      ).data;
+      );
 
-      return message.senderId == userId
+      // Prevent null-value errors when no linked
+      // chat message exists.
+      return message != null
 
-        && message.type == 'image'
+        && message.data != null
 
-        && message.isDeleted == false
+        && message.data.senderId == userId
 
-        && message.imagePath ==
+        && message.data.type == 'image'
+
+        && message.data.isDeleted == false
+
+        && message.data.imagePath ==
           'groups/' + groupId
           + '/chatImages/' + userId
-          + '/' + messageId;
+          + '/' + messageId
+
+        && message.data.imageSize ==
+          resource.size
+
+        && message.data.imageContentType ==
+          resource.contentType;
     }
 
     // ==========================================
@@ -82,18 +105,30 @@ service firebase.storage {
 
     match /groups/{groupId}/chatImages/{userId}/{messageId} {
 
-      // A group member can upload only under
-      // their own user ID.
+      // Create a new image only.
       allow create: if isGroupMember(groupId)
 
         && isFileOwner(userId)
 
+        && groupId.matches('[A-Za-z0-9_-]{1,128}')
+
+        && userId.matches('[A-Za-z0-9_-]{1,128}')
+
         && messageId.matches('[A-Za-z0-9_-]{1,128}')
+
+        // FIX 1:
+        // Reject uploads when the object already exists.
+        && resource == null
+
+        // FIX 2:
+        // Reject uploads for an already published
+        // or soft-deleted chat message.
+        && !messageExists(groupId, messageId)
 
         && isValidImage();
 
-      // Images become readable once linked
-      // to a valid, non-deleted chat message.
+      // Only current group members can download
+      // valid, linked, non-deleted images.
       allow get: if isGroupMember(groupId)
 
         && isLinkedMessage(
@@ -102,15 +137,15 @@ service firebase.storage {
           messageId
         );
 
-      // Prevent image enumeration.
+      // Prevent file enumeration.
       allow list: if false;
 
-      // Prevent replacement and direct deletion.
+      // Prevent overwriting and direct deletion.
       allow update, delete: if false;
     }
 
     // ==========================================
-    // Deny all other Storage access
+    // Deny all other Storage operations
     // ==========================================
 
     match /{allPaths=**} {

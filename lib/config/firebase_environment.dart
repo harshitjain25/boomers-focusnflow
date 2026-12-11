@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 
 class FirebaseEnvironment {
   static const String demoProjectId = 'demo-focusnflow';
@@ -56,7 +57,13 @@ class FirebaseEnvironment {
 
     // Connect Firestore to the local emulator.
     firestore.useFirestoreEmulator(host, 8080, automaticHostMapping: false);
+    // Configure Cloud Storage for the isolated demo app.
+    final storage = FirebaseStorage.instanceFor(
+      app: app,
+      bucket: 'gs://demo-focusnflow.appspot.com',
+    );
 
+    await storage.useStorageEmulator(host, 9199, automaticHostMapping: false);
     return FirebaseEnvironment(app: app, auth: auth, firestore: firestore);
   }
 }

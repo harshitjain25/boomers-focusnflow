@@ -1,6 +1,6 @@
 
 import assert from "node:assert/strict";
-
+import { randomUUID } from "node:crypto";
 import {
   before,
   beforeEach,
@@ -21,6 +21,8 @@ import {
   setDoc,
   deleteDoc,
   updateDoc,
+  serverTimestamp,
+  getDocFromServer,
 } from "firebase/firestore";
 
 import {
@@ -41,7 +43,7 @@ const projectId = "demo-focusnflow";
 const bucketUrl =
   "gs://demo-focusnflow.appspot.com";
 
-const groupId = "group_storage_001";
+let groupId;
 
 const ownerId = "owner_001";
 
@@ -51,9 +53,7 @@ const outsiderId = "outsider_001";
 
 const messageId = "message_001";
 
-const imagePath =
-  `groups/${groupId}/chatImages/` +
-  `${ownerId}/${messageId}`;
+let imagePath;
 
 const maxImageSize = 5 * 1024 * 1024;
 
@@ -128,10 +128,22 @@ before(async () => {
 // Prepare isolated fixtures before every test
 // ============================================
 
+
 beforeEach(async () => {
+  // Clear existing Firestore test data.
   await env.clearFirestore();
 
+  // Attempt to clear Storage test data.
   await env.clearStorage();
+
+  // Generate a unique group for every test.
+  // This prevents leftover Storage objects
+  // from interfering with subsequent tests.
+  groupId = `group_storage_${randomUUID()}`;
+
+  imagePath =
+    `groups/${groupId}/chatImages/` +
+    `${ownerId}/${messageId}`;
 
   await env.withSecurityRulesDisabled(
     async (context) => {
@@ -180,6 +192,7 @@ beforeEach(async () => {
   );
 });
 
+
 after(async () => {
   await env?.cleanup();
 });
@@ -210,52 +223,70 @@ function uploadImage(
   );
 }
 
+function imageMessageData() {
+  return {
+    senderId: ownerId,
+
+    text: "Computer Vision notes",
+
+    type: "image",
+
+    imagePath,
+
+    imageContentType: "image/png",
+
+    imageSize: validImage.length,
+
+    isDeleted: false,
+
+    deletedAt: null,
+
+    createdAt: serverTimestamp(),
+
+    clientCreatedAt: new Date(),
+  };
+}
+
 async function seedLinkedMessage() {
-  // First upload using normal client rules.
+  // Upload using authenticated client permissions.
   await assertSucceeds(
     uploadImage(owner),
   );
 
-  // Create a trusted test fixture for the
-  // linked image message.
-  //
-  // Attachment-message Firestore rules will
-  // be implemented in the next milestone.
-  await env.withSecurityRulesDisabled(
-    async (context) => {
-      await setDoc(
-        doc(
-          context.firestore(),
-          "groups",
-          groupId,
-          "messages",
-          messageId,
-        ),
-        {
-          senderId: ownerId,
+  // Create the linked message using real
+  // Firestore client security rules.
+  const db = owner.firestore();
 
-          text: "Computer Vision notes",
+  const messageRef = doc(
+    db,
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
 
-          type: "image",
+  await assertSucceeds(
+    setDoc(
+      messageRef,
+      imageMessageData(),
+    ),
+  );
 
-          imagePath,
+  const stored = await getDocFromServer(
+    messageRef,
+  );
 
-          imageContentType: "image/png",
+  assert.equal(
+    stored.data().type,
+    "image",
+  );
 
-          imageSize: validImage.length,
-
-          isDeleted: false,
-
-          deletedAt: null,
-
-          createdAt: new Date(),
-
-          clientCreatedAt: new Date(),
-        },
-      );
-    },
+  assert.equal(
+    stored.data().imagePath,
+    imagePath,
   );
 }
+
 
 // ============================================
 // Test 1 — Valid PNG upload
@@ -515,37 +546,64 @@ test("Removed member loses attachment access", async () => {
 // Test 13 — Deleted message
 // ============================================
 
+
 test("Deleted chat attachment becomes inaccessible", async () => {
   await seedLinkedMessage();
 
-  await env.withSecurityRulesDisabled(
-    async (context) => {
-      await updateDoc(
-        doc(
-          context.firestore(),
-          "groups",
-          groupId,
-          "messages",
-          messageId,
-        ),
-        {
-          isDeleted: true,
-          deletedAt: new Date(),
-        },
-      );
-    },
+  const ownerMessage = doc(
+    owner.firestore(),
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  const studentMessage = doc(
+    student.firestore(),
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  // Another member cannot delete the image message.
+  await assertFails(
+    updateDoc(studentMessage, {
+      text: "",
+      isDeleted: true,
+      deletedAt: serverTimestamp(),
+    }),
+  );
+
+  // The original sender can soft-delete it.
+  await assertSucceeds(
+    updateDoc(ownerMessage, {
+      text: "",
+      isDeleted: true,
+      deletedAt: serverTimestamp(),
+    }),
+  );
+
+  const deleted = await getDocFromServer(
+    studentMessage,
+  );
+
+  assert.equal(
+    deleted.data().isDeleted,
+    true,
+  );
+
+  // Neither member can retrieve the deleted image.
+  await assertFails(
+    getMetadata(imageRef(student)),
   );
 
   await assertFails(
-    getMetadata(
-      imageRef(student),
-    ),
+    getBytes(imageRef(student), maxImageSize),
   );
 
   await assertFails(
-    getMetadata(
-      imageRef(owner),
-    ),
+    getMetadata(imageRef(owner)),
   );
 });
 
@@ -601,3 +659,166 @@ test("Clients cannot list stored group images", async () => {
     listAll(folder),
   );
 });
+
+
+// ============================================
+// Test 17 — Forged attachment paths
+// ============================================
+
+test("Image messages cannot reference another user's attachment", async () => {
+  const db = student.firestore();
+
+  const messageRef = doc(
+    db,
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  await assertFails(
+    setDoc(messageRef, {
+      ...imageMessageData(),
+
+      senderId: studentId,
+
+      // Deliberately reference the owner's path.
+      imagePath,
+    }),
+  );
+});
+
+// ============================================
+// Test 18 — Outsider message creation
+// ============================================
+
+test("Outsiders cannot publish image messages", async () => {
+  const db = outsider.firestore();
+
+  const messageRef = doc(
+    db,
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  await assertFails(
+    setDoc(messageRef, {
+      ...imageMessageData(),
+
+      senderId: outsiderId,
+
+      imagePath:
+        `groups/${groupId}/chatImages/` +
+        `${outsiderId}/${messageId}`,
+    }),
+  );
+});
+
+// ============================================
+// Test 19 — Stored object metadata mismatch
+// ============================================
+
+test("Incorrect image metadata prevents downloads", async () => {
+  await assertSucceeds(
+    uploadImage(owner),
+  );
+
+  const messageRef = doc(
+    owner.firestore(),
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  // Firestore cannot directly inspect Storage
+  // objects, so the Storage read rule performs
+  // the actual metadata comparison.
+  await assertSucceeds(
+    setDoc(messageRef, {
+      ...imageMessageData(),
+
+      imageSize: validImage.length + 1,
+    }),
+  );
+
+  await assertFails(
+    getMetadata(imageRef(student)),
+  );
+
+  await assertFails(
+    getBytes(
+      imageRef(student),
+      maxImageSize,
+    ),
+  );
+});
+
+// ============================================
+// Test 20 — Immutable attachment metadata
+// ============================================
+
+test("Image attachment metadata cannot be modified", async () => {
+  await seedLinkedMessage();
+
+  const messageRef = doc(
+    owner.firestore(),
+    "groups",
+    groupId,
+    "messages",
+    messageId,
+  );
+
+  await assertFails(
+    updateDoc(messageRef, {
+      imagePath:
+        `groups/${groupId}/chatImages/` +
+        `${ownerId}/different_message`,
+    }),
+  );
+
+  await assertFails(
+    updateDoc(messageRef, {
+      imageSize: 100,
+    }),
+  );
+
+  await assertFails(
+    updateDoc(messageRef, {
+      imageContentType: "image/jpeg",
+    }),
+  );
+
+  await assertFails(
+    updateDoc(messageRef, {
+      text: "Edited image caption",
+    }),
+  );
+});
+
+// ============================================
+// Test 21 — Unlinked attachment immutability
+// ============================================
+
+test("Unlinked uploaded images cannot be overwritten", async () => {
+  await assertSucceeds(
+    uploadImage(owner),
+  );
+
+  const replacement = Buffer.concat([
+    validImage,
+    Buffer.from([0x01]),
+  ]);
+
+  await assertFails(
+    uploadImage(
+      owner,
+      imagePath,
+      replacement,
+      "image/png",
+    ),
+  );
+});
+

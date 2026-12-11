@@ -1,5 +1,11 @@
 import 'dart:async';
 
+import 'package:image_picker/image_picker.dart';
+
+import '../models/chat_attachment.dart';
+import '../services/chat_attachment_service.dart';
+import '../widgets/chat_image_view.dart';
+
 import 'package:flutter/material.dart';
 
 import '../models/chat_message.dart';
@@ -16,12 +22,14 @@ class GroupChatScreen extends StatefulWidget {
   final String groupId;
   final String groupName;
   final GroupChatService? service;
+  final ChatAttachmentService? attachmentService;
 
   const GroupChatScreen({
     super.key,
     required this.groupId,
     this.groupName = 'Group Chat',
     this.service,
+    this.attachmentService,
   });
 
   @override
@@ -34,6 +42,16 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  XFile? _selectedImage;
+
+  bool _pickingImage = false;
+  bool _uploadingImage = false;
+
+  double? _imageProgress;
+
+  // Invalidates operations after membership
+  // or account changes.
+  int _attachmentEpoch = 0;
 
   StreamSubscription<String?>? _authSubscription;
   StreamSubscription<ChatAccess>? _accessSubscription;
@@ -94,9 +112,16 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
   bool get _showHistory =>
       !_locked &&
+      _uid != null &&
+      _service.currentUserId == _uid &&
       _access == ChatAccess.member &&
       _snapshot != null &&
       !_snapshot!.isFromCache;
+  bool get _canUseAttachments =>
+      widget.attachmentService?.isAvailable == true &&
+      _showHistory &&
+      _canSend &&
+      _service.currentUserId == _uid;
 
   void _onAccessChanged(ChatAccess access) {
     if (!mounted || _locked) return;
@@ -113,6 +138,10 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
       if (access == ChatAccess.member) {
         _previouslyVerified = true;
+      } else {
+        _attachmentEpoch++;
+
+        _selectedImage = null;
       }
     });
 
@@ -183,6 +212,9 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
       _outgoing.clear();
       _deleting.clear();
       _controller.clear();
+      _attachmentEpoch++;
+
+      _selectedImage = null;
     });
   }
 
@@ -202,6 +234,143 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         curve: Curves.easeOut,
       );
     });
+  }
+
+  Future<void> _chooseImage() async {
+    final service = widget.attachmentService;
+
+    if (service == null ||
+        !_canUseAttachments ||
+        _pickingImage ||
+        _uploadingImage) {
+      return;
+    }
+
+    final epoch = _attachmentEpoch;
+
+    setState(() {
+      _pickingImage = true;
+    });
+
+    try {
+      final file = await service.pickImage();
+
+      if (!mounted ||
+          !_canUseAttachments ||
+          epoch != _attachmentEpoch ||
+          file == null) {
+        return;
+      }
+
+      final size = await file.length();
+
+      if (!mounted || !_canUseAttachments || epoch != _attachmentEpoch) {
+        return;
+      }
+
+      if (!ChatAttachment.isValidSize(size)) {
+        _showMessage('Please select an image up to 5 MiB.');
+
+        return;
+      }
+
+      setState(() {
+        _selectedImage = file;
+      });
+    } on AttachmentActionException catch (error) {
+      if (mounted && _canUseAttachments) {
+        _showMessage(error.message);
+      }
+    } catch (_) {
+      if (mounted && _canUseAttachments) {
+        _showMessage('Unable to select an image.');
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _pickingImage = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _sendSelectedImage() async {
+    final service = widget.attachmentService;
+    final file = _selectedImage;
+
+    if (service == null ||
+        file == null ||
+        !_canUseAttachments ||
+        _uploadingImage) {
+      return;
+    }
+
+    final epoch = _attachmentEpoch;
+
+    final caption = _controller.text.trim();
+
+    bool operationActive() {
+      return mounted && _canUseAttachments && epoch == _attachmentEpoch;
+    }
+
+    setState(() {
+      _uploadingImage = true;
+      _imageProgress = null;
+
+      // Do not automatically resend an attachment
+      // whose publication outcome may be uncertain.
+      _selectedImage = null;
+    });
+
+    try {
+      await service.sendImage(
+        groupId: widget.groupId,
+
+        file: file,
+
+        caption: caption,
+
+        isActive: operationActive,
+
+        onProgress: (progress) {
+          if (!operationActive()) return;
+
+          setState(() {
+            _imageProgress = progress;
+          });
+        },
+      );
+
+      if (!operationActive()) return;
+
+      setState(() {
+        if (_controller.text.trim() == caption) {
+          _controller.clear();
+        }
+      });
+
+      _showMessage('Image shared successfully.');
+
+      _scrollToLatest();
+    } on AttachmentActionException catch (error) {
+      if (operationActive()) {
+        _showMessage(error.message);
+      }
+    } catch (_) {
+      if (operationActive()) {
+        _showMessage(
+          'Unable to confirm the image message. '
+          'Check the conversation before sending again.',
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _uploadingImage = false;
+          _imageProgress = null;
+        });
+      }
+    }
   }
 
   Future<void> _sendMessage() async {
@@ -404,7 +573,23 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                 ),
 
                 const SizedBox(height: 5),
+                if (_canUseAttachments &&
+                    message.hasImage &&
+                    !message.hasPendingWrites &&
+                    !localOnly) ...[
+                  ChatImageView(
+                    key: ValueKey('image-${message.id}'),
 
+                    loadImage: () {
+                      return widget.attachmentService!.downloadImage(
+                        groupId: widget.groupId,
+                        messageId: message.id,
+                      );
+                    },
+                  ),
+
+                  const SizedBox(height: 8),
+                ],
                 Text(
                   message.displayText,
                   style: TextStyle(
@@ -550,45 +735,226 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     );
   }
 
-  Widget _buildComposer() {
-    final enabled = _canSend;
+  Widget _buildAttachmentPanel() {
+    if (!_canUseAttachments) {
+      return const SizedBox.shrink();
+    }
 
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(
-            child: TextField(
-              controller: _controller,
-              enabled: enabled,
-              maxLength: ChatMessage.maximumLength,
-              minLines: 1,
-              maxLines: 4,
-              decoration: InputDecoration(
-                hintText: enabled
-                    ? 'Type a message...'
-                    : 'Membership verification required',
-                counterText: '',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
+    final colors = Theme.of(context).colorScheme;
+
+    if (_uploadingImage) {
+      final progress = _imageProgress;
+
+      final publishing = progress != null && progress >= 1;
+
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+
+        child: Card(
+          color: colors.secondaryContainer,
+
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.cloud_upload),
+
+                    const SizedBox(width: 8),
+
+                    Expanded(
+                      child: Text(
+                        publishing
+                            ? 'Publishing message...'
+                            : 'Uploading image...',
+                      ),
+                    ),
+
+                    if (progress != null) Text('${(progress * 100).round()}%'),
+                  ],
                 ),
-              ),
-              onChanged: (_) => setState(() {}),
+
+                const SizedBox(height: 12),
+
+                LinearProgressIndicator(
+                  value: publishing ? null : progress,
+
+                  semanticsLabel: 'Image upload progress',
+                ),
+              ],
             ),
           ),
+        ),
+      );
+    }
 
-          const SizedBox(width: 8),
+    final file = _selectedImage;
 
-          IconButton.filled(
-            tooltip: 'Send message',
-            onPressed: enabled && ChatMessage.isValidText(_controller.text)
-                ? _sendMessage
-                : null,
-            icon: const Icon(Icons.send),
+    if (file == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+
+      child: Card(
+        color: colors.secondaryContainer,
+
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.image_outlined, size: 32),
+
+                  const SizedBox(width: 12),
+
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      children: [
+                        Text(
+                          file.name,
+
+                          maxLines: 2,
+
+                          overflow: TextOverflow.ellipsis,
+                        ),
+
+                        const Text('JPEG or PNG · Up to 5 MiB'),
+                      ],
+                    ),
+                  ),
+
+                  IconButton(
+                    tooltip: 'Remove selected image',
+
+                    onPressed: () {
+                      setState(() {
+                        _selectedImage = null;
+                      });
+                    },
+
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 8),
+
+              const Text(
+                'Use the message field to add '
+                'an optional caption.',
+              ),
+
+              const SizedBox(height: 8),
+
+              FilledButton.icon(
+                onPressed: _sendSelectedImage,
+
+                icon: const Icon(Icons.send),
+
+                label: const Text('Send Image'),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Widget _buildComposer() {
+    final enabled = _canSend && !_uploadingImage;
+
+    final attachmentSelected = _selectedImage != null;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+
+      children: [
+        _buildAttachmentPanel(),
+
+        Padding(
+          padding: const EdgeInsets.all(12),
+
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+
+            children: [
+              // Only shown in the isolated demo.
+              if (widget.attachmentService?.isAvailable == true)
+                IconButton(
+                  tooltip: 'Attach image',
+
+                  onPressed:
+                      _canUseAttachments && !_pickingImage && !_uploadingImage
+                      ? _chooseImage
+                      : null,
+
+                  icon: const Icon(Icons.attach_file),
+                ),
+
+              Expanded(
+                child: TextField(
+                  controller: _controller,
+
+                  enabled: enabled,
+
+                  maxLength: ChatMessage.maximumLength,
+
+                  minLines: 1,
+
+                  maxLines: 4,
+
+                  decoration: InputDecoration(
+                    hintText: _uploadingImage
+                        ? 'Uploading image...'
+                        : attachmentSelected
+                        ? 'Add an optional caption...'
+                        : enabled
+                        ? 'Type a message...'
+                        : 'Membership verification required',
+
+                    counterText: '',
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+
+                  onChanged: (_) {
+                    setState(() {});
+                  },
+                ),
+              ),
+
+              const SizedBox(width: 8),
+
+              IconButton.filled(
+                tooltip: 'Send message',
+
+                onPressed:
+                    enabled &&
+                        !attachmentSelected &&
+                        ChatMessage.isValidText(_controller.text)
+                    ? _sendMessage
+                    : null,
+
+                icon: const Icon(Icons.send),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -661,6 +1027,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
   @override
   void dispose() {
     _listenerVersion++;
+    _attachmentEpoch++;
 
     unawaited(_authSubscription?.cancel());
     unawaited(_accessSubscription?.cancel());

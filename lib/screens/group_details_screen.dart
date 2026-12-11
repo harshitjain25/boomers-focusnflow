@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 
+import '../services/chat_attachment_service.dart';
 import '../services/notification_service.dart';
 import 'notifications_screen.dart';
 import '../models/study_group.dart';
@@ -227,17 +229,41 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
       return;
     }
 
+    final firestore = widget.service.firestore;
+
+    final auth = widget.service.auth;
+
+    final app = firestore.app;
+
+    ChatAttachmentService? attachmentService;
+
+    // Only initialize the attachment dependency
+    // for the isolated local Firebase demo.
+    if (app.options.projectId == 'demo-focusnflow' &&
+        app.name == 'focusnflow-local' &&
+        auth.app.name == app.name) {
+      final storage = FirebaseStorage.instanceFor(
+        app: app,
+        bucket: 'gs://demo-focusnflow.appspot.com',
+      );
+
+      attachmentService = ChatAttachmentService(
+        firestore: firestore,
+        auth: auth,
+        storage: storage,
+      );
+    }
+
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => GroupChatScreen(
           groupId: widget.groupId,
+
           groupName: group.name,
 
-          // Reuse the current Firebase environment.
-          service: GroupChatService(
-            firestore: widget.service.firestore,
-            auth: widget.service.auth,
-          ),
+          service: GroupChatService(firestore: firestore, auth: auth),
+
+          attachmentService: attachmentService,
         ),
       ),
     );

@@ -15,6 +15,7 @@ class SavedPlanService {
 
   Future<void> save({
     required StudySchedule schedule,
+    required Map<String, String> explanations,
     required DateTime generatedAt,
     required bool historyAdjusted,
   }) {
@@ -25,13 +26,7 @@ class SavedPlanService {
       'historyAdjusted': historyAdjusted,
       'blocks': [
         for (final block in schedule.blocks)
-          {
-            'taskId': block.task.id,
-            'title': block.task.title,
-            'start': Timestamp.fromDate(block.start),
-            'end': Timestamp.fromDate(block.end),
-            'deadline': Timestamp.fromDate(block.task.dueAt),
-          },
+          encodeSavedStudyBlock(block, explanations[block.task.id]!),
       ],
       'unscheduled': [
         for (final task in schedule.unscheduled)
@@ -47,4 +42,25 @@ class SavedPlanService {
   }
 
   Future<Map<String, dynamic>?> load() async => (await _plan.get()).data();
+}
+
+Map<String, dynamic> encodeSavedStudyBlock(
+  ScheduledStudyBlock block,
+  String explanation,
+) {
+  return {
+    'taskId': block.task.id,
+    'title': block.task.title,
+    'start': Timestamp.fromDate(block.start),
+    'end': Timestamp.fromDate(block.end),
+    'deadline': Timestamp.fromDate(block.task.dueAt),
+    'explanation': explanation,
+  };
+}
+
+String? savedStudyBlockExplanation(Map<String, dynamic> block) {
+  final explanation = block['explanation'];
+  return explanation is String && explanation.trim().isNotEmpty
+      ? explanation
+      : null;
 }

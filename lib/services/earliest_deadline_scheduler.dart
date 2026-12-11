@@ -17,7 +17,7 @@ class StudySchedule {
   final Map<String, String> unscheduledReasons;
 }
 
-int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
+Map<DateTime, int> studyMinutesByDay(Iterable<ScheduledStudyBlock> blocks) {
   final dailyMinutes = <DateTime, int>{};
 
   for (final block in blocks) {
@@ -36,7 +36,11 @@ int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
     }
   }
 
-  return dailyMinutes.values.fold<int>(
+  return dailyMinutes;
+}
+
+int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
+  return studyMinutesByDay(blocks).values.fold<int>(
     0,
     (maximum, minutes) => minutes > maximum ? minutes : maximum,
   );
@@ -138,6 +142,20 @@ List<SensitivityScenario> runSensitivityAnalysis({
   ];
 }
 
+int remainingSlackMinutes(StudyTask task, DateTime now) =>
+    task.dueAt.difference(now).inMinutes - task.durationMinutes;
+
+const studyBreakDuration = Duration(minutes: 10);
+
+bool requiresStudyBreak(
+  int breakAfterMinutes,
+  int studyMinutes,
+  StudyTask task,
+) =>
+    breakAfterMinutes > 0 &&
+    studyMinutes > 0 &&
+    studyMinutes + task.durationMinutes > breakAfterMinutes;
+
 StudySchedule scheduleByEarliestDeadline({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,
@@ -150,10 +168,8 @@ StudySchedule scheduleByEarliestDeadline({
   final remaining = tasksById.values.where((task) => !task.completed).toList()
     ..sort((first, second) {
       if (prioritizeBySlack) {
-        final firstSlack =
-            first.dueAt.difference(now).inMinutes - first.durationMinutes;
-        final secondSlack =
-            second.dueAt.difference(now).inMinutes - second.durationMinutes;
+        final firstSlack = remainingSlackMinutes(first, now);
+        final secondSlack = remainingSlackMinutes(second, now);
         final bySlack = firstSlack.compareTo(secondSlack);
         if (bySlack != 0) return bySlack;
       }
@@ -305,7 +321,6 @@ scheduleWithBoundedSearch({
   final stopwatch = Stopwatch()..start();
   const maxStates = 10000;
   const maxDepth = 64;
-  const breakDuration = Duration(minutes: 10);
 
   final allTasks = tasks.toList();
   final pending = allTasks.where((task) => !task.completed).toList()
@@ -324,10 +339,8 @@ scheduleWithBoundedSearch({
     int studyMinutes,
     StudyTask task,
   ) {
-    if (breakAfterMinutes > 0 &&
-        studyMinutes > 0 &&
-        studyMinutes + task.durationMinutes > breakAfterMinutes) {
-      return previousEnd.add(breakDuration);
+    if (requiresStudyBreak(breakAfterMinutes, studyMinutes, task)) {
+      return previousEnd.add(studyBreakDuration);
     }
     return previousEnd;
   }
@@ -352,7 +365,7 @@ scheduleWithBoundedSearch({
         break;
       }
 
-      if (block.start.difference(previousEnd) >= breakDuration) {
+      if (block.start.difference(previousEnd) >= studyBreakDuration) {
         studyMinutes = 0;
       }
       validPrefix.add(block);
@@ -435,7 +448,8 @@ scheduleWithBoundedSearch({
         }
 
         final end = start.add(Duration(minutes: task.durationMinutes));
-        final continuedMinutes = start.difference(nextStart) >= breakDuration
+        final continuedMinutes =
+            start.difference(nextStart) >= studyBreakDuration
             ? 0
             : studyMinutes;
 

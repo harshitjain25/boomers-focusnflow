@@ -441,6 +441,53 @@ match /courses/{courseId} {
 // Group Study Session Security
 // ========================================
 
+// Shared focus timer. The server timestamp anchors each state transition.
+match /groups/{groupId}/timers/{timerId} {
+  function validTimer(d) {
+    return timerId == 'focus'
+      && d.keys().hasOnly(['status', 'durationSeconds', 'remainingSeconds', 'version', 'updatedAt'])
+      && d.keys().hasAll(['status', 'durationSeconds', 'remainingSeconds', 'version', 'updatedAt'])
+      && d.status in ['idle', 'running', 'paused']
+      && d.durationSeconds is int
+      && d.durationSeconds >= 60 && d.durationSeconds <= 10800
+      && d.durationSeconds % 60 == 0
+      && d.remainingSeconds is int
+      && d.remainingSeconds > 0 && d.remainingSeconds <= d.durationSeconds
+      && d.version is int
+      && d.updatedAt == request.time;
+  }
+
+  function validTransition(old, next) {
+    let elapsed = old.updatedAt + duration.value(old.remainingSeconds - next.remainingSeconds, 's');
+    return (next.status == 'idle' && next.remainingSeconds == next.durationSeconds)
+      || (next.status == 'running'
+        && next.durationSeconds == old.durationSeconds
+        && (
+          (old.status == 'idle' && next.remainingSeconds == old.durationSeconds)
+          || (old.status == 'paused' && next.remainingSeconds == old.remainingSeconds)
+          || (old.status == 'running'
+              && request.time >= old.updatedAt + duration.value(old.remainingSeconds, 's')
+              && next.remainingSeconds == old.durationSeconds)
+        ))
+      || (next.status == 'paused' && old.status == 'running'
+        && next.durationSeconds == old.durationSeconds
+        && next.remainingSeconds <= old.remainingSeconds
+        && request.time < old.updatedAt + duration.value(old.remainingSeconds, 's')
+        && request.time >= elapsed - duration.value(3, 's')
+        && request.time <= elapsed + duration.value(3, 's'));
+  }
+
+  allow get: if timerId == 'focus' && isGroupMember(groupId);
+  allow create: if isGroupOwner(groupId) && validTimer(request.resource.data)
+    && request.resource.data.version == 1
+    && request.resource.data.status in ['idle', 'running']
+    && request.resource.data.remainingSeconds == request.resource.data.durationSeconds;
+  allow update: if isGroupOwner(groupId) && validTimer(request.resource.data)
+    && request.resource.data.version == resource.data.version + 1
+    && validTransition(resource.data, request.resource.data);
+  allow list, delete: if false;
+}
+
 match /groups/{groupId}/sessions/{sessionId} {
 
   // Only current group members can read sessions.

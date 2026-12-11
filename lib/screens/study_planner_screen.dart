@@ -68,9 +68,29 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       final riskWarnings = deadlineRiskWarnings(boundedSearch.schedule, now);
+      final sensitivityResults = runSensitivityAnalysis(
+        tasks: tasks,
+        availability: availability,
+        now: now,
+        breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
+      );
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
+          String sensitivitySummary(StudySchedule schedule) {
+            final count = schedule.blocks.length;
+            final total = count + schedule.unscheduled.length;
+            final percent = total == 0 ? 0 : (100 * count / total).round();
+
+            final minutes = schedule.unscheduled
+                .where((task) => task.durationMinutes > 0)
+                .fold<int>(0, (sum, task) => sum + task.durationMinutes);
+
+            return 'Scheduled: $count of $total ($percent%)\n'
+                'Unscheduled work: $minutes min\n'
+                'Busiest day: ${busiestDayMinutes(schedule.blocks)} min';
+          }
+
           String summarize(StudySchedule schedule) {
             final scheduled = schedule.blocks.length;
             final total = scheduled + schedule.unscheduled.length;
@@ -135,6 +155,32 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text('• $warning'),
                     ),
+                const Divider(height: 24),
+                Text(
+                  'Sensitivity analysis',
+                  style: Theme.of(dialogContext).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'What-if scenarios. Your saved tasks and profile '
+                  'are unchanged.',
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Current schedule',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(sensitivitySummary(boundedSearch.schedule)),
+                if (boundedSearch.hitLimit) const Text('Search limit reached.'),
+                for (final scenario in sensitivityResults) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    scenario.label,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Text(sensitivitySummary(scenario.schedule)),
+                  if (scenario.hitLimit) const Text('Search limit reached.'),
+                ],
                 if (boundedSearch.hitLimit)
                   const Text(
                     'Search limit reached. Showing the best result found.',

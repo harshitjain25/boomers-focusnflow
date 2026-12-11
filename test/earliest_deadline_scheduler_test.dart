@@ -199,4 +199,33 @@ void main() {
 
     expect(warnings, contains('Tight task: Tight deadline (0 min remaining)'));
   });
+
+  test('sensitivity analysis compares duration and availability', () {
+    final deadline = monday.add(const Duration(hours: 1));
+
+    final tasks = [task('a', deadline, 30), task('b', deadline, 30)];
+
+    final results = runSensitivityAnalysis(
+      tasks: tasks,
+      availability: [fourToFive],
+      now: monday,
+    );
+
+    expect(results.length, 3);
+
+    expect(results[0].schedule.blocks.length, 2);
+    expect(results[0].schedule.unscheduled, isEmpty);
+    expect(busiestDayMinutes(results[0].schedule.blocks), 48);
+
+    expect(results[1].schedule.blocks.length, 1);
+    expect(results[1].schedule.unscheduled.length, 1);
+
+    expect(results[2].schedule.blocks.length, 1);
+    expect(results[2].schedule.unscheduled.length, 1);
+
+    expect(tasks[0].durationMinutes, 30);
+    expect(tasks[1].durationMinutes, 30);
+    expect(fourToFive.startMinute, 960);
+    expect(fourToFive.endMinute, 1020);
+  });
 }

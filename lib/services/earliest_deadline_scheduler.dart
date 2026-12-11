@@ -74,6 +74,70 @@ List<String> deadlineRiskWarnings(StudySchedule schedule, DateTime now) {
   return warnings;
 }
 
+typedef SensitivityScenario = ({
+  String label,
+  StudySchedule schedule,
+  bool hitLimit,
+});
+
+List<SensitivityScenario> runSensitivityAnalysis({
+  required List<StudyTask> tasks,
+  required List<StudyWindow> availability,
+  required DateTime now,
+  int breakAfterMinutes = 0,
+}) {
+  List<StudyTask> scaleDurations(int percent) {
+    return [
+      for (final task in tasks)
+        if (task.completed || task.durationMinutes <= 0)
+          task
+        else
+          StudyTask(
+            id: task.id,
+            title: task.title,
+            dueAt: task.dueAt,
+            durationMinutes: (task.durationMinutes * percent + 99) ~/ 100,
+            completed: task.completed,
+            prerequisiteIds: task.prerequisiteIds,
+            importance: task.importance,
+            difficulty: task.difficulty,
+          ),
+    ];
+  }
+
+  final reducedAvailability = [
+    for (final window in availability)
+      StudyWindow(
+        weekday: window.weekday,
+        startMinute: window.startMinute,
+        endMinute:
+            window.startMinute +
+            ((window.endMinute - window.startMinute) * 80 ~/ 100),
+      ),
+  ];
+
+  SensitivityScenario run(
+    String label,
+    List<StudyTask> scenarioTasks,
+    List<StudyWindow> scenarioAvailability,
+  ) {
+    final result = scheduleWithBoundedSearch(
+      tasks: scenarioTasks,
+      availability: scenarioAvailability,
+      now: now,
+      breakAfterMinutes: breakAfterMinutes,
+    );
+
+    return (label: label, schedule: result.schedule, hitLimit: result.hitLimit);
+  }
+
+  return [
+    run('20% shorter tasks', scaleDurations(80), availability),
+    run('20% longer tasks', scaleDurations(120), availability),
+    run('20% less study availability', tasks, reducedAvailability),
+  ];
+}
+
 StudySchedule scheduleByEarliestDeadline({
   required Iterable<StudyTask> tasks,
   required List<StudyWindow> availability,

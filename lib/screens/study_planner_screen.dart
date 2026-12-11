@@ -10,6 +10,7 @@ import '../services/study_task_service.dart';
 import '../services/study_history.dart';
 import '../services/app_insights.dart';
 import '../services/saved_plan_service.dart';
+import '../services/schedule_explanations.dart';
 import 'course_groups_screen.dart';
 
 class StudyPlannerScreen extends StatefulWidget {
@@ -85,14 +86,15 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                         'Includes history-adjusted duration estimates.',
                       ),
                     const Divider(),
-                    for (final block in plan['blocks'] as List)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Text(
-                          "${block['title']}\n"
-                          "${_formatDueAt(context, (block['start'] as Timestamp).toDate())} to "
-                          "${_formatDueAt(context, (block['end'] as Timestamp).toDate())}",
-                        ),
+                    for (final block
+                        in (plan['blocks'] as List)
+                            .cast<Map<String, dynamic>>())
+                      _studyBlock(
+                        context,
+                        title: block['title'] as String,
+                        start: (block['start'] as Timestamp).toDate(),
+                        end: (block['end'] as Timestamp).toDate(),
+                        explanation: savedStudyBlockExplanation(block),
                       ),
                     if ((plan['unscheduled'] as List).isNotEmpty)
                       const Text(
@@ -120,6 +122,31 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         );
       }
     }
+  }
+
+  Widget _studyBlock(
+    BuildContext context, {
+    required String title,
+    required DateTime start,
+    required DateTime end,
+    required String? explanation,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '$title\n${_formatDueAt(context, start)} to ${_formatDueAt(context, end)}',
+          ),
+          if (explanation != null)
+            Text(
+              'Why this time? $explanation',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _completeTask(StudyTask task, bool completed) async {
@@ -237,6 +264,32 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         now: now,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
+      Map<String, String> explanations(
+        StudySchedule schedule,
+        ScheduleAlgorithm algorithm,
+      ) => explainSchedule(
+        schedule: schedule,
+        algorithm: algorithm,
+        now: now,
+        tasks: planningTasks,
+        breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
+      );
+
+      final baselineExplanations = explanations(
+        baseline,
+        ScheduleAlgorithm.earliestDeadline,
+      );
+      final slackExplanations = slack == null
+          ? null
+          : explanations(slack, ScheduleAlgorithm.slackPriority);
+      final prerequisiteExplanations = explanations(
+        prerequisiteAware,
+        ScheduleAlgorithm.prerequisiteAware,
+      );
+      final boundedExplanations = explanations(
+        boundedSearch.schedule,
+        ScheduleAlgorithm.boundedSearch,
+      );
       final riskWarnings = deadlineRiskWarnings(boundedSearch.schedule, now);
       unawaited(
         AppInsights.event(
@@ -272,7 +325,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 'Busiest day: ${busiestDayMinutes(schedule.blocks)} min';
           }
 
-          String summarize(StudySchedule schedule) {
+          List<Widget> summarize(
+            StudySchedule schedule,
+            Map<String, String> blockExplanations,
+          ) {
             final scheduled = schedule.blocks.length;
             final total = scheduled + schedule.unscheduled.length;
             final percent = total == 0 ? 0 : (100 * scheduled / total).round();
@@ -281,17 +337,26 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 .fold<int>(0, (total, task) => total + task.durationMinutes);
 
             return [
-              'Scheduled by deadline: $scheduled of $total ($percent%)',
-              'Unscheduled work: $minutes min',
-              'Busiest day: ${busiestDayMinutes(schedule.blocks)} min',
+              Text(
+                'Scheduled by deadline: $scheduled of $total ($percent%)\n'
+                'Unscheduled work: $minutes min\n'
+                'Busiest day: ${busiestDayMinutes(schedule.blocks)} min',
+              ),
               for (final block in schedule.blocks)
-                '${block.task.title}\n'
-                    '${_formatDueAt(dialogContext, block.start)} to '
-                    '${_formatDueAt(dialogContext, block.end)}',
-              if (schedule.unscheduled.isNotEmpty) 'Unscheduled tasks',
+                _studyBlock(
+                  dialogContext,
+                  title: block.task.title,
+                  start: block.start,
+                  end: block.end,
+                  explanation: blockExplanations[block.task.id]!,
+                ),
+              if (schedule.unscheduled.isNotEmpty)
+                const Text('Unscheduled tasks'),
               for (final task in schedule.unscheduled)
-                '• ${task.title} (${schedule.unscheduledReasons[task.id]})',
-            ].join('\n');
+                Text(
+                  '• ${task.title} (${schedule.unscheduledReasons[task.id]})',
+                ),
+            ];
           }
 
           return AlertDialog(
@@ -332,7 +397,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   ),
                 const SizedBox(height: 12),
                 const Text('Earliest deadline'),
-                Text(summarize(baseline)),
+                ...summarize(baseline, baselineExplanations),
                 const Divider(height: 24),
                 if (slack == null)
                   const Text(
@@ -341,14 +406,14 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   )
                 else ...[
                   const Text('Slack priority'),
-                  Text(summarize(slack)),
+                  ...summarize(slack, slackExplanations!),
                 ],
                 const Divider(height: 24),
                 const Text('Prerequisite-aware'),
-                Text(summarize(prerequisiteAware)),
+                ...summarize(prerequisiteAware, prerequisiteExplanations),
                 const Divider(height: 24),
                 const Text('Bounded search'),
-                Text(summarize(boundedSearch.schedule)),
+                ...summarize(boundedSearch.schedule, boundedExplanations),
                 Text('Runtime: ${boundedSearch.elapsedMicroseconds} µs'),
                 const Divider(height: 24),
                 Text(
@@ -413,6 +478,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         try {
           await _savedPlans.save(
             schedule: boundedSearch.schedule,
+            explanations: boundedExplanations,
             generatedAt: now,
             historyAdjusted: useHistory,
           );

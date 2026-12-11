@@ -8,8 +8,13 @@ import 'group_details_screen.dart';
 
 class CourseGroupsScreen extends StatefulWidget {
   final CourseGroupService? service;
+  final List<String> preferredCourseIds;
 
-  const CourseGroupsScreen({super.key, this.service});
+  const CourseGroupsScreen({
+    super.key,
+    this.service,
+    this.preferredCourseIds = const [],
+  });
 
   @override
   State<CourseGroupsScreen> createState() => _CourseGroupsScreenState();
@@ -97,7 +102,10 @@ class _CourseGroupsScreenState extends State<CourseGroupsScreen> {
   List<Widget> _buildCourseContent(List<StudyCourse> courses) {
     final selectedCourse = courses.firstWhere(
       (course) => course.id == _selectedCourseId,
-      orElse: () => courses.first,
+      orElse: () => courses.firstWhere(
+        (course) => widget.preferredCourseIds.contains(course.id),
+        orElse: () => courses.first,
+      ),
     );
 
     return [

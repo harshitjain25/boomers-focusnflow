@@ -1,9 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/study_task.dart';
 import '../services/earliest_deadline_scheduler.dart';
 import '../services/profile_service.dart';
 import '../services/study_task_service.dart';
+import '../services/study_history.dart';
+import '../services/app_insights.dart';
+import '../services/saved_plan_service.dart';
+import 'course_groups_screen.dart';
 
 class StudyPlannerScreen extends StatefulWidget {
   const StudyPlannerScreen({super.key, required this.userId});
@@ -18,6 +25,158 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
   late final _service = StudyTaskService(widget.userId);
   late var _tasks = _service.watchTasks();
   bool _generatingSchedule = false;
+  bool _useHistory = false;
+  late final _savedPlans = SavedPlanService(widget.userId);
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(AppInsights.event('planner_opened'));
+  }
+
+  Future<void> _testCrash() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Crashlytics test'),
+        content: const Text(
+          'This intentionally closes the debug app. Reopen it to upload the test report.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Test crash'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) AppInsights.crashForDemo();
+  }
+
+  Future<void> _showSavedPlan() async {
+    try {
+      final plan = await _savedPlans.load();
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Saved study plan'),
+          scrollable: true,
+          content: plan == null
+              ? const Text(
+                  'No plan saved yet. Generate a schedule and save it.',
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Generated: ${_formatDueAt(context, (plan['generatedAt'] as Timestamp).toDate())}',
+                    ),
+                    const Text(
+                      'Snapshot only. Regenerate if your tasks or availability change.',
+                    ),
+                    if (plan['historyAdjusted'] == true)
+                      const Text(
+                        'Includes history-adjusted duration estimates.',
+                      ),
+                    const Divider(),
+                    for (final block in plan['blocks'] as List)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          "${block['title']}\n"
+                          "${_formatDueAt(context, (block['start'] as Timestamp).toDate())} to "
+                          "${_formatDueAt(context, (block['end'] as Timestamp).toDate())}",
+                        ),
+                      ),
+                    if ((plan['unscheduled'] as List).isNotEmpty)
+                      const Text(
+                        'Unscheduled tasks',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    for (final task in plan['unscheduled'] as List)
+                      Text("• ${task['title']}: ${task['reason']}"),
+                    for (final warning in plan['riskWarnings'] as List)
+                      Text('• $warning'),
+                  ],
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not load saved plan.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _completeTask(StudyTask task, bool completed) async {
+    if (!completed) {
+      await _write(() => _service.setCompleted(task.id, false));
+      return;
+    }
+    var input = '';
+    final form = GlobalKey<FormState>();
+    final actual = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Complete task'),
+        content: Form(
+          key: form,
+          child: TextFormField(
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'Actual study minutes (optional)',
+              helperText: 'Used only for personal study estimates.',
+            ),
+            onChanged: (value) => input = value,
+            validator: (value) {
+              if ((value ?? '').trim().isEmpty) return null;
+              final number = int.tryParse(value!.trim());
+              return number == null || number < 1 || number > 1440
+                  ? 'Enter 1 to 1440 minutes.'
+                  : null;
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (form.currentState!.validate()) {
+                Navigator.pop(context, int.tryParse(input.trim()) ?? 0);
+              }
+            },
+            child: const Text('Complete'),
+          ),
+        ],
+      ),
+    );
+    if (actual == null || !mounted) return;
+    await _write(
+      () => _service.setCompleted(
+        task.id,
+        true,
+        actualMinutes: actual == 0 ? null : actual,
+        estimatedAtCompletion: actual == 0 ? null : task.durationMinutes,
+      ),
+    );
+  }
 
   Future<void> _generateSchedule(List<StudyTask> tasks) async {
     setState(() => _generatingSchedule = true);
@@ -39,42 +198,64 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       }
 
       final now = DateTime.now();
+      final useHistory = _useHistory;
+      final planningTasks = useHistory ? adjustFromHistory(tasks) : tasks;
+      final courses = profile?.courseIds ?? const <String>[];
+      final historyNotes = <String>[
+        if (useHistory)
+          for (var i = 0; i < tasks.length; i++)
+            if (!tasks[i].completed && tasks[i].durationMinutes > 0)
+              historySampleCount(tasks[i], tasks) < 3
+                  ? '${tasks[i].title}: limited history; original estimate retained.'
+                  : '${tasks[i].title}: ${tasks[i].durationMinutes} → ${planningTasks[i].durationMinutes} min (based on completed tasks).',
+      ];
       final baseline = scheduleByEarliestDeadline(
-        tasks: tasks,
+        tasks: planningTasks,
         availability: availability,
         now: now,
       );
-      final needsEstimate = tasks.any(
+      final needsEstimate = planningTasks.any(
         (task) => !task.completed && task.durationMinutes <= 0,
       );
       final slack = needsEstimate
           ? null
           : scheduleByEarliestDeadline(
-              tasks: tasks,
+              tasks: planningTasks,
               availability: availability,
               now: now,
               prioritizeBySlack: true,
             );
       final prerequisiteAware = scheduleByEarliestDeadline(
-        tasks: tasks,
+        tasks: planningTasks,
         availability: availability,
         now: now,
         respectPrerequisites: true,
       );
       final boundedSearch = scheduleWithBoundedSearch(
-        tasks: tasks,
+        tasks: planningTasks,
         availability: availability,
         now: now,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       final riskWarnings = deadlineRiskWarnings(boundedSearch.schedule, now);
+      unawaited(
+        AppInsights.event(
+          'plan_generated',
+          parameters: {
+            'tasks_scheduled': boundedSearch.schedule.blocks.length,
+            'tasks_total':
+                boundedSearch.schedule.blocks.length +
+                boundedSearch.schedule.unscheduled.length,
+          },
+        ),
+      );
       final sensitivityResults = runSensitivityAnalysis(
-        tasks: tasks,
+        tasks: planningTasks,
         availability: availability,
         now: now,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
-      await showDialog<void>(
+      final save = await showDialog<bool>(
         context: context,
         builder: (dialogContext) {
           String sensitivitySummary(StudySchedule schedule) {
@@ -84,7 +265,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
 
             final minutes = schedule.unscheduled
                 .where((task) => task.durationMinutes > 0)
-                .fold<int>(0, (sum, task) => sum + task.durationMinutes);
+                .fold<int>(0, (total, task) => total + task.durationMinutes);
 
             return 'Scheduled: $count of $total ($percent%)\n'
                 'Unscheduled work: $minutes min\n'
@@ -97,7 +278,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
             final percent = total == 0 ? 0 : (100 * scheduled / total).round();
             final minutes = schedule.unscheduled
                 .where((task) => task.durationMinutes > 0)
-                .fold<int>(0, (sum, task) => sum + task.durationMinutes);
+                .fold<int>(0, (total, task) => total + task.durationMinutes);
 
             return [
               'Scheduled by deadline: $scheduled of $total ($percent%)',
@@ -121,6 +302,34 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Today and the next six days'),
+                if (useHistory) ...[
+                  const SizedBox(height: 8),
+                  const Text('History-adjusted estimates'),
+                  for (final note in historyNotes) Text('• $note'),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  courses.isEmpty
+                      ? 'Add enrolled courses in My Profile to discover related groups.'
+                      : 'Study resources: explore groups for ${courses.join(', ')}.',
+                ),
+                if (courses.isNotEmpty)
+                  TextButton.icon(
+                    icon: const Icon(Icons.groups_outlined),
+                    label: const Text('Browse course groups'),
+                    onPressed: () => Navigator.of(dialogContext).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => Scaffold(
+                          appBar: AppBar(title: const Text('Course groups')),
+                          body: SafeArea(
+                            child: CourseGroupsScreen(
+                              preferredCourseIds: courses,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 const Text('Earliest deadline'),
                 Text(summarize(baseline)),
@@ -192,10 +401,42 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 onPressed: () => Navigator.pop(dialogContext),
                 child: const Text('Close'),
               ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: const Text('Save bounded plan'),
+              ),
             ],
           );
         },
       );
+      if (save == true && mounted) {
+        try {
+          await _savedPlans.save(
+            schedule: boundedSearch.schedule,
+            generatedAt: now,
+            historyAdjusted: useHistory,
+          );
+          unawaited(
+            AppInsights.event(
+              'plan_saved',
+              parameters: {
+                'tasks_scheduled': boundedSearch.schedule.blocks.length,
+              },
+            ),
+          );
+          if (mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Study plan saved.')));
+          }
+        } catch (_) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Could not save plan. Try again.')),
+            );
+          }
+        }
+      }
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -258,6 +499,43 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Use past study times'),
+                  value: _useHistory,
+                  onChanged: _generatingSchedule
+                      ? null
+                      : (value) => setState(() => _useHistory = value),
+                ),
+              ),
+              TextButton(
+                onPressed: _showSavedPlan,
+                child: const Text('Saved plan'),
+              ),
+            ],
+          ),
+        ),
+        ValueListenableBuilder<bool>(
+          valueListenable: AppInsights.plannerTips,
+          builder: (context, showTips, _) => showTips
+              ? const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  child: Text(
+                    'Planner tip: leave extra time before deadlines and use realistic duration estimates.',
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
+        if (AppInsights.allowTestCrash)
+          TextButton(
+            onPressed: _testCrash,
+            child: const Text('Crashlytics demo test'),
+          ),
         Expanded(
           child: StreamBuilder<List<StudyTask>>(
             stream: _tasks,
@@ -318,9 +596,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                       leading: Checkbox(
                         value: task.completed,
                         semanticLabel: 'Complete ${task.title}',
-                        onChanged: (value) => _write(
-                          () => _service.setCompleted(task.id, value!),
-                        ),
+                        onChanged: (value) => _completeTask(task, value!),
                       ),
                       title: Text(task.title),
                       subtitle: Text(

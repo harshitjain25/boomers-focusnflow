@@ -1,0 +1,32 @@
+case | algorithm | scheduled | missing min | peak min | overlaps | dependency violations | late blocks | median µs | order
+Normal | EDF | 3/3 | 0 | 120 | 0 | 1 | 0 | 3137 | quiz,draft,outline
+Normal | Slack | 3/3 | 0 | 120 | 0 | 1 | 0 | 3106 | quiz,draft,outline
+Normal | Prereq | 3/3 | 0 | 120 | 0 | 0 | 0 | 3189 | quiz,outline,draft
+Normal | Bounded | 3/3 | 0 | 120 | 0 | 0 | 0 | 15578 | quiz,outline,draft
+Boundary | EDF | 1/1 | 0 | 30 | 0 | 0 | 0 | 2937 | a
+Boundary | Slack | 1/1 | 0 | 30 | 0 | 0 | 0 | 2942 | a
+Boundary | Prereq | 1/1 | 0 | 30 | 0 | 0 | 0 | 2932 | a
+Boundary | Bounded | 1/1 | 0 | 30 | 0 | 0 | 0 | 6992 | a
+Overload | EDF | 1/2 | 30 | 30 | 0 | 0 | 0 | 2940 | a
+Overload | Slack | 1/2 | 30 | 30 | 0 | 0 | 0 | 2916 | a
+Overload | Prereq | 1/2 | 30 | 30 | 0 | 0 | 0 | 2906 | a
+Overload | Bounded | 1/2 | 30 | 30 | 0 | 0 | 0 | 7567 | a
+Missing estimate | EDF | 1/2 | 0 | 30 | 0 | 0 | 0 | 2923 | valid
+Missing estimate | Prereq | 1/2 | 0 | 30 | 0 | 0 | 0 | 2884 | valid
+Missing estimate | Bounded | 1/2 | 0 | 30 | 0 | 0 | 0 | 6962 | valid
+Cycle | EDF | 2/2 | 0 | 60 | 0 | 1 | 0 | 3033 | a,b
+Cycle | Slack | 2/2 | 0 | 60 | 0 | 1 | 0 | 2995 | a,b
+Cycle | Prereq | 0/2 | 60 | 0 | 0 | 0 | 0 | 2855 | 
+Cycle | Bounded | 0/2 | 60 | 0 | 0 | 0 | 0 | 5650 | 
+Class overlap | EDF | 1/2 | 60 | 30 | 0 | 0 | 0 | 3362 | b
+Class overlap | Slack | 1/2 | 60 | 30 | 0 | 0 | 0 | 3419 | b
+Class overlap | Prereq | 1/2 | 60 | 30 | 0 | 0 | 0 | 3378 | b
+Class overlap | Bounded | 1/2 | 60 | 30 | 0 | 0 | 0 | 8549 | b
+Longer draft | EDF | 2/3 | 30 | 120 | 0 | 1 | 0 | 3019 | quiz,draft
+Longer draft | Slack | 2/3 | 30 | 120 | 0 | 1 | 0 | 3010 | quiz,draft
+Longer draft | Prereq | 2/3 | 90 | 60 | 0 | 0 | 0 | 3017 | quiz,outline
+Longer draft | Bounded | 2/3 | 30 | 120 | 0 | 0 | 0 | 11312 | outline,draft
+Search benefit | EDF | 2/3 | 60 | 60 | 0 | 0 | 0 | 3491 | outline,draft
+Search benefit | Slack | 3/3 | 0 | 120 | 0 | 0 | 0 | 3577 | practice,outline,draft
+Search benefit | Prereq | 2/3 | 60 | 60 | 0 | 0 | 0 | 3497 | outline,draft
+Search benefit | Bounded | 3/3 | 0 | 120 | 0 | 0 | 0 | 15372 | practice,outline,draft

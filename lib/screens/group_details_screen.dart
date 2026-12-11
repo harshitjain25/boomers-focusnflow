@@ -15,6 +15,7 @@ import '../services/group_chat_service.dart';
 import '../services/study_session_service.dart';
 
 import 'group_chat_screen.dart';
+import 'focus_timer_screen.dart';
 import 'study_sessions_screen.dart';
 
 class GroupDetailsScreen extends StatefulWidget {
@@ -517,7 +518,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
   // Group activities
   // ============================================
 
-  Widget _buildGroupActivities(StudyGroup group) {
+  Widget _buildGroupActivities(StudyGroup group, bool isOwner) {
     final schedulingAvailable = _sessionService.isAvailable;
 
     return Card(
@@ -587,15 +588,25 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
                 ? null
                 : () => _openNotifications(group),
           ),
-          // Preserve the existing timer placeholder.
-          const ListTile(
-            leading: Icon(Icons.timer_outlined),
-
-            title: Text('Shared Focus Timer'),
-
-            subtitle: Text('Integration pending'),
-
-            enabled: false,
+          ListTile(
+            leading: const Icon(Icons.timer_outlined),
+            title: const Text('Shared Focus Timer'),
+            subtitle: const Text('Focus together with a synchronized timer'),
+            enabled: !_busy,
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _busy
+                ? null
+                : () => Navigator.push<void>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => FocusTimerScreen(
+                        firestore: widget.service.firestore,
+                        groupId: widget.groupId,
+                        groupName: group.name,
+                        isOwner: isOwner,
+                      ),
+                    ),
+                  ),
           ),
         ],
       ),
@@ -683,7 +694,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
             const SizedBox(height: 8),
 
             // Group Chat, Study Sessions and Focus Timer.
-            _buildGroupActivities(group),
+            _buildGroupActivities(group, isOwner),
 
             const SizedBox(height: 20),
 

@@ -179,6 +179,13 @@ match /groups/{groupId}/messages/{messageId} {
         allow read, create, update: if request.auth != null
           && request.auth.uid == userId;
       }
+
+      // Personal saved study plans are private to their owner.
+      match /studyPlans/{planId} {
+        allow get, create, update: if planId == 'current'
+          && request.auth != null && request.auth.uid == userId;
+        allow list, delete: if false;
+      }
     }
 
     // Campus study room discovery.

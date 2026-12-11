@@ -36,6 +36,8 @@ class StudyTaskService {
           .toList(),
       importance: _readLevel(data['importance']),
       difficulty: _readLevel(data['difficulty']),
+      actualMinutes: data['actualMinutes'] as int?,
+      estimatedAtCompletion: data['estimatedAtCompletion'] as int?,
     );
   }
 
@@ -64,7 +66,16 @@ class StudyTaskService {
     }
   }
 
-  Future<void> setCompleted(String taskId, bool completed) {
-    return _tasks.doc(taskId).update({'completed': completed});
+  Future<void> setCompleted(
+    String taskId,
+    bool completed, {
+    int? actualMinutes,
+    int? estimatedAtCompletion,
+  }) {
+    return _tasks.doc(taskId).update({
+      'completed': completed,
+      'actualMinutes': completed ? actualMinutes : null,
+      'estimatedAtCompletion': completed ? estimatedAtCompletion : null,
+    });
   }
 }

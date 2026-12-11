@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/study_task.dart';
+import '../models/user_profile.dart';
 import '../services/earliest_deadline_scheduler.dart';
 import '../services/profile_service.dart';
 import '../services/study_task_service.dart';
@@ -225,6 +226,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       }
 
       final now = DateTime.now();
+      final maxDailyStudyMinutes = profile?.maxDailyStudyMinutes ?? 0;
       final useHistory = _useHistory;
       final planningTasks = useHistory ? adjustFromHistory(tasks) : tasks;
       final courses = profile?.courseIds ?? const <String>[];
@@ -240,6 +242,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         tasks: planningTasks,
         availability: availability,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
       );
       final needsEstimate = planningTasks.any(
         (task) => !task.completed && task.durationMinutes <= 0,
@@ -250,18 +253,21 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               tasks: planningTasks,
               availability: availability,
               now: now,
+              maxDailyStudyMinutes: maxDailyStudyMinutes,
               prioritizeBySlack: true,
             );
       final prerequisiteAware = scheduleByEarliestDeadline(
         tasks: planningTasks,
         availability: availability,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         respectPrerequisites: true,
       );
       final boundedSearch = scheduleWithBoundedSearch(
         tasks: planningTasks,
         availability: availability,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       Map<String, String> explanations(
@@ -271,6 +277,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         schedule: schedule,
         algorithm: algorithm,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         tasks: planningTasks,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
@@ -306,6 +313,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         tasks: planningTasks,
         availability: availability,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       final save = await showDialog<bool>(
@@ -367,6 +375,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Today and the next six days'),
+                Text(
+                  'Maximum daily study time: '
+                  '${dailyStudyLimitOptions[maxDailyStudyMinutes]}',
+                ),
                 if (useHistory) ...[
                   const SizedBox(height: 8),
                   const Text('History-adjusted estimates'),

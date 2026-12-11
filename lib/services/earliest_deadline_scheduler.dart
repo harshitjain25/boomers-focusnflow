@@ -17,26 +17,99 @@ class StudySchedule {
   final Map<String, String> unscheduledReasons;
 }
 
+DateTime _localDay(DateTime time) {
+  final local = time.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}
+
+DateTime _nextLocalDay(DateTime day) =>
+    DateTime(day.year, day.month, day.day + 1);
+
+Iterable<({DateTime day, Duration duration})> studyPortionsByDay(
+  DateTime start,
+  DateTime end,
+) sync* {
+  var cursor = start.toLocal();
+  while (cursor.isBefore(end)) {
+    final day = _localDay(cursor);
+    final midnight = _nextLocalDay(day);
+    final cutoff = end.isBefore(midnight) ? end : midnight;
+    yield (day: day, duration: cutoff.difference(cursor));
+    cursor = cutoff;
+  }
+}
+
 Map<DateTime, int> studyMinutesByDay(Iterable<ScheduledStudyBlock> blocks) {
   final dailyMinutes = <DateTime, int>{};
-
   for (final block in blocks) {
-    var start = block.start.toLocal();
-    final end = block.end.toLocal();
+    for (final portion in studyPortionsByDay(block.start, block.end)) {
+      dailyMinutes[portion.day] =
+          (dailyMinutes[portion.day] ?? 0) + portion.duration.inMinutes;
+    }
+  }
+  return dailyMinutes;
+}
 
-    while (start.isBefore(end)) {
-      final day = DateTime(start.year, start.month, start.day);
-      final nextDay = DateTime(start.year, start.month, start.day + 1);
-      final cutoff = end.isBefore(nextDay) ? end : nextDay;
+class _DailyStudyBudget {
+  _DailyStudyBudget(int minutes) : limit = Duration(minutes: minutes);
 
-      dailyMinutes[day] =
-          (dailyMinutes[day] ?? 0) + cutoff.difference(start).inMinutes;
+  final Duration limit;
+  final _used = <DateTime, Duration>{};
 
-      start = cutoff;
+  Duration remaining(DateTime day) => limit - (_used[day] ?? Duration.zero);
+
+  void record(ScheduledStudyBlock block, {bool remove = false}) {
+    for (final portion in studyPortionsByDay(block.start, block.end)) {
+      final used = _used[portion.day] ?? Duration.zero;
+      _used[portion.day] = remove
+          ? used - portion.duration
+          : used + portion.duration;
     }
   }
 
-  return dailyMinutes;
+  bool fits(DateTime start, DateTime end) => studyPortionsByDay(
+    start,
+    end,
+  ).every((portion) => portion.duration <= remaining(portion.day));
+
+  String get rejection =>
+      'No available slot within the ${limit.inMinutes}-minute daily study limit';
+}
+
+/// Yields the earliest feasible start on each possible start day in a window.
+/// Without a budget, keeps the original single candidate per window.
+Iterable<DateTime> _slotStarts(
+  _TimeRange window,
+  DateTime earliest,
+  StudyTask task,
+  _DailyStudyBudget? budget,
+) sync* {
+  var start = window.start.isAfter(earliest) ? window.start : earliest;
+  final cutoff = window.end.isBefore(task.dueAt) ? window.end : task.dueAt;
+  final duration = Duration(minutes: task.durationMinutes);
+  if (budget == null) {
+    if (cutoff.difference(start) >= duration) yield start;
+    return;
+  }
+
+  while (cutoff.difference(start) >= duration) {
+    final day = _localDay(start);
+    final midnight = _nextLocalDay(day);
+    final remaining = budget.remaining(day);
+    // If the whole task exceeds today's remaining time, only a block
+    // starting close enough to midnight can fit on this start day.
+    if (duration > remaining) {
+      final earliestCrossing = midnight.subtract(remaining);
+      if (earliestCrossing.isAfter(start)) start = earliestCrossing;
+    }
+    // Moving later on the same start day can only add work to later days.
+    if (start.isBefore(midnight) &&
+        cutoff.difference(start) >= duration &&
+        budget.fits(start, start.add(duration))) {
+      yield start;
+    }
+    start = midnight;
+  }
 }
 
 int busiestDayMinutes(Iterable<ScheduledStudyBlock> blocks) {
@@ -89,6 +162,7 @@ List<SensitivityScenario> runSensitivityAnalysis({
   required List<StudyWindow> availability,
   required DateTime now,
   int breakAfterMinutes = 0,
+  int maxDailyStudyMinutes = 0,
 }) {
   List<StudyTask> scaleDurations(int percent) {
     return [
@@ -130,6 +204,7 @@ List<SensitivityScenario> runSensitivityAnalysis({
       availability: scenarioAvailability,
       now: now,
       breakAfterMinutes: breakAfterMinutes,
+      maxDailyStudyMinutes: maxDailyStudyMinutes,
     );
 
     return (label: label, schedule: result.schedule, hitLimit: result.hitLimit);
@@ -162,8 +237,12 @@ StudySchedule scheduleByEarliestDeadline({
   required DateTime now,
   bool prioritizeBySlack = false,
   bool respectPrerequisites = false,
+  int maxDailyStudyMinutes = 0,
 }) {
   final free = _nextSevenDays(availability, now.toLocal());
+  final budget = maxDailyStudyMinutes > 0
+      ? _DailyStudyBudget(maxDailyStudyMinutes)
+      : null;
   final tasksById = {for (final task in tasks) task.id: task};
   final remaining = tasksById.values.where((task) => !task.completed).toList()
     ..sort((first, second) {
@@ -232,26 +311,32 @@ StudySchedule scheduleByEarliestDeadline({
       continue;
     }
 
-    final windowIndex = free.indexWhere((window) {
-      final start = window.start.isAfter(earliestStart)
-          ? window.start
-          : earliestStart;
-      final cutoff = window.end.isBefore(task.dueAt) ? window.end : task.dueAt;
-      return cutoff.difference(start).inMinutes >= task.durationMinutes;
-    });
+    var windowIndex = 0;
+    DateTime? start;
+    var blockedByBudget = false;
+    for (; windowIndex < free.length; windowIndex++) {
+      final window = free[windowIndex];
+      start = _slotStarts(window, earliestStart, task, budget).firstOrNull;
+      if (start != null) break;
+      if (budget != null &&
+          _slotStarts(window, earliestStart, task, null).isNotEmpty) {
+        blockedByBudget = true;
+      }
+    }
 
-    if (windowIndex == -1) {
+    if (start == null) {
       unscheduled.add(task);
-      reasons[task.id] = 'No available slot before the deadline';
+      reasons[task.id] = blockedByBudget
+          ? budget!.rejection
+          : 'No available slot before the deadline';
       continue;
     }
 
     final window = free.removeAt(windowIndex);
-    final start = window.start.isAfter(earliestStart)
-        ? window.start
-        : earliestStart;
     final end = start.add(Duration(minutes: task.durationMinutes));
-    blocks.add((task: task, start: start, end: end));
+    final block = (task: task, start: start, end: end);
+    blocks.add(block);
+    budget?.record(block);
     scheduledEnds[task.id] = end;
 
     free.insertAll(windowIndex, [
@@ -317,6 +402,7 @@ scheduleWithBoundedSearch({
   required List<StudyWindow> availability,
   required DateTime now,
   int breakAfterMinutes = 0,
+  int maxDailyStudyMinutes = 0,
 }) {
   final stopwatch = Stopwatch()..start();
   const maxStates = 10000;
@@ -333,6 +419,9 @@ scheduleWithBoundedSearch({
       .map((task) => task.id)
       .toSet();
   final windows = _nextSevenDays(availability, now.toLocal());
+  final budget = maxDailyStudyMinutes > 0
+      ? _DailyStudyBudget(maxDailyStudyMinutes)
+      : null;
 
   DateTime earliestAfterBreak(
     DateTime previousEnd,
@@ -350,6 +439,7 @@ scheduleWithBoundedSearch({
     availability: availability,
     now: now,
     respectPrerequisites: true,
+    maxDailyStudyMinutes: maxDailyStudyMinutes,
   );
 
   var bestBlocks = initialSchedule.blocks;
@@ -439,33 +529,30 @@ scheduleWithBoundedSearch({
 
       final earliest = earliestAfterBreak(nextStart, studyMinutes, task);
       for (final window in windows) {
-        final start = window.start.isAfter(earliest) ? window.start : earliest;
-        final cutoff = window.end.isBefore(task.dueAt)
-            ? window.end
-            : task.dueAt;
-        if (cutoff.difference(start).inMinutes < task.durationMinutes) {
-          continue;
-        }
+        for (final start in _slotStarts(window, earliest, task, budget)) {
+          final end = start.add(Duration(minutes: task.durationMinutes));
+          final continuedMinutes =
+              start.difference(nextStart) >= studyBreakDuration
+              ? 0
+              : studyMinutes;
 
-        final end = start.add(Duration(minutes: task.durationMinutes));
-        final continuedMinutes =
-            start.difference(nextStart) >= studyBreakDuration
-            ? 0
-            : studyMinutes;
+          final block = (task: task, start: start, end: end);
+          current.add(block);
+          budget?.record(block);
+          scheduledIds.add(task.id);
+          search(
+            end,
+            scheduledMinutes + task.durationMinutes,
+            continuedMinutes + task.durationMinutes,
+          );
+          scheduledIds.remove(task.id);
+          budget?.record(block, remove: true);
+          current.removeLast();
 
-        current.add((task: task, start: start, end: end));
-        scheduledIds.add(task.id);
-        search(
-          end,
-          scheduledMinutes + task.durationMinutes,
-          continuedMinutes + task.durationMinutes,
-        );
-        scheduledIds.remove(task.id);
-        current.removeLast();
-
-        if (states >= maxStates) {
-          hitLimit = true;
-          return;
+          if (states >= maxStates) {
+            hitLimit = true;
+            return;
+          }
         }
       }
 
@@ -479,20 +566,125 @@ scheduleWithBoundedSearch({
   search(now, 0, 0);
 
   var result = initialSchedule;
-  if (!identical(bestBlocks, initialSchedule.blocks)) {
-    final bestIds = bestBlocks.map((block) => block.task.id).toSet();
-    final unscheduled = pending
-        .where((task) => !bestIds.contains(task.id))
-        .toList();
+  final keptInitial = identical(bestBlocks, initialSchedule.blocks);
+  if (!keptInitial || budget != null) {
+    final bestById = {for (final block in bestBlocks) block.task.id: block};
+    final unscheduled = keptInitial
+        ? initialSchedule.unscheduled
+        : pending.where((task) => !bestById.containsKey(task.id)).toList();
+
+    // Diagnose the final plan against its own workload, including when search
+    // selected a different set of tasks than the initial greedy plan.
+    final emptyBudget = budget == null
+        ? null
+        : _DailyStudyBudget(maxDailyStudyMinutes);
+    if (budget != null) {
+      for (final block in bestBlocks) {
+        budget.record(block);
+      }
+    }
+
+    bool blockedByDailyLimit(StudyTask task) {
+      if (budget == null || task.durationMinutes <= 0) return false;
+      var earliest = now;
+      for (final id in task.prerequisiteIds) {
+        if (completedIds.contains(id)) continue;
+        final prerequisite = bestById[id];
+        if (prerequisite == null) return false;
+        if (prerequisite.end.isAfter(earliest)) earliest = prerequisite.end;
+      }
+
+      if (windows.any(
+            (window) => _slotStarts(window, earliest, task, null).isNotEmpty,
+          ) &&
+          !windows.any(
+            (window) =>
+                _slotStarts(window, earliest, task, emptyBudget).isNotEmpty,
+          )) {
+        return true;
+      }
+
+      final duration = Duration(minutes: task.durationMinutes);
+      bool respectsBreaks(DateTime start, int index) {
+        if (breakAfterMinutes <= 0) return true;
+        var previousEnd = now;
+        var consecutive = 0;
+        for (var i = 0; i <= bestBlocks.length; i++) {
+          final block = i == index
+              ? (task: task, start: start, end: start.add(duration))
+              : bestBlocks[i < index ? i : i - 1];
+          if (block.start.isBefore(
+            earliestAfterBreak(previousEnd, consecutive, block.task),
+          )) {
+            return false;
+          }
+          if (block.start.difference(previousEnd) >= studyBreakDuration) {
+            consecutive = 0;
+          }
+          consecutive += block.task.durationMinutes;
+          previousEnd = block.end;
+        }
+        return true;
+      }
+
+      var couldFitWithoutLimit = false;
+      for (var i = 0; i <= bestBlocks.length; i++) {
+        final previousEnd = i == 0 ? now : bestBlocks[i - 1].end;
+        final nextStart = i == bestBlocks.length
+            ? task.dueAt
+            : bestBlocks[i].start;
+        final afterPrerequisites = previousEnd.isAfter(earliest)
+            ? previousEnd
+            : earliest;
+        final afterBreak = previousEnd.add(studyBreakDuration);
+        for (final window in windows) {
+          final gap = (
+            start: window.start,
+            end: window.end.isBefore(nextStart) ? window.end : nextStart,
+          );
+          for (final ready in [
+            afterPrerequisites,
+            if (breakAfterMinutes > 0 && afterBreak.isAfter(afterPrerequisites))
+              afterBreak,
+          ]) {
+            if (_slotStarts(
+              gap,
+              ready,
+              task,
+              budget,
+            ).any((start) => respectsBreaks(start, i))) {
+              return false;
+            }
+            couldFitWithoutLimit |= _slotStarts(
+              gap,
+              ready,
+              task,
+              null,
+            ).any((start) => respectsBreaks(start, i));
+          }
+        }
+      }
+      return couldFitWithoutLimit;
+    }
+
+    String reasonFor(StudyTask task) {
+      if (blockedByDailyLimit(task)) return budget!.rejection;
+      final initialReason = initialSchedule.unscheduledReasons[task.id];
+      if (keptInitial &&
+          initialReason != null &&
+          initialReason != budget?.rejection) {
+        return initialReason;
+      }
+      return task.durationMinutes <= 0
+          ? 'Add a positive time estimate'
+          : 'Could not fit in the selected schedule';
+    }
 
     result = StudySchedule(
       blocks: bestBlocks,
       unscheduled: unscheduled,
       unscheduledReasons: {
-        for (final task in unscheduled)
-          task.id: task.durationMinutes <= 0
-              ? 'Add a positive time estimate'
-              : 'Could not fit in the selected schedule',
+        for (final task in unscheduled) task.id: reasonFor(task),
       },
     );
   }

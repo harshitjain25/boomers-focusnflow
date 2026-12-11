@@ -26,6 +26,17 @@ class StudyWindow {
   }
 }
 
+const dailyStudyLimitOptions = <int, String>{
+  0: 'No limit',
+  30: '30 minutes',
+  60: '1 hour',
+  120: '2 hours',
+  180: '3 hours',
+  240: '4 hours',
+  360: '6 hours',
+  480: '8 hours',
+};
+
 class UserProfile {
   final String uid;
   final String displayName;
@@ -34,6 +45,7 @@ class UserProfile {
   final List<StudyWindow> availability;
   final List<StudyWindow> classBlocks;
   final int breakAfterMinutes;
+  final int maxDailyStudyMinutes;
 
   const UserProfile({
     required this.uid,
@@ -43,6 +55,7 @@ class UserProfile {
     required this.availability,
     this.classBlocks = const [],
     this.breakAfterMinutes = 0,
+    this.maxDailyStudyMinutes = 0,
   });
 
   factory UserProfile.fromMap(String uid, Map<String, dynamic> map) {
@@ -56,6 +69,7 @@ class UserProfile {
     }
 
     final savedBreak = map['breakAfterMinutes'];
+    final savedLimit = map['maxDailyStudyMinutes'];
 
     return UserProfile(
       uid: uid,
@@ -64,6 +78,10 @@ class UserProfile {
       allowGroupContact: map['allowGroupContact'] == true,
       availability: readWindows('availability'),
       classBlocks: readWindows('classBlocks'),
+      maxDailyStudyMinutes:
+          savedLimit is int && dailyStudyLimitOptions.containsKey(savedLimit)
+          ? savedLimit
+          : 0,
       breakAfterMinutes:
           savedBreak is int && const [30, 60, 90].contains(savedBreak)
           ? savedBreak
@@ -79,6 +97,7 @@ class UserProfile {
       'availability': availability.map((window) => window.toMap()).toList(),
       'classBlocks': classBlocks.map((window) => window.toMap()).toList(),
       'breakAfterMinutes': breakAfterMinutes,
+      'maxDailyStudyMinutes': maxDailyStudyMinutes,
     };
   }
 

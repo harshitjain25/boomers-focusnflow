@@ -13,6 +13,7 @@ class NotificationsScreen extends StatefulWidget {
 
   // Optional navigation to the existing sessions screen.
   final WidgetBuilder? sessionsBuilder;
+  final Widget Function(SessionNotification)? sessionLinkBuilder;
 
   const NotificationsScreen({
     super.key,
@@ -20,6 +21,7 @@ class NotificationsScreen extends StatefulWidget {
     required this.groupName,
     required this.service,
     this.sessionsBuilder,
+    this.sessionLinkBuilder,
   });
 
   @override
@@ -401,6 +403,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
                     label: Text(busy ? 'Updating...' : 'Mark as Read'),
                   ),
+                if (widget.sessionLinkBuilder != null)
+                  widget.sessionLinkBuilder!(notification),
               ],
             ),
           ],

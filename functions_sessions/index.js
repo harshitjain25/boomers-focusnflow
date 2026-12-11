@@ -359,3 +359,51 @@ exports.processSessionRequest = onDocumentCreated(
     );
   },
 );
+
+
+// ============================================
+// Cloud Function #2 — Session Notifications
+// ============================================
+
+const {
+  onDocumentWritten,
+} = require("firebase-functions/v2/firestore");
+
+const {
+  processSessionChange,
+} = require("./session_notifications");
+
+exports.notifySessionChange = onDocumentWritten(
+  "groups/{groupId}/sessions/{sessionId}",
+
+  async (event) => {
+    if (!event.data) return;
+
+    const before = event.data.before.exists
+      ? event.data.before.data()
+      : null;
+
+    const after = event.data.after.exists
+      ? event.data.after.data()
+      : null;
+
+    const result = await processSessionChange(db, {
+      groupId: event.params.groupId,
+      sessionId: event.params.sessionId,
+
+      eventId: event.id,
+
+      before,
+      after,
+    });
+
+    console.log("Session notification result:", {
+      groupId: event.params.groupId,
+      sessionId: event.params.sessionId,
+
+      status: result.status,
+      notificationCount: result.notificationCount,
+    });
+  },
+);
+

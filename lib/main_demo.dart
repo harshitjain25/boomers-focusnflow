@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
+import 'screens/session_link_demo_screen.dart';
 import 'config/firebase_environment.dart';
 import 'screens/course_groups_screen.dart';
 import 'services/course_group_service.dart';
@@ -311,6 +313,21 @@ class _DemoHomeScreenState extends State<DemoHomeScreen> {
         title: const Text('FocusNFlow Demo'),
 
         actions: [
+          if (kDebugMode)
+            IconButton(
+              tooltip: 'Test notification deep link',
+              icon: const Icon(Icons.link),
+              onPressed: () {
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SessionLinkDemoScreen(
+                      firestore: _groupService.firestore,
+                      auth: _groupService.auth,
+                    ),
+                  ),
+                );
+              },
+            ),
           IconButton(
             tooltip: 'Sign out',
 

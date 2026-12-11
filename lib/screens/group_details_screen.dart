@@ -3,6 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
+import '../models/session_push_payload.dart';
+import '../widgets/session_link_button.dart';
+import 'linked_session_screen.dart';
 import '../services/chat_attachment_service.dart';
 import '../services/notification_service.dart';
 import 'notifications_screen.dart';
@@ -306,6 +309,40 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
             firestore: widget.service.firestore,
             auth: widget.service.auth,
           ),
+
+          sessionLinkBuilder: (notification) {
+            final payload = SessionPushPayload.fromData({
+              'type': 'SESSION_${notification.type.name.toUpperCase()}',
+
+              'eventId': notification.id,
+
+              'groupId': notification.groupId,
+
+              'sessionId': notification.sessionId,
+
+              'sessionVersion': notification.sessionVersion.toString(),
+            });
+
+            if (payload == null) {
+              return const Text('Session link is unavailable.');
+            }
+
+            return SessionLinkButton(
+              key: ValueKey('session-link-${notification.id}'),
+
+              onOpen: (linkContext) {
+                return openVerifiedSession(
+                  context: linkContext,
+
+                  payload: payload,
+
+                  firestore: widget.service.firestore,
+
+                  auth: widget.service.auth,
+                );
+              },
+            );
+          },
 
           sessionsBuilder: (_) => StudySessionsScreen(
             groupId: widget.groupId,

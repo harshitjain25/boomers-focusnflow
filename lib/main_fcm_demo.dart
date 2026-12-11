@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'models/session_push_payload.dart';
+import 'services/push_event_deduplicator.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -119,6 +122,61 @@ class _FcmDemoScreenState extends State<FcmDemoScreen> {
   int _openedCount = 0;
 
   final List<String> _events = [];
+  final PushEventDeduplicator _deduplicator = PushEventDeduplicator();
+
+  int _duplicateCount = 0;
+
+  int _invalidCount = 0;
+
+  void _handlePush(
+    RemoteMessage message,
+    PushInteraction interaction,
+    String source,
+  ) {
+    if (!mounted) return;
+
+    final payload = SessionPushPayload.fromData(message.data);
+
+    // Reject missing or malformed payloads.
+    if (payload == null) {
+      setState(() {
+        _invalidCount++;
+      });
+
+      _recordEvent('Invalid notification payload ignored');
+
+      return;
+    }
+
+    // Ignore repeated logical notification events.
+    if (!_deduplicator.accept(payload, interaction)) {
+      setState(() {
+        _duplicateCount++;
+      });
+
+      _recordEvent('Duplicate notification ignored');
+
+      return;
+    }
+
+    setState(() {
+      if (interaction == PushInteraction.received) {
+        _foregroundCount++;
+      } else {
+        _openedCount++;
+      }
+    });
+
+    _recordEvent('$source: ${payload.displayTitle}');
+
+    if (interaction == PushInteraction.received) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(payload.displayTitle)));
+    }
+
+    // This diagnostic screen does not access
+    // emulator groups or navigate to private sessions.
+  }
 
   // ============================================
   // Initialize FCM listeners
@@ -152,17 +210,7 @@ class _FcmDemoScreenState extends State<FcmDemoScreen> {
 
     // Messages received while the app is open.
     _foregroundSubscription = FirebaseMessaging.onMessage.listen((message) {
-      if (!mounted) return;
-
-      setState(() {
-        _foregroundCount++;
-      });
-
-      _recordEvent('Foreground notification received');
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('FCM push notification received!')),
-      );
+      _handlePush(message, PushInteraction.received, 'Foreground');
     });
 
     // Notification tapped while the app
@@ -170,13 +218,11 @@ class _FcmDemoScreenState extends State<FcmDemoScreen> {
     _openedSubscription = FirebaseMessaging.onMessageOpenedApp.listen((
       message,
     ) {
-      if (!mounted) return;
-
-      setState(() {
-        _openedCount++;
-      });
-
-      _recordEvent('Background notification opened');
+      _handlePush(
+        message,
+        PushInteraction.opened,
+        'Background notification opened',
+      );
     });
 
     unawaited(_checkInitialMessage());
@@ -193,11 +239,11 @@ class _FcmDemoScreenState extends State<FcmDemoScreen> {
 
       if (!mounted || message == null) return;
 
-      setState(() {
-        _openedCount++;
-      });
-
-      _recordEvent('Notification opened from terminated state');
+      _handlePush(
+        message,
+        PushInteraction.opened,
+        'Terminated-state notification opened',
+      );
     } catch (_) {
       _recordEvent('Unable to check initial notification');
     }
@@ -557,6 +603,32 @@ class _FcmDemoScreenState extends State<FcmDemoScreen> {
             _buildRegistrationCard(),
 
             _buildCounters(),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+
+                  children: [
+                    const Text(
+                      'Notification Validation',
+
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Text('Duplicates ignored: $_duplicateCount'),
+
+                    Text('Invalid payloads: $_invalidCount'),
+                  ],
+                ),
+              ),
+            ),
 
             const SizedBox(height: 16),
 

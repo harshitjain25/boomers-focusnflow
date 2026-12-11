@@ -4,6 +4,57 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+
+// ==============================================
+// Study Session Notification Security
+// ==============================================
+
+// Internal notification event records.
+// Only trusted Cloud Functions can access these.
+match /groups/{groupId}/sessionNotificationEvents/{eventId} {
+
+  allow read, write: if false;
+}
+
+
+// ==============================================
+// Private notification inbox
+// ==============================================
+
+match /groups/{groupId}/sessionInboxes/{userId}/items/{notificationId} {
+
+  // Verify that the signed-in user owns the inbox
+  // and is still a member of the group.
+  function ownsNotificationInbox() {
+    return request.auth != null
+
+      && request.auth.uid == userId
+
+      && isGroupMember(groupId);
+  }
+
+  // Users can read only their own notifications.
+  allow get, list: if ownsNotificationInbox();
+
+  // Notifications are created by Cloud Functions.
+  // Clients cannot create or delete notifications.
+  allow create, delete: if false;
+
+  // Users can only mark their notifications as read.
+  allow update: if ownsNotificationInbox()
+
+    && resource.data.recipientId == request.auth.uid
+
+    && resource.data.readAt == null
+
+    && request.resource.data.diff(resource.data)
+      .affectedKeys().hasOnly([
+        'readAt'
+      ])
+
+    && request.resource.data.readAt == request.time;
+}
+
 // ==============================================
 // Group Chat Image Attachment Rules
 // ==============================================

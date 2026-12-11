@@ -1,0 +1,155 @@
+
+rules_version = '2';
+
+service firebase.storage {
+
+  match /b/{bucket}/o {
+
+    // ==========================================
+    // Authentication
+    // ==========================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ==========================================
+    // Group membership verification
+    // ==========================================
+
+    function isGroupMember(groupId) {
+      return signedIn()
+        && firestore.exists(
+          /databases/(default)/documents/groups/$(groupId)/members/$(request.auth.uid)
+        );
+    }
+
+    // ==========================================
+    // File ownership
+    // ==========================================
+
+    function isFileOwner(userId) {
+      return signedIn()
+        && request.auth.uid == userId;
+    }
+
+    // ==========================================
+    // Image validation
+    // ==========================================
+
+    function isValidImage() {
+      return request.resource != null
+
+        && request.resource.size > 0
+
+        && request.resource.size <=
+          5 * 1024 * 1024
+
+        && request.resource.contentType in [
+          'image/jpeg',
+          'image/png'
+        ];
+    }
+
+    // ==========================================
+    // Check whether a chat message exists
+    // ==========================================
+
+    function messageExists(groupId, messageId) {
+      return firestore.exists(
+        /databases/(default)/documents/groups/$(groupId)/messages/$(messageId)
+      );
+    }
+
+    // ==========================================
+    // Verify the linked chat message
+    // ==========================================
+
+    function isLinkedMessage(
+      groupId,
+      userId,
+      messageId
+    ) {
+
+      let message = firestore.get(
+        /databases/(default)/documents/groups/$(groupId)/messages/$(messageId)
+      );
+
+      // Prevent null-value errors when no linked
+      // chat message exists.
+      return message != null
+
+        && message.data != null
+
+        && message.data.senderId == userId
+
+        && message.data.type == 'image'
+
+        && message.data.isDeleted == false
+
+        && message.data.imagePath ==
+          'groups/' + groupId
+          + '/chatImages/' + userId
+          + '/' + messageId
+
+        && message.data.imageSize ==
+          resource.size
+
+        && message.data.imageContentType ==
+          resource.contentType;
+    }
+
+    // ==========================================
+    // Group chat image attachments
+    // ==========================================
+
+    match /groups/{groupId}/chatImages/{userId}/{messageId} {
+
+      // Create a new image only.
+      allow create: if isGroupMember(groupId)
+
+        && isFileOwner(userId)
+
+        && groupId.matches('[A-Za-z0-9_-]{1,128}')
+
+        && userId.matches('[A-Za-z0-9_-]{1,128}')
+
+        && messageId.matches('[A-Za-z0-9_-]{1,128}')
+
+        // FIX 1:
+        // Reject uploads when the object already exists.
+        && resource == null
+
+        // FIX 2:
+        // Reject uploads for an already published
+        // or soft-deleted chat message.
+        && !messageExists(groupId, messageId)
+
+        && isValidImage();
+
+      // Only current group members can download
+      // valid, linked, non-deleted images.
+      allow get: if isGroupMember(groupId)
+
+        && isLinkedMessage(
+          groupId,
+          userId,
+          messageId
+        );
+
+      // Prevent file enumeration.
+      allow list: if false;
+
+      // Prevent overwriting and direct deletion.
+      allow update, delete: if false;
+    }
+
+    // ==========================================
+    // Deny all other Storage operations
+    // ==========================================
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

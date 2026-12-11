@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../models/chat_attachment.dart';
 import '../models/chat_message.dart';
 
 enum ChatAccess { member, nonMember, unverified }
@@ -242,6 +243,7 @@ class GroupChatService {
       isDeleted: isDeleted,
       deletedAt: deletedAt is Timestamp ? deletedAt.toDate().toUtc() : null,
       hasPendingWrites: hasPendingWrites,
+      attachment: ChatAttachment.fromMessageMap(data),
     );
 
     return message.isValid ? message : null;

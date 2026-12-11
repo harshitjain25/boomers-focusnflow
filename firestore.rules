@@ -4,6 +4,172 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+
+// ==============================================
+// Study Session Notification Security
+// ==============================================
+
+// Internal notification event records.
+// Only trusted Cloud Functions can access these.
+match /groups/{groupId}/sessionNotificationEvents/{eventId} {
+
+  allow read, write: if false;
+}
+
+
+// ==============================================
+// Private notification inbox
+// ==============================================
+
+match /groups/{groupId}/sessionInboxes/{userId}/items/{notificationId} {
+
+  // Verify that the signed-in user owns the inbox
+  // and is still a member of the group.
+  function ownsNotificationInbox() {
+    return request.auth != null
+
+      && request.auth.uid == userId
+
+      && isGroupMember(groupId);
+  }
+
+  // Users can read only their own notifications.
+  allow get, list: if ownsNotificationInbox();
+
+  // Notifications are created by Cloud Functions.
+  // Clients cannot create or delete notifications.
+  allow create, delete: if false;
+
+  // Users can only mark their notifications as read.
+  allow update: if ownsNotificationInbox()
+
+    && resource.data.recipientId == request.auth.uid
+
+    && resource.data.readAt == null
+
+    && request.resource.data.diff(resource.data)
+      .affectedKeys().hasOnly([
+        'readAt'
+      ])
+
+    && request.resource.data.readAt == request.time;
+}
+
+// ==============================================
+// Group Chat Image Attachment Rules
+// ==============================================
+
+match /groups/{groupId}/messages/{messageId} {
+
+  // Validate a newly created image message.
+  function validImageMessage() {
+    let data = request.resource.data;
+
+    return messageId.matches('[A-Za-z0-9_-]{1,128}')
+
+      && data.keys().hasAll([
+        'senderId',
+        'text',
+        'createdAt',
+        'clientCreatedAt',
+        'isDeleted',
+        'deletedAt',
+        'type',
+        'imagePath',
+        'imageContentType',
+        'imageSize'
+      ])
+
+      && data.keys().hasOnly([
+        'senderId',
+        'text',
+        'createdAt',
+        'clientCreatedAt',
+        'isDeleted',
+        'deletedAt',
+        'type',
+        'imagePath',
+        'imageContentType',
+        'imageSize'
+      ])
+
+      && data.senderId == request.auth.uid
+
+      && data.type == 'image'
+
+      && data.text is string
+
+      && data.text.size() > 0
+
+      && data.text.size() <= 1000
+
+      && data.createdAt == request.time
+
+      && data.clientCreatedAt is timestamp
+
+      && data.isDeleted == false
+
+      && data.deletedAt == null
+
+      && data.imagePath ==
+        'groups/' + groupId
+        + '/chatImages/' + request.auth.uid
+        + '/' + messageId
+
+      && data.imageContentType in [
+        'image/jpeg',
+        'image/png'
+      ]
+
+      && data.imageSize is int
+
+      && data.imageSize > 0
+
+      && data.imageSize <= 5 * 1024 * 1024;
+  }
+
+  // Validate an image-message soft deletion.
+  function validImageDeletion() {
+    let before = resource.data;
+    let after = request.resource.data;
+
+    return before.type == 'image'
+
+      && before.senderId == request.auth.uid
+
+      && before.isDeleted == false
+
+      && after.diff(before)
+        .affectedKeys().hasOnly([
+          'text',
+          'isDeleted',
+          'deletedAt'
+        ])
+
+      && after.text == ''
+
+      && after.isDeleted == true
+
+      && after.deletedAt == request.time;
+  }
+
+  // Only current group members may publish
+  // their own image messages.
+  allow create: if isGroupMember(groupId)
+    && validImageMessage();
+
+  // Only the original sender can soft-delete
+  // their image message.
+  allow update: if isGroupMember(groupId)
+    && validImageDeletion();
+
+  // Existing chat rules handle authorized reads.
+  // No new read permissions are introduced.
+
+  // Hard deletion remains prohibited.
+  allow delete: if false;
+}
+
     // User profiles and personal study tasks.
     match /users/{userId} {
       allow read, create, update: if request.auth != null

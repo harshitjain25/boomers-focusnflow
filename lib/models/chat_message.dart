@@ -1,3 +1,5 @@
+import 'chat_attachment.dart';
+
 enum MessageDeliveryStatus { pending, sent }
 
 class ChatMessage {
@@ -7,6 +9,7 @@ class ChatMessage {
 
   final DateTime? createdAt;
   final DateTime clientCreatedAt;
+  final ChatAttachment? attachment;
 
   final bool isDeleted;
   final DateTime? deletedAt;
@@ -23,6 +26,7 @@ class ChatMessage {
     this.isDeleted = false,
     this.deletedAt,
     this.hasPendingWrites = false,
+    this.attachment,
   });
 
   // Validate message content before sending.
@@ -32,6 +36,7 @@ class ChatMessage {
     return cleanText.isNotEmpty && cleanText.length <= maximumLength;
   }
 
+  bool get hasImage => !isDeleted && attachment != null;
   bool get isValid {
     if (id.trim().isEmpty || senderId.trim().isEmpty) {
       return false;

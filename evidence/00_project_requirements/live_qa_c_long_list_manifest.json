@@ -1,0 +1,13 @@
+{
+  "environment": "Live Firebase project",
+  "account": "Dedicated fictional QA C only",
+  "collection": "users/{QA_C_UID}/tasks",
+  "fixtureCount": 25,
+  "fixturePrefix": "qa-load-20261211-f541ff",
+  "titles": "QA Load 01 through QA Load 25",
+  "durationMinutes": 15,
+  "deadlineLocal": "2026-12-13 23:59 America/New_York",
+  "setup": "Authenticated REST fixture preparation, not UI task-creation evidence",
+  "safety": "No existing documents overwritten or deleted; create-only preconditions applied to every write",
+  "createdAt": "2026-12-12T00:04:33.381717+00:00"
+}

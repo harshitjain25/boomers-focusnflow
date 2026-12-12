@@ -1,0 +1,8 @@
+title = "FocusNFlow evidence publication checks"
+[extend]
+useDefault = true
+[[rules]]
+id = "firebase-client-key-standing-policy"
+description = "Client configuration keys are prohibited by standing user instruction"
+regex = '''AIza[0-9A-Za-z_-]{35}'''
+keywords = ["AIza"]

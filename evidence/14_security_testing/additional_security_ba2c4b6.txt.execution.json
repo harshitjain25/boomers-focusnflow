@@ -1,0 +1,18 @@
+﻿{
+    "executable":  "C:\\Users\\parsh\\AppData\\Roaming\\npm\\firebase.cmd",
+    "arguments":  [
+                      "emulators:exec",
+                      "--only",
+                      "firestore",
+                      "--project",
+                      "demo-focusnflow",
+                      "--config",
+                      "firebase.groups-emulator.json",
+                      "node --test --test-concurrency=1 C:/MAD/proj02/boomers-focusnflow/evidence/_support/additional_security.test.mjs"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211",
+    "startedAt":  "2026-12-11T18:16:19.2747088-05:00",
+    "finishedAt":  "2026-12-11T18:16:24.9743425-05:00",
+    "durationSeconds":  5.696,
+    "exitCode":  0
+}

@@ -1,0 +1,36 @@
+{
+  "preparedAt": "2026-12-12T00:46:29.501717+00:00",
+  "applicationTestedCommit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "branch": "qa/final-verification-evidence-ba2c4b6",
+  "history": "Independent evidence-only root commit; no application ancestors",
+  "sourceEvidenceFilesCopied": 398,
+  "excludedCounts": {
+    "ignoredPrivateOrInternalFiles": 114,
+    "nonEvidenceProbe": 1
+  },
+  "exclusions": [
+    "All APK/AAB binaries",
+    "Ignored QA passwords/tokens/private identifiers",
+    "Internal rendering previews/node modules",
+    "Two raw videos without full privacy review",
+    "SESSION-002_local_accepted.png with unrelated notification",
+    "Renderer capability probe"
+  ],
+  "authenticEvidence": "Copied screenshots, PDFs, workbooks and logs retain their original bytes; Markdown links to private-only artifacts are replaced with clear exclusion notices.",
+  "adjustedMarkdownLinks": [
+    {
+      "file": "evidence/README.md",
+      "privateLinksReplaced": 1
+    },
+    {
+      "file": "evidence/18_release_build/README.md",
+      "privateLinksReplaced": 6
+    },
+    {
+      "file": "evidence/11_shared_focus_timer/synchronization/README.md",
+      "privateLinksReplaced": 2
+    }
+  ],
+  "securityChecks": "Gitleaks and staged/history artifact guard must pass before commit and push; redacted results retained separately.",
+  "excludedPrivateImageIndexEntry": "Retained in screenshot index as PRIVATE; file intentionally absent from this branch."
+}

@@ -1,0 +1,36 @@
+﻿00:00 +0: loading C:/MAD/proj02/boomers-focusnflow/evidence/_support/scheduler_audit_test.dart
+00:00 +0: Reproducible scheduler audit and applicable scheduling invariants
+case | algorithm | scheduled | missing min | peak min | overlaps | dependency violations | late blocks | median µs | order
+Normal | EDF | 3/3 | 0 | 120 | 0 | 1 | 0 | 149 | quiz,draft,outline
+Normal | Slack | 3/3 | 0 | 120 | 0 | 1 | 0 | 142 | quiz,draft,outline
+Normal | Prereq | 3/3 | 0 | 120 | 0 | 0 | 0 | 136 | quiz,outline,draft
+Normal | Bounded | 3/3 | 0 | 120 | 0 | 0 | 0 | 675 | quiz,outline,draft
+Boundary | EDF | 1/1 | 0 | 30 | 0 | 0 | 0 | 110 | a
+Boundary | Slack | 1/1 | 0 | 30 | 0 | 0 | 0 | 109 | a
+Boundary | Prereq | 1/1 | 0 | 30 | 0 | 0 | 0 | 110 | a
+Boundary | Bounded | 1/1 | 0 | 30 | 0 | 0 | 0 | 260 | a
+Overload | EDF | 1/2 | 30 | 30 | 0 | 0 | 0 | 103 | a
+Overload | Slack | 1/2 | 30 | 30 | 0 | 0 | 0 | 104 | a
+Overload | Prereq | 1/2 | 30 | 30 | 0 | 0 | 0 | 103 | a
+Overload | Bounded | 1/2 | 30 | 30 | 0 | 0 | 0 | 279 | a
+Missing estimate | EDF | 1/2 | 0 | 30 | 0 | 0 | 0 | 101 | valid
+Missing estimate | Prereq | 1/2 | 0 | 30 | 0 | 0 | 0 | 98 | valid
+Missing estimate | Bounded | 1/2 | 0 | 30 | 0 | 0 | 0 | 262 | valid
+Cycle | EDF | 2/2 | 0 | 60 | 0 | 1 | 0 | 104 | a,b
+Cycle | Slack | 2/2 | 0 | 60 | 0 | 1 | 0 | 103 | a,b
+Cycle | Prereq | 0/2 | 60 | 0 | 0 | 0 | 0 | 96 | 
+Cycle | Bounded | 0/2 | 60 | 0 | 0 | 0 | 0 | 194 | 
+Class overlap | EDF | 1/2 | 60 | 30 | 0 | 0 | 0 | 114 | b
+Class overlap | Slack | 1/2 | 60 | 30 | 0 | 0 | 0 | 117 | b
+Class overlap | Prereq | 1/2 | 60 | 30 | 0 | 0 | 0 | 115 | b
+Class overlap | Bounded | 1/2 | 60 | 30 | 0 | 0 | 0 | 297 | b
+Longer draft | EDF | 2/3 | 30 | 120 | 0 | 1 | 0 | 106 | quiz,draft
+Longer draft | Slack | 2/3 | 30 | 120 | 0 | 1 | 0 | 104 | quiz,draft
+Longer draft | Prereq | 2/3 | 90 | 60 | 0 | 0 | 0 | 105 | quiz,outline
+Longer draft | Bounded | 2/3 | 30 | 120 | 0 | 0 | 0 | 429 | outline,draft
+Search benefit | EDF | 2/3 | 60 | 60 | 0 | 0 | 0 | 119 | outline,draft
+Search benefit | Slack | 3/3 | 0 | 120 | 0 | 0 | 0 | 118 | practice,outline,draft
+Search benefit | Prereq | 2/3 | 60 | 60 | 0 | 0 | 0 | 117 | outline,draft
+Search benefit | Bounded | 3/3 | 0 | 120 | 0 | 0 | 0 | 565 | practice,outline,draft
+QA audit: 23 scenarios, 92 algorithm records. Immutable inputs verified. Median of 31 post-warmup runs.
+05:33 +1: All tests passed!

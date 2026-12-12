@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+qa_python="${FNF_QA_PYTHON:-python}"
+exec "$qa_python" evidence/_support/publication_guard.py pre-commit

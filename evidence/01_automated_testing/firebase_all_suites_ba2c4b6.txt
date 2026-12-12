@@ -1,0 +1,669 @@
+﻿i  emulators: Starting emulators: auth, functions, firestore, storage
+i  emulators: Detected demo project ID "demo-focusnflow", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  functions: Watching "C:\Users\parsh\AppData\Local\Temp\focusnflow-final-qa-20261211\functions_sessions" for Cloud Functions...
+!  functions: Your requested "node" version "22" doesn't match your global version "24". Using node@24 from host.
+Serving at port 8547
+
++  functions: Loaded functions definitions from source: processSessionRequest, notifySessionChange.
++  functions[us-central1-processSessionRequest]: firestore function initialized.
++  functions[us-central1-notifySessionChange]: firestore function initialized.
+i  Running script: node --test --test-concurrency=1 test/firestore_rules/group_rules.test.mjs test/firestore_rules/chat_rules.test.mjs test/firestore_rules/focus_timer_rules.test.mjs test/firestore_rules/saved_plan_rules.test.mjs test/firestore_rules/session_integration.mjs test/firestore_rules/session_notifications_integration.mjs test/firestore_rules/storage_rules_integration.mjs
+✔ Group members can send and read messages (1197.7049ms)
+[2026-12-11T23:07:45.741Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc49 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Nonmember cannot read or send messages (183.5768ms)
+[2026-12-11T23:07:45.895Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc4d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L158, false for 'create' @ L308, false for 'update' @ L163, false for 'update' @ L312
+✔ Unauthenticated user cannot access chat (152.7514ms)
+[2026-12-11T23:07:45.968Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc4f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Member cannot impersonate another sender (73.2892ms)
+[2026-12-11T23:07:46.045Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc51 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+[2026-12-11T23:07:46.067Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc52 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+[2026-12-11T23:07:46.082Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc53 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Invalid and oversized messages are rejected (114.0448ms)
+[2026-12-11T23:07:46.160Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc55 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L158, false for 'create' @ L308, false for 'update' @ L163, false for 'update' @ L312
+[2026-12-11T23:07:46.176Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc56 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Forged timestamps and extra fields are rejected (94.0869ms)
+✔ Messages with equal timestamps have stable ordering (114.423ms)
+✔ Sender can soft-delete their own message (170.122ms)
+[2026-12-11T23:07:46.549Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc5f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Owner cannot delete another user message (88.0961ms)
+[2026-12-11T23:07:46.621Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc61 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+[2026-12-11T23:07:46.640Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc62 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L170, false for 'delete' @ L316
+[2026-12-11T23:07:46.664Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc63 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Editing, hard deletion and restoration are denied (114.6742ms)
+[2026-12-11T23:07:46.742Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc65 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Existing message ID cannot be overwritten (109.3827ms)
+[2026-12-11T23:07:46.924Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc68 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+[2026-12-11T23:07:46.939Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc6c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Removed member loses chat access (165.4134ms)
+✔ Offline message remains pending then synchronizes (115.5532ms)
+[2026-12-11T23:07:47.164Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x3a69cc73 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Offline queued message fails after membership removal (140.4588ms)
+[2026-12-11T23:07:47.948Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x29dfcd22 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L481:20 for 'create' @ L481, evaluation error at L485:20 for 'update' @ L485, false for 'update' @ L485
+✔ owner can start, pause, resume and reset; members read only (600.6198ms)
+[2026-12-11T23:07:48.159Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x29dfcd28 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L481:20 for 'create' @ L481, evaluation error at L485:20 for 'update' @ L485, false for 'update' @ L485
+[2026-12-11T23:07:48.192Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x29dfcd29 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L481:20 for 'create' @ L481, evaluation error at L485:20 for 'update' @ L485, false for 'update' @ L485
+[2026-12-11T23:07:48.222Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x29dfcd2a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L481, false for 'update' @ L485
+[2026-12-11T23:07:48.258Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x29dfcd2b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L481:20 for 'create' @ L481, evaluation error at L485:20 for 'update' @ L485, false for 'update' @ L485
+✔ rejects stale versions, invalid durations and fabricated timestamps (201.0538ms)
+✔ Authenticated user can read courses (299.5249ms)
+✔ Unauthenticated user cannot read courses (76.4762ms)
+✔ Group creation includes exactly one owner (110.1424ms)
+[2026-12-11T23:07:49.091Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833cdb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L607:20 for 'create' @ L607, evaluation error at L610:20 for 'update' @ L610, Null value error. for 'create' @ L607
+✔ Incomplete group creation is rejected (55.152ms)
+✔ Course query returns only matching groups (116.6952ms)
+✔ Unauthenticated user cannot discover groups (91.9287ms)
+✔ Nonmember cannot read private group information (125.0052ms)
+✔ Successful join grants private access (157.4801ms)
+✔ Duplicate membership does not increase count (156.9603ms)
+✔ Full group rejects an additional member (120.4118ms)
+✔ Concurrent requests for last seat allow only one join (160.5542ms)
+[2026-12-11T23:07:50.071Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d05 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L610:20 for 'update' @ L610, Null value error. for 'update' @ L610
+✔ Direct count manipulation is denied (49.7087ms)
+[2026-12-11T23:07:50.152Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d08 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L648:22 for 'create' @ L648, false for 'update' @ L683, false for 'create' @ L648
+✔ Standalone membership creation is denied (80.6337ms)
+[2026-12-11T23:07:50.262Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d0e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L683
+✔ Member cannot promote themselves to owner (109.9728ms)
+[2026-12-11T23:07:50.421Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d18 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L672:22 for 'delete' @ L672, evaluation error at L610:20 for 'update' @ L610, evaluation error at L690:30 for 'create' @ L690, evaluation error at L690:30 for 'update' @ L690, false for 'delete' @ L672
+✔ Ordinary member cannot remove another member (159.4126ms)
+✔ Owner removes member and private access is revoked (146.7006ms)
+✔ Ordinary member can leave group (173.6318ms)
+[2026-12-11T23:07:50.787Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d29 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L672:22 for 'delete' @ L672, false for 'delete' @ L672
+✔ Owner cannot delete their own membership directly (45.0312ms)
+[2026-12-11T23:07:50.912Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5a833d30 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L648:22 for 'create' @ L648, false for 'update' @ L683, evaluation error at L610:20 for 'update' @ L610, evaluation error at L690:30 for 'create' @ L690, evaluation error at L690:30 for 'update' @ L690, false for 'create' @ L648, false for 'update' @ L690, false for 'update' @ L610
+✔ Direct overcapacity batch is rejected by security rules (125.0471ms)
+✔ Internal operation record is not readable by clients (83.9619ms)
+[2026-12-11T23:07:51.525Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x1c7c0d4a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L185, false for 'update' @ L185
+[2026-12-11T23:07:51.530Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x1c7c0d47 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L185, false for 'update' @ L185
+✔ only the owner can read or replace the current plan (270.2404ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 141.2997ms
+✔ Proposal creates a session without reservations (1740.6171ms)
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_proposal',
+>    sessionId: 'HpfyxnjELJTnwtJ8sg48',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 142.7052ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 54.9111ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_conflict',
+>    sessionId: 'zPMZShWwbwTqARYGVr3X',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 56.1622ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 53.192ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_conflict',
+>    sessionId: 'VkLiQwWdG9PAAmGOxeqU',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.2938ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 73.6542ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_conflict',
+>    sessionId: 'zPMZShWwbwTqARYGVr3X',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 68.222ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 68.4549ms
+✔ Overlapping cross-group acceptance is rejected (2137.0689ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.6963ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_concurrent',
+>    sessionId: 'FZKepx6s2AaSuAeduluP',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.3616ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.1654ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_concurrent',
+>    sessionId: 'LoBjr3ti4b73WV1g7u9P',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 70.2028ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 68.9317ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 67.9959ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_concurrent',
+>    sessionId: 'FZKepx6s2AaSuAeduluP',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 70.72ms
+✔ Concurrent overlapping requests allow only one acceptance (787.9183ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 38.22ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_adjacent',
+>    sessionId: 'b4H3ZNB1fjiOaMalA90r',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 67.1513ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.6614ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_adjacent',
+>    sessionId: 'dHRrnBJALnQXER1MRteW',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 68.656ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 68.5774ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_adjacent',
+>    sessionId: 'b4H3ZNB1fjiOaMalA90r',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 71.4896ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 67.9639ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_adjacent',
+>    sessionId: 'dHRrnBJALnQXER1MRteW',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.4657ms
+✔ Back-to-back sessions can both be accepted (1036.0192ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.4686ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_duplicate',
+>    sessionId: 'ZVHq1Wre39tg5grxQypQ',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 68.9718ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 60.5026ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_duplicate',
+>    sessionId: 'ZVHq1Wre39tg5grxQypQ',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.6678ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 53.1985ms
+✔ Repeated acceptance does not duplicate reservations (809.2081ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.7398ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_revision',
+>    sessionId: '8qfc2pgLt1dSDPjom4vU',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 66.9544ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 68.3022ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_revision',
+>    sessionId: '8qfc2pgLt1dSDPjom4vU',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 67.9983ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 65.5564ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_revision',
+>    sessionId: '8qfc2pgLt1dSDPjom4vU',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 51.4404ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.6394ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.4758ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_revision',
+>    sessionId: 'slnYPFkFX5kuuuo3UNYK',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 54.4753ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 101.2362ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_revision',
+>    sessionId: 'slnYPFkFX5kuuuo3UNYK',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 66.964ms
+✔ Revision releases reservations and rejects stale requests (1497.3899ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 53.9747ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_permissions',
+>    sessionId: 'gWL3m3RXfl1K139vKU66',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 67.4977ms
+[2026-12-11T23:08:00.127Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x25bfcbb5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L585:20 for 'create' @ L585, false for 'update' @ L589, false for 'create' @ L585
+[2026-12-11T23:08:00.143Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x25bfcbb6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L497
+[2026-12-11T23:08:00.153Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x25bfcbb7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L599, false for 'update' @ L599
+✔ Nonmembers and direct session modifications are rejected (364.6794ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 50.9669ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_unauthorized_revision',
+>    sessionId: '0TKpIVrCbNwwYWxJOEXk',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 68.2365ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.6404ms
+✔ Ordinary member cannot revise another member's session (543.999ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 50.8461ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_immutable_request',
+>    sessionId: 'ssRtMQjpbLSseIAqJMqd',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 67.3801ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 67.3257ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_immutable_request',
+>    sessionId: 'ssRtMQjpbLSseIAqJMqd',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 65.7833ms
+[2026-12-11T23:08:01.276Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x25bfcbc0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L589
+✔ Processed request cannot be edited by its creator (578.9393ms)
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_revision',
+>    sessionId: '8qfc2pgLt1dSDPjom4vU',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 2.1698ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_concurrent',
+>    sessionId: 'FZKepx6s2AaSuAeduluP',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 3.0685ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_immutable_request',
+>    sessionId: 'ssRtMQjpbLSseIAqJMqd',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 3.6526ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_revision',
+>    sessionId: 'slnYPFkFX5kuuuo3UNYK',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 2.6777ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_conflict',
+>    sessionId: 'VkLiQwWdG9PAAmGOxeqU',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 1.9631ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_duplicate',
+>    sessionId: 'ZVHq1Wre39tg5grxQypQ',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 1.9458ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_adjacent',
+>    sessionId: 'b4H3ZNB1fjiOaMalA90r',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 3.4149ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_concurrent',
+>    sessionId: 'LoBjr3ti4b73WV1g7u9P',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 1.9729ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_proposal',
+>    sessionId: 'HpfyxnjELJTnwtJ8sg48',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 2.7271ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_b_adjacent',
+>    sessionId: 'dHRrnBJALnQXER1MRteW',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 2.4985ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_unauthorized_revision',
+>    sessionId: '0TKpIVrCbNwwYWxJOEXk',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 1.7657ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_conflict',
+>    sessionId: 'zPMZShWwbwTqARYGVr3X',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 2.7007ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'group_a_permissions',
+>    sessionId: 'gWL3m3RXfl1K139vKU66',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 1.5966ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 44.1329ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_proposal',
+>    sessionId: 'WvwLA5WmyqfCyvfjFvm5',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.7896ms
+✔ Proposal notifies other group members (576.4546ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 38.1097ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_acceptance',
+>    sessionId: 'GlHoHuAjHbhDK0B2PSvL',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 54.0734ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 67.0607ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_acceptance',
+>    sessionId: 'GlHoHuAjHbhDK0B2PSvL',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.6744ms
+✔ Acceptance notifies other current members (590.3515ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.7562ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_revision',
+>    sessionId: 'Oo6oqSHk9z6kw5wSs9Fc',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.5609ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.4237ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_revision',
+>    sessionId: 'Oo6oqSHk9z6kw5wSs9Fc',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.9877ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 54.1693ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_revision',
+>    sessionId: 'Oo6oqSHk9z6kw5wSs9Fc',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 69.321ms
+✔ Revision creates a notification for the new version (801.7266ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.3811ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_permissions',
+>    sessionId: 'sdtiiq5k78H0TWJTOQXT',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 55.9636ms
+[2026-12-11T23:08:04.226Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5c21bcb3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L41, evaluation error at L44:20 for 'update' @ L44, false for 'create' @ L41
+[2026-12-11T23:08:04.238Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5c21bcb4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L44:20 for 'update' @ L44, false for 'update' @ L44
+[2026-12-11T23:08:04.244Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5c21bcb5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L44:20 for 'update' @ L44, false for 'update' @ L44
+[2026-12-11T23:08:04.269Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5c21bcb6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L44:20 for 'update' @ L44, false for 'update' @ L44
+[2026-12-11T23:08:04.274Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x5c21bcb7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L41
+✔ Notification inbox permissions are enforced (471.5401ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 51.5786ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_duplicate',
+>    sessionId: 'zXA1HK3hlmp6H3bq67xE',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 52.5901ms
+✔ Repeated event processing does not duplicate or reset notifications (391.2206ms)
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 54.2611ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_empty',
+>    sessionId: 'S4HV0jaBo0bLqX2VGVGt',
+>    status: 'processed',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 70.1308ms
+✔ Events with zero recipients are still deduplicated (392.0028ms)
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_permissions',
+>    sessionId: 'sdtiiq5k78H0TWJTOQXT',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 7.2639ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_acceptance',
+>    sessionId: 'GlHoHuAjHbhDK0B2PSvL',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 7.1862ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_empty',
+>    sessionId: 'S4HV0jaBo0bLqX2VGVGt',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 5.734ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_duplicate',
+>    sessionId: 'zXA1HK3hlmp6H3bq67xE',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 3.1794ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_revision',
+>    sessionId: 'Oo6oqSHk9z6kw5wSs9Fc',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 6.6776ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'notification_group_proposal',
+>    sessionId: 'WvwLA5WmyqfCyvfjFvm5',
+>    status: 'ignored',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 6.6136ms
+✔ Group member can upload a PNG image (819.1181ms)
+✔ JPEG content type is permitted (99.2282ms)
+✔ Non-image files are rejected (89.7856ms)
+✔ Files exactly at the size limit are permitted (196.1419ms)
+✔ Files exceeding 5 MiB are rejected (165.516ms)
+✔ Member cannot upload under another user's ID (122.0072ms)
+✔ Nonmember cannot upload an image (79.7074ms)
+✔ Unauthenticated image uploads are rejected (72.565ms)
+✔ Current group member can download a linked image (226.1593ms)
+✔ Unlinked image cannot be downloaded (86.2887ms)
+✔ Nonmember cannot read a linked image (120.4561ms)
+✔ Removed member loses attachment access (170.508ms)
+[2026-12-11T23:08:07.858Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac743e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Deleted chat attachment becomes inaccessible (214.3739ms)
+✔ Existing attachments cannot be overwritten (134.5354ms)
+✔ Clients cannot directly delete attachment files (137.2769ms)
+✔ Clients cannot list stored group images (135.3795ms)
+[2026-12-11T23:08:08.442Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac7444 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Image messages cannot reference another user's attachment (72.5905ms)
+[2026-12-11T23:08:08.529Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac7446 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L158:20 for 'create' @ L158, evaluation error at L308:20 for 'create' @ L308, evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'create' @ L158, false for 'create' @ L308
+✔ Outsiders cannot publish image messages (86.7371ms)
+✔ Incorrect image metadata prevents downloads (133.9209ms)
+[2026-12-11T23:08:08.791Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac7437 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+[2026-12-11T23:08:08.805Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac7449 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+[2026-12-11T23:08:08.822Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac744a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+[2026-12-11T23:08:08.835Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x7cac744b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L163:20 for 'update' @ L163, evaluation error at L312:20 for 'update' @ L312, false for 'update' @ L163, false for 'update' @ L312
+✔ Image attachment metadata cannot be modified (172.3479ms)
+✔ Unlinked uploaded images cannot be overwritten (90.4264ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24913.582
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  functions: Stopping Functions Emulator
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  eventarc: Stopping Eventarc Emulator
+i  tasks: Stopping Cloud Tasks Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

@@ -1,0 +1,7049 @@
+[
+  {
+    "scenario": "Normal",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 105,
+    "runtimeSamplesMicroseconds": [
+      100,
+      101,
+      101,
+      101,
+      101,
+      101,
+      101,
+      102,
+      102,
+      102,
+      102,
+      103,
+      103,
+      103,
+      104,
+      105,
+      105,
+      105,
+      107,
+      107,
+      108,
+      109,
+      109,
+      111,
+      111,
+      115,
+      127,
+      129,
+      157,
+      173,
+      177
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "quiz",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T17:30:00.000",
+        "end": "2026-12-07T18:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Normal",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 103,
+    "runtimeSamplesMicroseconds": [
+      100,
+      100,
+      100,
+      101,
+      101,
+      101,
+      101,
+      101,
+      101,
+      102,
+      102,
+      102,
+      102,
+      102,
+      103,
+      103,
+      103,
+      104,
+      104,
+      104,
+      104,
+      104,
+      105,
+      106,
+      107,
+      111,
+      113,
+      131,
+      157,
+      174,
+      178
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "quiz",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T17:30:00.000",
+        "end": "2026-12-07T18:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Normal",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 105,
+    "runtimeSamplesMicroseconds": [
+      100,
+      100,
+      101,
+      101,
+      101,
+      102,
+      102,
+      102,
+      102,
+      102,
+      103,
+      103,
+      103,
+      104,
+      105,
+      105,
+      105,
+      107,
+      107,
+      109,
+      113,
+      113,
+      113,
+      115,
+      116,
+      119,
+      122,
+      174,
+      185,
+      197,
+      204
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "quiz",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T18:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Normal",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 506,
+    "runtimeSamplesMicroseconds": [
+      469,
+      473,
+      477,
+      477,
+      478,
+      482,
+      484,
+      486,
+      489,
+      490,
+      492,
+      494,
+      501,
+      504,
+      505,
+      506,
+      508,
+      509,
+      509,
+      512,
+      518,
+      524,
+      533,
+      533,
+      536,
+      540,
+      547,
+      553,
+      590,
+      633,
+      686
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "quiz",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T18:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Exact fit",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 94,
+    "runtimeSamplesMicroseconds": [
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      100,
+      103,
+      103,
+      139,
+      144
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Exact fit",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      100,
+      104,
+      138,
+      174
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Exact fit",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 94,
+    "runtimeSamplesMicroseconds": [
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      98,
+      98,
+      100,
+      103,
+      106,
+      128,
+      148,
+      190
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Exact fit",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 220,
+    "runtimeSamplesMicroseconds": [
+      217,
+      217,
+      217,
+      217,
+      217,
+      218,
+      218,
+      218,
+      218,
+      219,
+      219,
+      219,
+      220,
+      220,
+      220,
+      220,
+      220,
+      221,
+      223,
+      224,
+      225,
+      228,
+      231,
+      231,
+      232,
+      236,
+      257,
+      264,
+      270,
+      278,
+      339
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Tight deadline",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 93,
+    "runtimeSamplesMicroseconds": [
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      100,
+      106,
+      123
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Tight deadline",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      95,
+      95,
+      122,
+      148
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Tight deadline",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 95,
+    "runtimeSamplesMicroseconds": [
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      98,
+      102,
+      104,
+      104,
+      131,
+      155,
+      164
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Tight deadline",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 216,
+    "runtimeSamplesMicroseconds": [
+      213,
+      213,
+      213,
+      213,
+      213,
+      214,
+      214,
+      214,
+      214,
+      214,
+      214,
+      215,
+      215,
+      215,
+      215,
+      216,
+      216,
+      216,
+      216,
+      219,
+      220,
+      222,
+      225,
+      227,
+      228,
+      230,
+      235,
+      239,
+      249,
+      253,
+      298
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Insufficient time",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      96,
+      96,
+      97,
+      98,
+      100,
+      131,
+      137,
+      157,
+      171
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Insufficient time",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 95,
+    "runtimeSamplesMicroseconds": [
+      91,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      100,
+      100,
+      103,
+      108,
+      139,
+      168,
+      189
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Insufficient time",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 95,
+    "runtimeSamplesMicroseconds": [
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      98,
+      98,
+      98,
+      100,
+      103,
+      128,
+      133,
+      150
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Insufficient time",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 244,
+    "runtimeSamplesMicroseconds": [
+      234,
+      235,
+      235,
+      237,
+      237,
+      239,
+      239,
+      240,
+      240,
+      241,
+      241,
+      242,
+      242,
+      242,
+      242,
+      244,
+      244,
+      245,
+      246,
+      250,
+      253,
+      254,
+      255,
+      258,
+      263,
+      264,
+      286,
+      286,
+      297,
+      300,
+      359
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing estimate",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 97,
+    "runtimeSamplesMicroseconds": [
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      94,
+      94,
+      95,
+      96,
+      96,
+      97,
+      97,
+      97,
+      98,
+      98,
+      98,
+      99,
+      99,
+      100,
+      101,
+      103,
+      109,
+      129,
+      138,
+      155,
+      208
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "missing": "Add a positive time estimate"
+    },
+    "blocks": [
+      {
+        "taskId": "valid",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing estimate",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 94,
+    "runtimeSamplesMicroseconds": [
+      91,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      103,
+      104,
+      104,
+      106,
+      154,
+      180
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "missing": "Add a positive time estimate"
+    },
+    "blocks": [
+      {
+        "taskId": "valid",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing estimate",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 96,
+    "runtimeSamplesMicroseconds": [
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      98,
+      98,
+      100,
+      102,
+      104,
+      105,
+      105,
+      105,
+      120,
+      156,
+      268
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "missing": "Add a positive time estimate"
+    },
+    "blocks": [
+      {
+        "taskId": "valid",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing estimate",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 227,
+    "runtimeSamplesMicroseconds": [
+      218,
+      219,
+      219,
+      219,
+      220,
+      220,
+      220,
+      220,
+      221,
+      222,
+      222,
+      223,
+      225,
+      226,
+      226,
+      227,
+      227,
+      227,
+      227,
+      227,
+      230,
+      238,
+      244,
+      246,
+      250,
+      251,
+      251,
+      258,
+      261,
+      290,
+      292
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "missing": "Add a positive time estimate"
+    },
+    "blocks": [
+      {
+        "taskId": "valid",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Conflicting deadlines",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      94,
+      94,
+      95,
+      96,
+      96,
+      98,
+      98,
+      99,
+      107,
+      108,
+      123,
+      140,
+      145,
+      871
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Conflicting deadlines",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 93,
+    "runtimeSamplesMicroseconds": [
+      90,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      95,
+      98,
+      108,
+      111,
+      137,
+      142,
+      148,
+      893,
+      1259
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Conflicting deadlines",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      93,
+      96,
+      97,
+      98,
+      100,
+      100,
+      101,
+      106,
+      108,
+      138
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Conflicting deadlines",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 243,
+    "runtimeSamplesMicroseconds": [
+      230,
+      231,
+      232,
+      233,
+      233,
+      234,
+      235,
+      235,
+      236,
+      237,
+      237,
+      238,
+      239,
+      242,
+      242,
+      243,
+      245,
+      247,
+      250,
+      251,
+      253,
+      256,
+      263,
+      266,
+      267,
+      278,
+      315,
+      320,
+      324,
+      331,
+      440
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "b": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Circular prerequisites",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 94,
+    "runtimeSamplesMicroseconds": [
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      96,
+      97,
+      98,
+      101,
+      101,
+      101,
+      102,
+      103,
+      103,
+      109,
+      123,
+      190,
+      208
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Circular prerequisites",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 94,
+    "runtimeSamplesMicroseconds": [
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      96,
+      97,
+      98,
+      100,
+      115,
+      131,
+      131
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Circular prerequisites",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 2,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 90,
+    "runtimeSamplesMicroseconds": [
+      87,
+      88,
+      88,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      95,
+      98,
+      131,
+      142,
+      163
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "Circular prerequisite or depends on one",
+      "b": "Circular prerequisite or depends on one"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Circular prerequisites",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 2,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 181,
+    "runtimeSamplesMicroseconds": [
+      178,
+      178,
+      178,
+      178,
+      178,
+      178,
+      179,
+      179,
+      179,
+      179,
+      179,
+      180,
+      180,
+      180,
+      180,
+      181,
+      181,
+      182,
+      182,
+      182,
+      183,
+      183,
+      186,
+      188,
+      190,
+      213,
+      217,
+      218,
+      224,
+      230,
+      256
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "a": "Circular prerequisite or depends on one",
+      "b": "Circular prerequisite or depends on one"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Missing prerequisite",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 93,
+    "runtimeSamplesMicroseconds": [
+      88,
+      88,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      97,
+      98,
+      100,
+      135,
+      136,
+      163,
+      191
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing prerequisite",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 1,
+    "runtimeMedianMicroseconds": 93,
+    "runtimeSamplesMicroseconds": [
+      88,
+      90,
+      90,
+      90,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      96,
+      96,
+      103,
+      106,
+      107,
+      135,
+      154
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Missing prerequisite",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 87,
+    "runtimeSamplesMicroseconds": [
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      88,
+      88,
+      88,
+      88,
+      89,
+      89,
+      89,
+      89,
+      92,
+      93,
+      94,
+      95,
+      99,
+      114,
+      124
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "A prerequisite is missing"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Missing prerequisite",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 180,
+    "runtimeSamplesMicroseconds": [
+      176,
+      176,
+      177,
+      177,
+      177,
+      177,
+      177,
+      178,
+      178,
+      178,
+      179,
+      179,
+      179,
+      179,
+      179,
+      180,
+      180,
+      181,
+      181,
+      183,
+      183,
+      186,
+      193,
+      194,
+      220,
+      225,
+      225,
+      227,
+      230,
+      248,
+      282
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "a": "A prerequisite is missing"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Completed prerequisite",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      94,
+      94,
+      98,
+      98,
+      131,
+      134
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "next",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Completed prerequisite",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      94,
+      97,
+      98,
+      99,
+      121,
+      127,
+      139
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "next",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Completed prerequisite",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      88,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      94,
+      96,
+      97,
+      101,
+      130,
+      179
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "next",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Completed prerequisite",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 230,
+    "runtimeSamplesMicroseconds": [
+      217,
+      219,
+      220,
+      222,
+      222,
+      224,
+      225,
+      225,
+      226,
+      227,
+      227,
+      228,
+      228,
+      229,
+      229,
+      230,
+      232,
+      232,
+      232,
+      232,
+      234,
+      234,
+      242,
+      249,
+      252,
+      255,
+      259,
+      263,
+      274,
+      281,
+      421
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "next",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple prerequisites",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 98,
+    "runtimeSamplesMicroseconds": [
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      97,
+      97,
+      97,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      99,
+      99,
+      99,
+      100,
+      100,
+      105,
+      106,
+      122,
+      131
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple prerequisites",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 99,
+    "runtimeSamplesMicroseconds": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      99,
+      99,
+      99,
+      99,
+      100,
+      100,
+      100,
+      101,
+      101,
+      101,
+      101,
+      101,
+      103,
+      110,
+      111,
+      149
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple prerequisites",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 99,
+    "runtimeSamplesMicroseconds": [
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      97,
+      98,
+      98,
+      98,
+      98,
+      98,
+      99,
+      99,
+      99,
+      99,
+      99,
+      99,
+      99,
+      100,
+      100,
+      100,
+      101,
+      102,
+      103,
+      105,
+      116,
+      124,
+      128,
+      133,
+      335
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple prerequisites",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 465,
+    "runtimeSamplesMicroseconds": [
+      430,
+      430,
+      436,
+      436,
+      437,
+      438,
+      438,
+      439,
+      440,
+      440,
+      442,
+      445,
+      450,
+      454,
+      464,
+      465,
+      466,
+      468,
+      469,
+      470,
+      473,
+      474,
+      488,
+      494,
+      498,
+      504,
+      528,
+      532,
+      534,
+      577,
+      642
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Class conflict",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 106,
+    "runtimeSamplesMicroseconds": [
+      104,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      107,
+      107,
+      107,
+      107,
+      107,
+      135,
+      141,
+      153,
+      187
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Class conflict",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 105,
+    "runtimeSamplesMicroseconds": [
+      103,
+      104,
+      104,
+      104,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      106,
+      106,
+      106,
+      106,
+      106,
+      107,
+      107,
+      107,
+      108,
+      108,
+      112,
+      113,
+      139,
+      142
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Class conflict",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 105,
+    "runtimeSamplesMicroseconds": [
+      103,
+      103,
+      104,
+      104,
+      104,
+      104,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      106,
+      106,
+      106,
+      107,
+      108,
+      108,
+      112,
+      129,
+      137
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Class conflict",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 275,
+    "runtimeSamplesMicroseconds": [
+      263,
+      264,
+      265,
+      265,
+      266,
+      266,
+      266,
+      268,
+      268,
+      268,
+      268,
+      270,
+      270,
+      270,
+      271,
+      275,
+      276,
+      276,
+      279,
+      279,
+      283,
+      290,
+      291,
+      291,
+      294,
+      308,
+      326,
+      343,
+      344,
+      350,
+      369
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Study breaks",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 99,
+    "runtimeSamplesMicroseconds": [
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      98,
+      98,
+      99,
+      99,
+      99,
+      99,
+      99,
+      99,
+      99,
+      100,
+      100,
+      100,
+      101,
+      101,
+      101,
+      102,
+      102,
+      103,
+      105,
+      107,
+      170,
+      184
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Study breaks",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 96,
+    "runtimeSamplesMicroseconds": [
+      94,
+      94,
+      94,
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      99,
+      100,
+      101,
+      103,
+      105,
+      106,
+      108,
+      115,
+      120,
+      138
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Study breaks",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 95,
+    "runtimeSamplesMicroseconds": [
+      94,
+      94,
+      94,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      97,
+      97,
+      101,
+      103,
+      181
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Study breaks",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 806,
+    "runtimeSamplesMicroseconds": [
+      764,
+      764,
+      764,
+      766,
+      766,
+      770,
+      775,
+      776,
+      781,
+      788,
+      791,
+      799,
+      800,
+      800,
+      802,
+      806,
+      808,
+      809,
+      818,
+      823,
+      826,
+      835,
+      838,
+      852,
+      852,
+      875,
+      878,
+      908,
+      934,
+      991,
+      1167
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-07T16:10:00.000",
+        "end": "2026-12-07T16:40:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Priority and difficulty",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      88,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      94,
+      94,
+      94,
+      98,
+      100,
+      100,
+      202,
+      230
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "low": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "high",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Priority and difficulty",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      94,
+      95,
+      95,
+      95,
+      96,
+      97,
+      103,
+      133,
+      138
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "low": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "high",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Priority and difficulty",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 90,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      99,
+      102,
+      108,
+      111,
+      120
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "low": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "high",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Priority and difficulty",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 240,
+    "runtimeSamplesMicroseconds": [
+      225,
+      225,
+      227,
+      229,
+      229,
+      230,
+      230,
+      232,
+      233,
+      233,
+      233,
+      234,
+      235,
+      240,
+      240,
+      240,
+      241,
+      241,
+      242,
+      243,
+      243,
+      246,
+      248,
+      260,
+      262,
+      267,
+      279,
+      291,
+      293,
+      298,
+      316
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "low": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "high",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Daily balancing",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 111,
+    "runtimeSamplesMicroseconds": [
+      105,
+      105,
+      106,
+      107,
+      107,
+      107,
+      108,
+      108,
+      109,
+      109,
+      109,
+      110,
+      110,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      112,
+      113,
+      113,
+      113,
+      114,
+      114,
+      118,
+      122,
+      144,
+      200,
+      237,
+      258
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Daily balancing",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 111,
+    "runtimeSamplesMicroseconds": [
+      109,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      112,
+      112,
+      112,
+      112,
+      112,
+      115,
+      116,
+      116,
+      118,
+      120,
+      123,
+      144,
+      145,
+      153,
+      166
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Daily balancing",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 110,
+    "runtimeSamplesMicroseconds": [
+      105,
+      106,
+      107,
+      107,
+      108,
+      108,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      110,
+      110,
+      110,
+      110,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      113,
+      114,
+      114,
+      128,
+      156,
+      159,
+      236
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Daily balancing",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30,
+      "2026-12-08": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 549,
+    "runtimeSamplesMicroseconds": [
+      512,
+      517,
+      518,
+      518,
+      522,
+      525,
+      528,
+      529,
+      531,
+      531,
+      532,
+      539,
+      539,
+      541,
+      547,
+      549,
+      553,
+      561,
+      561,
+      566,
+      571,
+      577,
+      577,
+      587,
+      590,
+      599,
+      601,
+      640,
+      662,
+      682,
+      749
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-08T16:00:00.000",
+        "end": "2026-12-08T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple days",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60,
+      "2026-12-08": 60,
+      "2026-12-09": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 126,
+    "runtimeSamplesMicroseconds": [
+      124,
+      124,
+      124,
+      124,
+      124,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      127,
+      127,
+      127,
+      128,
+      129,
+      130,
+      136,
+      163,
+      165,
+      179
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-08T16:00:00.000",
+        "end": "2026-12-08T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-09T16:00:00.000",
+        "end": "2026-12-09T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple days",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60,
+      "2026-12-08": 60,
+      "2026-12-09": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 129,
+    "runtimeSamplesMicroseconds": [
+      125,
+      125,
+      125,
+      125,
+      126,
+      126,
+      126,
+      126,
+      127,
+      127,
+      127,
+      127,
+      128,
+      128,
+      128,
+      129,
+      130,
+      130,
+      132,
+      133,
+      133,
+      133,
+      135,
+      135,
+      135,
+      138,
+      143,
+      143,
+      157,
+      201,
+      208
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-08T16:00:00.000",
+        "end": "2026-12-08T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-09T16:00:00.000",
+        "end": "2026-12-09T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple days",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60,
+      "2026-12-08": 60,
+      "2026-12-09": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 126,
+    "runtimeSamplesMicroseconds": [
+      124,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      127,
+      127,
+      127,
+      127,
+      127,
+      132,
+      137,
+      151,
+      157,
+      174,
+      200
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-08T16:00:00.000",
+        "end": "2026-12-08T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-09T16:00:00.000",
+        "end": "2026-12-09T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Multiple days",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60,
+      "2026-12-08": 60,
+      "2026-12-09": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 1402,
+    "runtimeSamplesMicroseconds": [
+      1365,
+      1366,
+      1373,
+      1373,
+      1375,
+      1381,
+      1384,
+      1392,
+      1392,
+      1394,
+      1394,
+      1394,
+      1395,
+      1396,
+      1397,
+      1402,
+      1411,
+      1413,
+      1416,
+      1417,
+      1436,
+      1437,
+      1437,
+      1452,
+      1453,
+      1459,
+      1462,
+      1470,
+      1474,
+      1493,
+      1507
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-08T16:00:00.000",
+        "end": "2026-12-08T17:00:00.000"
+      },
+      {
+        "taskId": "c",
+        "start": "2026-12-09T16:00:00.000",
+        "end": "2026-12-09T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overdue",
+    "algorithm": "EDF",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 90,
+    "runtimeSamplesMicroseconds": [
+      88,
+      88,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      98,
+      130
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "old": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "current",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overdue",
+    "algorithm": "Slack",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      94,
+      94,
+      94,
+      95,
+      98,
+      99,
+      100,
+      118,
+      119,
+      202
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "old": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "current",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overdue",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 90,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      95,
+      95,
+      97,
+      97,
+      127,
+      132
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "old": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "current",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overdue",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 2,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 50.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 216,
+    "runtimeSamplesMicroseconds": [
+      210,
+      212,
+      213,
+      213,
+      213,
+      213,
+      213,
+      214,
+      214,
+      214,
+      215,
+      215,
+      215,
+      216,
+      216,
+      216,
+      216,
+      216,
+      219,
+      221,
+      223,
+      223,
+      224,
+      231,
+      244,
+      245,
+      251,
+      252,
+      258,
+      260,
+      276
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "old": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "current",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Beyond horizon",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      93,
+      93,
+      94,
+      95,
+      96,
+      99,
+      99,
+      113,
+      116,
+      127,
+      364,
+      495
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "future",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Beyond horizon",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      96,
+      100,
+      108,
+      134,
+      148
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "future",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Beyond horizon",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 91,
+    "runtimeSamplesMicroseconds": [
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      93,
+      94,
+      99,
+      110,
+      118
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "future",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Beyond horizon",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 226,
+    "runtimeSamplesMicroseconds": [
+      219,
+      221,
+      221,
+      222,
+      222,
+      222,
+      223,
+      224,
+      224,
+      224,
+      224,
+      225,
+      225,
+      226,
+      226,
+      226,
+      227,
+      227,
+      228,
+      228,
+      229,
+      230,
+      232,
+      245,
+      248,
+      258,
+      270,
+      270,
+      275,
+      286,
+      404
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "future",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "No availability",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 56,
+    "runtimeSamplesMicroseconds": [
+      54,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      57,
+      57,
+      57,
+      57,
+      59,
+      62,
+      62,
+      62,
+      63,
+      65,
+      65,
+      85,
+      109
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "No availability",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 57,
+    "runtimeSamplesMicroseconds": [
+      55,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      66,
+      89,
+      92,
+      104
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "No availability",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 56,
+    "runtimeSamplesMicroseconds": [
+      55,
+      55,
+      55,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      57,
+      75,
+      92
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "No availability",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 115,
+    "runtimeSamplesMicroseconds": [
+      111,
+      111,
+      111,
+      111,
+      112,
+      113,
+      113,
+      113,
+      113,
+      113,
+      113,
+      114,
+      115,
+      115,
+      115,
+      115,
+      116,
+      116,
+      117,
+      117,
+      117,
+      118,
+      123,
+      124,
+      124,
+      127,
+      136,
+      148,
+      153,
+      164,
+      222
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Invalid windows",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 75,
+    "runtimeSamplesMicroseconds": [
+      74,
+      74,
+      74,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      77,
+      80,
+      81,
+      98,
+      115
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Invalid windows",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 73,
+    "runtimeSamplesMicroseconds": [
+      72,
+      72,
+      72,
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      74,
+      74,
+      75,
+      75,
+      75,
+      75,
+      76,
+      76,
+      76,
+      76,
+      77,
+      78,
+      78,
+      84,
+      110
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Invalid windows",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 74,
+    "runtimeSamplesMicroseconds": [
+      71,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      73,
+      74,
+      74,
+      74,
+      74,
+      74,
+      74,
+      75,
+      77,
+      77,
+      79,
+      79,
+      82,
+      90,
+      103,
+      104,
+      104
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Invalid windows",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 0,
+    "deadlineCompletionPercent": 0.0,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 0,
+    "dailyWorkload": {},
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 153,
+    "runtimeSamplesMicroseconds": [
+      146,
+      146,
+      146,
+      147,
+      148,
+      149,
+      149,
+      149,
+      150,
+      151,
+      151,
+      151,
+      152,
+      152,
+      152,
+      153,
+      153,
+      153,
+      153,
+      154,
+      155,
+      157,
+      157,
+      160,
+      161,
+      166,
+      176,
+      187,
+      202,
+      207,
+      208
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "a": "No available slot before the deadline"
+    },
+    "blocks": []
+  },
+  {
+    "scenario": "Overlapping windows",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 109,
+    "runtimeSamplesMicroseconds": [
+      106,
+      107,
+      107,
+      107,
+      108,
+      108,
+      108,
+      108,
+      108,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      110,
+      110,
+      110,
+      110,
+      111,
+      112,
+      112,
+      114,
+      121,
+      123,
+      124,
+      142,
+      149,
+      207
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "c": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overlapping windows",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 109,
+    "runtimeSamplesMicroseconds": [
+      106,
+      107,
+      107,
+      107,
+      107,
+      107,
+      108,
+      108,
+      108,
+      108,
+      108,
+      108,
+      108,
+      108,
+      108,
+      109,
+      109,
+      110,
+      110,
+      110,
+      110,
+      110,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      120,
+      160,
+      182
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "c": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overlapping windows",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 111,
+    "runtimeSamplesMicroseconds": [
+      107,
+      108,
+      108,
+      108,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      110,
+      110,
+      110,
+      110,
+      111,
+      111,
+      112,
+      112,
+      112,
+      112,
+      112,
+      112,
+      113,
+      113,
+      116,
+      146,
+      146,
+      152,
+      184,
+      200
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "c": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Overlapping windows",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 30,
+    "busiestDayMinutes": 90,
+    "dailyWorkload": {
+      "2026-12-07": 90
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 534,
+    "runtimeSamplesMicroseconds": [
+      495,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      500,
+      501,
+      501,
+      502,
+      505,
+      508,
+      519,
+      523,
+      534,
+      538,
+      541,
+      546,
+      547,
+      547,
+      551,
+      552,
+      554,
+      556,
+      564,
+      566,
+      573,
+      574,
+      598,
+      624
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {
+      "c": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "b",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Large task set and limit",
+    "algorithm": "EDF",
+    "eligibleTasks": 70,
+    "scheduledBeforeDeadline": 70,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 70,
+    "dailyWorkload": {
+      "2026-12-07": 70
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 320,
+    "runtimeSamplesMicroseconds": [
+      298,
+      298,
+      301,
+      302,
+      303,
+      307,
+      309,
+      309,
+      310,
+      313,
+      314,
+      315,
+      315,
+      318,
+      319,
+      320,
+      321,
+      322,
+      322,
+      331,
+      332,
+      337,
+      339,
+      344,
+      348,
+      351,
+      358,
+      367,
+      378,
+      379,
+      393
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "task_00",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:01:00.000"
+      },
+      {
+        "taskId": "task_01",
+        "start": "2026-12-07T15:01:00.000",
+        "end": "2026-12-07T15:02:00.000"
+      },
+      {
+        "taskId": "task_02",
+        "start": "2026-12-07T15:02:00.000",
+        "end": "2026-12-07T15:03:00.000"
+      },
+      {
+        "taskId": "task_03",
+        "start": "2026-12-07T15:03:00.000",
+        "end": "2026-12-07T15:04:00.000"
+      },
+      {
+        "taskId": "task_04",
+        "start": "2026-12-07T15:04:00.000",
+        "end": "2026-12-07T15:05:00.000"
+      },
+      {
+        "taskId": "task_05",
+        "start": "2026-12-07T15:05:00.000",
+        "end": "2026-12-07T15:06:00.000"
+      },
+      {
+        "taskId": "task_06",
+        "start": "2026-12-07T15:06:00.000",
+        "end": "2026-12-07T15:07:00.000"
+      },
+      {
+        "taskId": "task_07",
+        "start": "2026-12-07T15:07:00.000",
+        "end": "2026-12-07T15:08:00.000"
+      },
+      {
+        "taskId": "task_08",
+        "start": "2026-12-07T15:08:00.000",
+        "end": "2026-12-07T15:09:00.000"
+      },
+      {
+        "taskId": "task_09",
+        "start": "2026-12-07T15:09:00.000",
+        "end": "2026-12-07T15:10:00.000"
+      },
+      {
+        "taskId": "task_10",
+        "start": "2026-12-07T15:10:00.000",
+        "end": "2026-12-07T15:11:00.000"
+      },
+      {
+        "taskId": "task_11",
+        "start": "2026-12-07T15:11:00.000",
+        "end": "2026-12-07T15:12:00.000"
+      },
+      {
+        "taskId": "task_12",
+        "start": "2026-12-07T15:12:00.000",
+        "end": "2026-12-07T15:13:00.000"
+      },
+      {
+        "taskId": "task_13",
+        "start": "2026-12-07T15:13:00.000",
+        "end": "2026-12-07T15:14:00.000"
+      },
+      {
+        "taskId": "task_14",
+        "start": "2026-12-07T15:14:00.000",
+        "end": "2026-12-07T15:15:00.000"
+      },
+      {
+        "taskId": "task_15",
+        "start": "2026-12-07T15:15:00.000",
+        "end": "2026-12-07T15:16:00.000"
+      },
+      {
+        "taskId": "task_16",
+        "start": "2026-12-07T15:16:00.000",
+        "end": "2026-12-07T15:17:00.000"
+      },
+      {
+        "taskId": "task_17",
+        "start": "2026-12-07T15:17:00.000",
+        "end": "2026-12-07T15:18:00.000"
+      },
+      {
+        "taskId": "task_18",
+        "start": "2026-12-07T15:18:00.000",
+        "end": "2026-12-07T15:19:00.000"
+      },
+      {
+        "taskId": "task_19",
+        "start": "2026-12-07T15:19:00.000",
+        "end": "2026-12-07T15:20:00.000"
+      },
+      {
+        "taskId": "task_20",
+        "start": "2026-12-07T15:20:00.000",
+        "end": "2026-12-07T15:21:00.000"
+      },
+      {
+        "taskId": "task_21",
+        "start": "2026-12-07T15:21:00.000",
+        "end": "2026-12-07T15:22:00.000"
+      },
+      {
+        "taskId": "task_22",
+        "start": "2026-12-07T15:22:00.000",
+        "end": "2026-12-07T15:23:00.000"
+      },
+      {
+        "taskId": "task_23",
+        "start": "2026-12-07T15:23:00.000",
+        "end": "2026-12-07T15:24:00.000"
+      },
+      {
+        "taskId": "task_24",
+        "start": "2026-12-07T15:24:00.000",
+        "end": "2026-12-07T15:25:00.000"
+      },
+      {
+        "taskId": "task_25",
+        "start": "2026-12-07T15:25:00.000",
+        "end": "2026-12-07T15:26:00.000"
+      },
+      {
+        "taskId": "task_26",
+        "start": "2026-12-07T15:26:00.000",
+        "end": "2026-12-07T15:27:00.000"
+      },
+      {
+        "taskId": "task_27",
+        "start": "2026-12-07T15:27:00.000",
+        "end": "2026-12-07T15:28:00.000"
+      },
+      {
+        "taskId": "task_28",
+        "start": "2026-12-07T15:28:00.000",
+        "end": "2026-12-07T15:29:00.000"
+      },
+      {
+        "taskId": "task_29",
+        "start": "2026-12-07T15:29:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "task_30",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T15:31:00.000"
+      },
+      {
+        "taskId": "task_31",
+        "start": "2026-12-07T15:31:00.000",
+        "end": "2026-12-07T15:32:00.000"
+      },
+      {
+        "taskId": "task_32",
+        "start": "2026-12-07T15:32:00.000",
+        "end": "2026-12-07T15:33:00.000"
+      },
+      {
+        "taskId": "task_33",
+        "start": "2026-12-07T15:33:00.000",
+        "end": "2026-12-07T15:34:00.000"
+      },
+      {
+        "taskId": "task_34",
+        "start": "2026-12-07T15:34:00.000",
+        "end": "2026-12-07T15:35:00.000"
+      },
+      {
+        "taskId": "task_35",
+        "start": "2026-12-07T15:35:00.000",
+        "end": "2026-12-07T15:36:00.000"
+      },
+      {
+        "taskId": "task_36",
+        "start": "2026-12-07T15:36:00.000",
+        "end": "2026-12-07T15:37:00.000"
+      },
+      {
+        "taskId": "task_37",
+        "start": "2026-12-07T15:37:00.000",
+        "end": "2026-12-07T15:38:00.000"
+      },
+      {
+        "taskId": "task_38",
+        "start": "2026-12-07T15:38:00.000",
+        "end": "2026-12-07T15:39:00.000"
+      },
+      {
+        "taskId": "task_39",
+        "start": "2026-12-07T15:39:00.000",
+        "end": "2026-12-07T15:40:00.000"
+      },
+      {
+        "taskId": "task_40",
+        "start": "2026-12-07T15:40:00.000",
+        "end": "2026-12-07T15:41:00.000"
+      },
+      {
+        "taskId": "task_41",
+        "start": "2026-12-07T15:41:00.000",
+        "end": "2026-12-07T15:42:00.000"
+      },
+      {
+        "taskId": "task_42",
+        "start": "2026-12-07T15:42:00.000",
+        "end": "2026-12-07T15:43:00.000"
+      },
+      {
+        "taskId": "task_43",
+        "start": "2026-12-07T15:43:00.000",
+        "end": "2026-12-07T15:44:00.000"
+      },
+      {
+        "taskId": "task_44",
+        "start": "2026-12-07T15:44:00.000",
+        "end": "2026-12-07T15:45:00.000"
+      },
+      {
+        "taskId": "task_45",
+        "start": "2026-12-07T15:45:00.000",
+        "end": "2026-12-07T15:46:00.000"
+      },
+      {
+        "taskId": "task_46",
+        "start": "2026-12-07T15:46:00.000",
+        "end": "2026-12-07T15:47:00.000"
+      },
+      {
+        "taskId": "task_47",
+        "start": "2026-12-07T15:47:00.000",
+        "end": "2026-12-07T15:48:00.000"
+      },
+      {
+        "taskId": "task_48",
+        "start": "2026-12-07T15:48:00.000",
+        "end": "2026-12-07T15:49:00.000"
+      },
+      {
+        "taskId": "task_49",
+        "start": "2026-12-07T15:49:00.000",
+        "end": "2026-12-07T15:50:00.000"
+      },
+      {
+        "taskId": "task_50",
+        "start": "2026-12-07T15:50:00.000",
+        "end": "2026-12-07T15:51:00.000"
+      },
+      {
+        "taskId": "task_51",
+        "start": "2026-12-07T15:51:00.000",
+        "end": "2026-12-07T15:52:00.000"
+      },
+      {
+        "taskId": "task_52",
+        "start": "2026-12-07T15:52:00.000",
+        "end": "2026-12-07T15:53:00.000"
+      },
+      {
+        "taskId": "task_53",
+        "start": "2026-12-07T15:53:00.000",
+        "end": "2026-12-07T15:54:00.000"
+      },
+      {
+        "taskId": "task_54",
+        "start": "2026-12-07T15:54:00.000",
+        "end": "2026-12-07T15:55:00.000"
+      },
+      {
+        "taskId": "task_55",
+        "start": "2026-12-07T15:55:00.000",
+        "end": "2026-12-07T15:56:00.000"
+      },
+      {
+        "taskId": "task_56",
+        "start": "2026-12-07T15:56:00.000",
+        "end": "2026-12-07T15:57:00.000"
+      },
+      {
+        "taskId": "task_57",
+        "start": "2026-12-07T15:57:00.000",
+        "end": "2026-12-07T15:58:00.000"
+      },
+      {
+        "taskId": "task_58",
+        "start": "2026-12-07T15:58:00.000",
+        "end": "2026-12-07T15:59:00.000"
+      },
+      {
+        "taskId": "task_59",
+        "start": "2026-12-07T15:59:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "task_60",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:01:00.000"
+      },
+      {
+        "taskId": "task_61",
+        "start": "2026-12-07T16:01:00.000",
+        "end": "2026-12-07T16:02:00.000"
+      },
+      {
+        "taskId": "task_62",
+        "start": "2026-12-07T16:02:00.000",
+        "end": "2026-12-07T16:03:00.000"
+      },
+      {
+        "taskId": "task_63",
+        "start": "2026-12-07T16:03:00.000",
+        "end": "2026-12-07T16:04:00.000"
+      },
+      {
+        "taskId": "task_64",
+        "start": "2026-12-07T16:04:00.000",
+        "end": "2026-12-07T16:05:00.000"
+      },
+      {
+        "taskId": "task_65",
+        "start": "2026-12-07T16:05:00.000",
+        "end": "2026-12-07T16:06:00.000"
+      },
+      {
+        "taskId": "task_66",
+        "start": "2026-12-07T16:06:00.000",
+        "end": "2026-12-07T16:07:00.000"
+      },
+      {
+        "taskId": "task_67",
+        "start": "2026-12-07T16:07:00.000",
+        "end": "2026-12-07T16:08:00.000"
+      },
+      {
+        "taskId": "task_68",
+        "start": "2026-12-07T16:08:00.000",
+        "end": "2026-12-07T16:09:00.000"
+      },
+      {
+        "taskId": "task_69",
+        "start": "2026-12-07T16:09:00.000",
+        "end": "2026-12-07T16:10:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Large task set and limit",
+    "algorithm": "Slack",
+    "eligibleTasks": 70,
+    "scheduledBeforeDeadline": 70,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 70,
+    "dailyWorkload": {
+      "2026-12-07": 70
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 309,
+    "runtimeSamplesMicroseconds": [
+      295,
+      295,
+      296,
+      296,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      302,
+      305,
+      306,
+      308,
+      309,
+      313,
+      326,
+      329,
+      332,
+      334,
+      337,
+      347,
+      347,
+      357,
+      358,
+      375,
+      392,
+      417,
+      421,
+      1000
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "task_00",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:01:00.000"
+      },
+      {
+        "taskId": "task_01",
+        "start": "2026-12-07T15:01:00.000",
+        "end": "2026-12-07T15:02:00.000"
+      },
+      {
+        "taskId": "task_02",
+        "start": "2026-12-07T15:02:00.000",
+        "end": "2026-12-07T15:03:00.000"
+      },
+      {
+        "taskId": "task_03",
+        "start": "2026-12-07T15:03:00.000",
+        "end": "2026-12-07T15:04:00.000"
+      },
+      {
+        "taskId": "task_04",
+        "start": "2026-12-07T15:04:00.000",
+        "end": "2026-12-07T15:05:00.000"
+      },
+      {
+        "taskId": "task_05",
+        "start": "2026-12-07T15:05:00.000",
+        "end": "2026-12-07T15:06:00.000"
+      },
+      {
+        "taskId": "task_06",
+        "start": "2026-12-07T15:06:00.000",
+        "end": "2026-12-07T15:07:00.000"
+      },
+      {
+        "taskId": "task_07",
+        "start": "2026-12-07T15:07:00.000",
+        "end": "2026-12-07T15:08:00.000"
+      },
+      {
+        "taskId": "task_08",
+        "start": "2026-12-07T15:08:00.000",
+        "end": "2026-12-07T15:09:00.000"
+      },
+      {
+        "taskId": "task_09",
+        "start": "2026-12-07T15:09:00.000",
+        "end": "2026-12-07T15:10:00.000"
+      },
+      {
+        "taskId": "task_10",
+        "start": "2026-12-07T15:10:00.000",
+        "end": "2026-12-07T15:11:00.000"
+      },
+      {
+        "taskId": "task_11",
+        "start": "2026-12-07T15:11:00.000",
+        "end": "2026-12-07T15:12:00.000"
+      },
+      {
+        "taskId": "task_12",
+        "start": "2026-12-07T15:12:00.000",
+        "end": "2026-12-07T15:13:00.000"
+      },
+      {
+        "taskId": "task_13",
+        "start": "2026-12-07T15:13:00.000",
+        "end": "2026-12-07T15:14:00.000"
+      },
+      {
+        "taskId": "task_14",
+        "start": "2026-12-07T15:14:00.000",
+        "end": "2026-12-07T15:15:00.000"
+      },
+      {
+        "taskId": "task_15",
+        "start": "2026-12-07T15:15:00.000",
+        "end": "2026-12-07T15:16:00.000"
+      },
+      {
+        "taskId": "task_16",
+        "start": "2026-12-07T15:16:00.000",
+        "end": "2026-12-07T15:17:00.000"
+      },
+      {
+        "taskId": "task_17",
+        "start": "2026-12-07T15:17:00.000",
+        "end": "2026-12-07T15:18:00.000"
+      },
+      {
+        "taskId": "task_18",
+        "start": "2026-12-07T15:18:00.000",
+        "end": "2026-12-07T15:19:00.000"
+      },
+      {
+        "taskId": "task_19",
+        "start": "2026-12-07T15:19:00.000",
+        "end": "2026-12-07T15:20:00.000"
+      },
+      {
+        "taskId": "task_20",
+        "start": "2026-12-07T15:20:00.000",
+        "end": "2026-12-07T15:21:00.000"
+      },
+      {
+        "taskId": "task_21",
+        "start": "2026-12-07T15:21:00.000",
+        "end": "2026-12-07T15:22:00.000"
+      },
+      {
+        "taskId": "task_22",
+        "start": "2026-12-07T15:22:00.000",
+        "end": "2026-12-07T15:23:00.000"
+      },
+      {
+        "taskId": "task_23",
+        "start": "2026-12-07T15:23:00.000",
+        "end": "2026-12-07T15:24:00.000"
+      },
+      {
+        "taskId": "task_24",
+        "start": "2026-12-07T15:24:00.000",
+        "end": "2026-12-07T15:25:00.000"
+      },
+      {
+        "taskId": "task_25",
+        "start": "2026-12-07T15:25:00.000",
+        "end": "2026-12-07T15:26:00.000"
+      },
+      {
+        "taskId": "task_26",
+        "start": "2026-12-07T15:26:00.000",
+        "end": "2026-12-07T15:27:00.000"
+      },
+      {
+        "taskId": "task_27",
+        "start": "2026-12-07T15:27:00.000",
+        "end": "2026-12-07T15:28:00.000"
+      },
+      {
+        "taskId": "task_28",
+        "start": "2026-12-07T15:28:00.000",
+        "end": "2026-12-07T15:29:00.000"
+      },
+      {
+        "taskId": "task_29",
+        "start": "2026-12-07T15:29:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "task_30",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T15:31:00.000"
+      },
+      {
+        "taskId": "task_31",
+        "start": "2026-12-07T15:31:00.000",
+        "end": "2026-12-07T15:32:00.000"
+      },
+      {
+        "taskId": "task_32",
+        "start": "2026-12-07T15:32:00.000",
+        "end": "2026-12-07T15:33:00.000"
+      },
+      {
+        "taskId": "task_33",
+        "start": "2026-12-07T15:33:00.000",
+        "end": "2026-12-07T15:34:00.000"
+      },
+      {
+        "taskId": "task_34",
+        "start": "2026-12-07T15:34:00.000",
+        "end": "2026-12-07T15:35:00.000"
+      },
+      {
+        "taskId": "task_35",
+        "start": "2026-12-07T15:35:00.000",
+        "end": "2026-12-07T15:36:00.000"
+      },
+      {
+        "taskId": "task_36",
+        "start": "2026-12-07T15:36:00.000",
+        "end": "2026-12-07T15:37:00.000"
+      },
+      {
+        "taskId": "task_37",
+        "start": "2026-12-07T15:37:00.000",
+        "end": "2026-12-07T15:38:00.000"
+      },
+      {
+        "taskId": "task_38",
+        "start": "2026-12-07T15:38:00.000",
+        "end": "2026-12-07T15:39:00.000"
+      },
+      {
+        "taskId": "task_39",
+        "start": "2026-12-07T15:39:00.000",
+        "end": "2026-12-07T15:40:00.000"
+      },
+      {
+        "taskId": "task_40",
+        "start": "2026-12-07T15:40:00.000",
+        "end": "2026-12-07T15:41:00.000"
+      },
+      {
+        "taskId": "task_41",
+        "start": "2026-12-07T15:41:00.000",
+        "end": "2026-12-07T15:42:00.000"
+      },
+      {
+        "taskId": "task_42",
+        "start": "2026-12-07T15:42:00.000",
+        "end": "2026-12-07T15:43:00.000"
+      },
+      {
+        "taskId": "task_43",
+        "start": "2026-12-07T15:43:00.000",
+        "end": "2026-12-07T15:44:00.000"
+      },
+      {
+        "taskId": "task_44",
+        "start": "2026-12-07T15:44:00.000",
+        "end": "2026-12-07T15:45:00.000"
+      },
+      {
+        "taskId": "task_45",
+        "start": "2026-12-07T15:45:00.000",
+        "end": "2026-12-07T15:46:00.000"
+      },
+      {
+        "taskId": "task_46",
+        "start": "2026-12-07T15:46:00.000",
+        "end": "2026-12-07T15:47:00.000"
+      },
+      {
+        "taskId": "task_47",
+        "start": "2026-12-07T15:47:00.000",
+        "end": "2026-12-07T15:48:00.000"
+      },
+      {
+        "taskId": "task_48",
+        "start": "2026-12-07T15:48:00.000",
+        "end": "2026-12-07T15:49:00.000"
+      },
+      {
+        "taskId": "task_49",
+        "start": "2026-12-07T15:49:00.000",
+        "end": "2026-12-07T15:50:00.000"
+      },
+      {
+        "taskId": "task_50",
+        "start": "2026-12-07T15:50:00.000",
+        "end": "2026-12-07T15:51:00.000"
+      },
+      {
+        "taskId": "task_51",
+        "start": "2026-12-07T15:51:00.000",
+        "end": "2026-12-07T15:52:00.000"
+      },
+      {
+        "taskId": "task_52",
+        "start": "2026-12-07T15:52:00.000",
+        "end": "2026-12-07T15:53:00.000"
+      },
+      {
+        "taskId": "task_53",
+        "start": "2026-12-07T15:53:00.000",
+        "end": "2026-12-07T15:54:00.000"
+      },
+      {
+        "taskId": "task_54",
+        "start": "2026-12-07T15:54:00.000",
+        "end": "2026-12-07T15:55:00.000"
+      },
+      {
+        "taskId": "task_55",
+        "start": "2026-12-07T15:55:00.000",
+        "end": "2026-12-07T15:56:00.000"
+      },
+      {
+        "taskId": "task_56",
+        "start": "2026-12-07T15:56:00.000",
+        "end": "2026-12-07T15:57:00.000"
+      },
+      {
+        "taskId": "task_57",
+        "start": "2026-12-07T15:57:00.000",
+        "end": "2026-12-07T15:58:00.000"
+      },
+      {
+        "taskId": "task_58",
+        "start": "2026-12-07T15:58:00.000",
+        "end": "2026-12-07T15:59:00.000"
+      },
+      {
+        "taskId": "task_59",
+        "start": "2026-12-07T15:59:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "task_60",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:01:00.000"
+      },
+      {
+        "taskId": "task_61",
+        "start": "2026-12-07T16:01:00.000",
+        "end": "2026-12-07T16:02:00.000"
+      },
+      {
+        "taskId": "task_62",
+        "start": "2026-12-07T16:02:00.000",
+        "end": "2026-12-07T16:03:00.000"
+      },
+      {
+        "taskId": "task_63",
+        "start": "2026-12-07T16:03:00.000",
+        "end": "2026-12-07T16:04:00.000"
+      },
+      {
+        "taskId": "task_64",
+        "start": "2026-12-07T16:04:00.000",
+        "end": "2026-12-07T16:05:00.000"
+      },
+      {
+        "taskId": "task_65",
+        "start": "2026-12-07T16:05:00.000",
+        "end": "2026-12-07T16:06:00.000"
+      },
+      {
+        "taskId": "task_66",
+        "start": "2026-12-07T16:06:00.000",
+        "end": "2026-12-07T16:07:00.000"
+      },
+      {
+        "taskId": "task_67",
+        "start": "2026-12-07T16:07:00.000",
+        "end": "2026-12-07T16:08:00.000"
+      },
+      {
+        "taskId": "task_68",
+        "start": "2026-12-07T16:08:00.000",
+        "end": "2026-12-07T16:09:00.000"
+      },
+      {
+        "taskId": "task_69",
+        "start": "2026-12-07T16:09:00.000",
+        "end": "2026-12-07T16:10:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Large task set and limit",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 70,
+    "scheduledBeforeDeadline": 70,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 70,
+    "dailyWorkload": {
+      "2026-12-07": 70
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 307,
+    "runtimeSamplesMicroseconds": [
+      290,
+      291,
+      292,
+      294,
+      296,
+      296,
+      297,
+      298,
+      298,
+      299,
+      301,
+      301,
+      303,
+      306,
+      307,
+      307,
+      309,
+      313,
+      313,
+      327,
+      330,
+      332,
+      336,
+      336,
+      339,
+      342,
+      344,
+      350,
+      383,
+      408,
+      418
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "task_00",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:01:00.000"
+      },
+      {
+        "taskId": "task_01",
+        "start": "2026-12-07T15:01:00.000",
+        "end": "2026-12-07T15:02:00.000"
+      },
+      {
+        "taskId": "task_02",
+        "start": "2026-12-07T15:02:00.000",
+        "end": "2026-12-07T15:03:00.000"
+      },
+      {
+        "taskId": "task_03",
+        "start": "2026-12-07T15:03:00.000",
+        "end": "2026-12-07T15:04:00.000"
+      },
+      {
+        "taskId": "task_04",
+        "start": "2026-12-07T15:04:00.000",
+        "end": "2026-12-07T15:05:00.000"
+      },
+      {
+        "taskId": "task_05",
+        "start": "2026-12-07T15:05:00.000",
+        "end": "2026-12-07T15:06:00.000"
+      },
+      {
+        "taskId": "task_06",
+        "start": "2026-12-07T15:06:00.000",
+        "end": "2026-12-07T15:07:00.000"
+      },
+      {
+        "taskId": "task_07",
+        "start": "2026-12-07T15:07:00.000",
+        "end": "2026-12-07T15:08:00.000"
+      },
+      {
+        "taskId": "task_08",
+        "start": "2026-12-07T15:08:00.000",
+        "end": "2026-12-07T15:09:00.000"
+      },
+      {
+        "taskId": "task_09",
+        "start": "2026-12-07T15:09:00.000",
+        "end": "2026-12-07T15:10:00.000"
+      },
+      {
+        "taskId": "task_10",
+        "start": "2026-12-07T15:10:00.000",
+        "end": "2026-12-07T15:11:00.000"
+      },
+      {
+        "taskId": "task_11",
+        "start": "2026-12-07T15:11:00.000",
+        "end": "2026-12-07T15:12:00.000"
+      },
+      {
+        "taskId": "task_12",
+        "start": "2026-12-07T15:12:00.000",
+        "end": "2026-12-07T15:13:00.000"
+      },
+      {
+        "taskId": "task_13",
+        "start": "2026-12-07T15:13:00.000",
+        "end": "2026-12-07T15:14:00.000"
+      },
+      {
+        "taskId": "task_14",
+        "start": "2026-12-07T15:14:00.000",
+        "end": "2026-12-07T15:15:00.000"
+      },
+      {
+        "taskId": "task_15",
+        "start": "2026-12-07T15:15:00.000",
+        "end": "2026-12-07T15:16:00.000"
+      },
+      {
+        "taskId": "task_16",
+        "start": "2026-12-07T15:16:00.000",
+        "end": "2026-12-07T15:17:00.000"
+      },
+      {
+        "taskId": "task_17",
+        "start": "2026-12-07T15:17:00.000",
+        "end": "2026-12-07T15:18:00.000"
+      },
+      {
+        "taskId": "task_18",
+        "start": "2026-12-07T15:18:00.000",
+        "end": "2026-12-07T15:19:00.000"
+      },
+      {
+        "taskId": "task_19",
+        "start": "2026-12-07T15:19:00.000",
+        "end": "2026-12-07T15:20:00.000"
+      },
+      {
+        "taskId": "task_20",
+        "start": "2026-12-07T15:20:00.000",
+        "end": "2026-12-07T15:21:00.000"
+      },
+      {
+        "taskId": "task_21",
+        "start": "2026-12-07T15:21:00.000",
+        "end": "2026-12-07T15:22:00.000"
+      },
+      {
+        "taskId": "task_22",
+        "start": "2026-12-07T15:22:00.000",
+        "end": "2026-12-07T15:23:00.000"
+      },
+      {
+        "taskId": "task_23",
+        "start": "2026-12-07T15:23:00.000",
+        "end": "2026-12-07T15:24:00.000"
+      },
+      {
+        "taskId": "task_24",
+        "start": "2026-12-07T15:24:00.000",
+        "end": "2026-12-07T15:25:00.000"
+      },
+      {
+        "taskId": "task_25",
+        "start": "2026-12-07T15:25:00.000",
+        "end": "2026-12-07T15:26:00.000"
+      },
+      {
+        "taskId": "task_26",
+        "start": "2026-12-07T15:26:00.000",
+        "end": "2026-12-07T15:27:00.000"
+      },
+      {
+        "taskId": "task_27",
+        "start": "2026-12-07T15:27:00.000",
+        "end": "2026-12-07T15:28:00.000"
+      },
+      {
+        "taskId": "task_28",
+        "start": "2026-12-07T15:28:00.000",
+        "end": "2026-12-07T15:29:00.000"
+      },
+      {
+        "taskId": "task_29",
+        "start": "2026-12-07T15:29:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "task_30",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T15:31:00.000"
+      },
+      {
+        "taskId": "task_31",
+        "start": "2026-12-07T15:31:00.000",
+        "end": "2026-12-07T15:32:00.000"
+      },
+      {
+        "taskId": "task_32",
+        "start": "2026-12-07T15:32:00.000",
+        "end": "2026-12-07T15:33:00.000"
+      },
+      {
+        "taskId": "task_33",
+        "start": "2026-12-07T15:33:00.000",
+        "end": "2026-12-07T15:34:00.000"
+      },
+      {
+        "taskId": "task_34",
+        "start": "2026-12-07T15:34:00.000",
+        "end": "2026-12-07T15:35:00.000"
+      },
+      {
+        "taskId": "task_35",
+        "start": "2026-12-07T15:35:00.000",
+        "end": "2026-12-07T15:36:00.000"
+      },
+      {
+        "taskId": "task_36",
+        "start": "2026-12-07T15:36:00.000",
+        "end": "2026-12-07T15:37:00.000"
+      },
+      {
+        "taskId": "task_37",
+        "start": "2026-12-07T15:37:00.000",
+        "end": "2026-12-07T15:38:00.000"
+      },
+      {
+        "taskId": "task_38",
+        "start": "2026-12-07T15:38:00.000",
+        "end": "2026-12-07T15:39:00.000"
+      },
+      {
+        "taskId": "task_39",
+        "start": "2026-12-07T15:39:00.000",
+        "end": "2026-12-07T15:40:00.000"
+      },
+      {
+        "taskId": "task_40",
+        "start": "2026-12-07T15:40:00.000",
+        "end": "2026-12-07T15:41:00.000"
+      },
+      {
+        "taskId": "task_41",
+        "start": "2026-12-07T15:41:00.000",
+        "end": "2026-12-07T15:42:00.000"
+      },
+      {
+        "taskId": "task_42",
+        "start": "2026-12-07T15:42:00.000",
+        "end": "2026-12-07T15:43:00.000"
+      },
+      {
+        "taskId": "task_43",
+        "start": "2026-12-07T15:43:00.000",
+        "end": "2026-12-07T15:44:00.000"
+      },
+      {
+        "taskId": "task_44",
+        "start": "2026-12-07T15:44:00.000",
+        "end": "2026-12-07T15:45:00.000"
+      },
+      {
+        "taskId": "task_45",
+        "start": "2026-12-07T15:45:00.000",
+        "end": "2026-12-07T15:46:00.000"
+      },
+      {
+        "taskId": "task_46",
+        "start": "2026-12-07T15:46:00.000",
+        "end": "2026-12-07T15:47:00.000"
+      },
+      {
+        "taskId": "task_47",
+        "start": "2026-12-07T15:47:00.000",
+        "end": "2026-12-07T15:48:00.000"
+      },
+      {
+        "taskId": "task_48",
+        "start": "2026-12-07T15:48:00.000",
+        "end": "2026-12-07T15:49:00.000"
+      },
+      {
+        "taskId": "task_49",
+        "start": "2026-12-07T15:49:00.000",
+        "end": "2026-12-07T15:50:00.000"
+      },
+      {
+        "taskId": "task_50",
+        "start": "2026-12-07T15:50:00.000",
+        "end": "2026-12-07T15:51:00.000"
+      },
+      {
+        "taskId": "task_51",
+        "start": "2026-12-07T15:51:00.000",
+        "end": "2026-12-07T15:52:00.000"
+      },
+      {
+        "taskId": "task_52",
+        "start": "2026-12-07T15:52:00.000",
+        "end": "2026-12-07T15:53:00.000"
+      },
+      {
+        "taskId": "task_53",
+        "start": "2026-12-07T15:53:00.000",
+        "end": "2026-12-07T15:54:00.000"
+      },
+      {
+        "taskId": "task_54",
+        "start": "2026-12-07T15:54:00.000",
+        "end": "2026-12-07T15:55:00.000"
+      },
+      {
+        "taskId": "task_55",
+        "start": "2026-12-07T15:55:00.000",
+        "end": "2026-12-07T15:56:00.000"
+      },
+      {
+        "taskId": "task_56",
+        "start": "2026-12-07T15:56:00.000",
+        "end": "2026-12-07T15:57:00.000"
+      },
+      {
+        "taskId": "task_57",
+        "start": "2026-12-07T15:57:00.000",
+        "end": "2026-12-07T15:58:00.000"
+      },
+      {
+        "taskId": "task_58",
+        "start": "2026-12-07T15:58:00.000",
+        "end": "2026-12-07T15:59:00.000"
+      },
+      {
+        "taskId": "task_59",
+        "start": "2026-12-07T15:59:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "task_60",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:01:00.000"
+      },
+      {
+        "taskId": "task_61",
+        "start": "2026-12-07T16:01:00.000",
+        "end": "2026-12-07T16:02:00.000"
+      },
+      {
+        "taskId": "task_62",
+        "start": "2026-12-07T16:02:00.000",
+        "end": "2026-12-07T16:03:00.000"
+      },
+      {
+        "taskId": "task_63",
+        "start": "2026-12-07T16:03:00.000",
+        "end": "2026-12-07T16:04:00.000"
+      },
+      {
+        "taskId": "task_64",
+        "start": "2026-12-07T16:04:00.000",
+        "end": "2026-12-07T16:05:00.000"
+      },
+      {
+        "taskId": "task_65",
+        "start": "2026-12-07T16:05:00.000",
+        "end": "2026-12-07T16:06:00.000"
+      },
+      {
+        "taskId": "task_66",
+        "start": "2026-12-07T16:06:00.000",
+        "end": "2026-12-07T16:07:00.000"
+      },
+      {
+        "taskId": "task_67",
+        "start": "2026-12-07T16:07:00.000",
+        "end": "2026-12-07T16:08:00.000"
+      },
+      {
+        "taskId": "task_68",
+        "start": "2026-12-07T16:08:00.000",
+        "end": "2026-12-07T16:09:00.000"
+      },
+      {
+        "taskId": "task_69",
+        "start": "2026-12-07T16:09:00.000",
+        "end": "2026-12-07T16:10:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Large task set and limit",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 70,
+    "scheduledBeforeDeadline": 70,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 70,
+    "dailyWorkload": {
+      "2026-12-07": 70
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 10068968,
+    "runtimeSamplesMicroseconds": [
+      9866437,
+      9883576,
+      9892675,
+      9897254,
+      9952708,
+      9986387,
+      9992952,
+      9999722,
+      10006357,
+      10006427,
+      10008029,
+      10023213,
+      10047186,
+      10066411,
+      10068187,
+      10068968,
+      10073818,
+      10080205,
+      10080992,
+      10085708,
+      10087143,
+      10090631,
+      10098971,
+      10110163,
+      10118659,
+      10149802,
+      10172267,
+      10182091,
+      10192428,
+      10192790,
+      10827142
+    ],
+    "searchLimitReached": true,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "task_00",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:01:00.000"
+      },
+      {
+        "taskId": "task_01",
+        "start": "2026-12-07T15:01:00.000",
+        "end": "2026-12-07T15:02:00.000"
+      },
+      {
+        "taskId": "task_02",
+        "start": "2026-12-07T15:02:00.000",
+        "end": "2026-12-07T15:03:00.000"
+      },
+      {
+        "taskId": "task_03",
+        "start": "2026-12-07T15:03:00.000",
+        "end": "2026-12-07T15:04:00.000"
+      },
+      {
+        "taskId": "task_04",
+        "start": "2026-12-07T15:04:00.000",
+        "end": "2026-12-07T15:05:00.000"
+      },
+      {
+        "taskId": "task_05",
+        "start": "2026-12-07T15:05:00.000",
+        "end": "2026-12-07T15:06:00.000"
+      },
+      {
+        "taskId": "task_06",
+        "start": "2026-12-07T15:06:00.000",
+        "end": "2026-12-07T15:07:00.000"
+      },
+      {
+        "taskId": "task_07",
+        "start": "2026-12-07T15:07:00.000",
+        "end": "2026-12-07T15:08:00.000"
+      },
+      {
+        "taskId": "task_08",
+        "start": "2026-12-07T15:08:00.000",
+        "end": "2026-12-07T15:09:00.000"
+      },
+      {
+        "taskId": "task_09",
+        "start": "2026-12-07T15:09:00.000",
+        "end": "2026-12-07T15:10:00.000"
+      },
+      {
+        "taskId": "task_10",
+        "start": "2026-12-07T15:10:00.000",
+        "end": "2026-12-07T15:11:00.000"
+      },
+      {
+        "taskId": "task_11",
+        "start": "2026-12-07T15:11:00.000",
+        "end": "2026-12-07T15:12:00.000"
+      },
+      {
+        "taskId": "task_12",
+        "start": "2026-12-07T15:12:00.000",
+        "end": "2026-12-07T15:13:00.000"
+      },
+      {
+        "taskId": "task_13",
+        "start": "2026-12-07T15:13:00.000",
+        "end": "2026-12-07T15:14:00.000"
+      },
+      {
+        "taskId": "task_14",
+        "start": "2026-12-07T15:14:00.000",
+        "end": "2026-12-07T15:15:00.000"
+      },
+      {
+        "taskId": "task_15",
+        "start": "2026-12-07T15:15:00.000",
+        "end": "2026-12-07T15:16:00.000"
+      },
+      {
+        "taskId": "task_16",
+        "start": "2026-12-07T15:16:00.000",
+        "end": "2026-12-07T15:17:00.000"
+      },
+      {
+        "taskId": "task_17",
+        "start": "2026-12-07T15:17:00.000",
+        "end": "2026-12-07T15:18:00.000"
+      },
+      {
+        "taskId": "task_18",
+        "start": "2026-12-07T15:18:00.000",
+        "end": "2026-12-07T15:19:00.000"
+      },
+      {
+        "taskId": "task_19",
+        "start": "2026-12-07T15:19:00.000",
+        "end": "2026-12-07T15:20:00.000"
+      },
+      {
+        "taskId": "task_20",
+        "start": "2026-12-07T15:20:00.000",
+        "end": "2026-12-07T15:21:00.000"
+      },
+      {
+        "taskId": "task_21",
+        "start": "2026-12-07T15:21:00.000",
+        "end": "2026-12-07T15:22:00.000"
+      },
+      {
+        "taskId": "task_22",
+        "start": "2026-12-07T15:22:00.000",
+        "end": "2026-12-07T15:23:00.000"
+      },
+      {
+        "taskId": "task_23",
+        "start": "2026-12-07T15:23:00.000",
+        "end": "2026-12-07T15:24:00.000"
+      },
+      {
+        "taskId": "task_24",
+        "start": "2026-12-07T15:24:00.000",
+        "end": "2026-12-07T15:25:00.000"
+      },
+      {
+        "taskId": "task_25",
+        "start": "2026-12-07T15:25:00.000",
+        "end": "2026-12-07T15:26:00.000"
+      },
+      {
+        "taskId": "task_26",
+        "start": "2026-12-07T15:26:00.000",
+        "end": "2026-12-07T15:27:00.000"
+      },
+      {
+        "taskId": "task_27",
+        "start": "2026-12-07T15:27:00.000",
+        "end": "2026-12-07T15:28:00.000"
+      },
+      {
+        "taskId": "task_28",
+        "start": "2026-12-07T15:28:00.000",
+        "end": "2026-12-07T15:29:00.000"
+      },
+      {
+        "taskId": "task_29",
+        "start": "2026-12-07T15:29:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "task_30",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T15:31:00.000"
+      },
+      {
+        "taskId": "task_31",
+        "start": "2026-12-07T15:31:00.000",
+        "end": "2026-12-07T15:32:00.000"
+      },
+      {
+        "taskId": "task_32",
+        "start": "2026-12-07T15:32:00.000",
+        "end": "2026-12-07T15:33:00.000"
+      },
+      {
+        "taskId": "task_33",
+        "start": "2026-12-07T15:33:00.000",
+        "end": "2026-12-07T15:34:00.000"
+      },
+      {
+        "taskId": "task_34",
+        "start": "2026-12-07T15:34:00.000",
+        "end": "2026-12-07T15:35:00.000"
+      },
+      {
+        "taskId": "task_35",
+        "start": "2026-12-07T15:35:00.000",
+        "end": "2026-12-07T15:36:00.000"
+      },
+      {
+        "taskId": "task_36",
+        "start": "2026-12-07T15:36:00.000",
+        "end": "2026-12-07T15:37:00.000"
+      },
+      {
+        "taskId": "task_37",
+        "start": "2026-12-07T15:37:00.000",
+        "end": "2026-12-07T15:38:00.000"
+      },
+      {
+        "taskId": "task_38",
+        "start": "2026-12-07T15:38:00.000",
+        "end": "2026-12-07T15:39:00.000"
+      },
+      {
+        "taskId": "task_39",
+        "start": "2026-12-07T15:39:00.000",
+        "end": "2026-12-07T15:40:00.000"
+      },
+      {
+        "taskId": "task_40",
+        "start": "2026-12-07T15:40:00.000",
+        "end": "2026-12-07T15:41:00.000"
+      },
+      {
+        "taskId": "task_41",
+        "start": "2026-12-07T15:41:00.000",
+        "end": "2026-12-07T15:42:00.000"
+      },
+      {
+        "taskId": "task_42",
+        "start": "2026-12-07T15:42:00.000",
+        "end": "2026-12-07T15:43:00.000"
+      },
+      {
+        "taskId": "task_43",
+        "start": "2026-12-07T15:43:00.000",
+        "end": "2026-12-07T15:44:00.000"
+      },
+      {
+        "taskId": "task_44",
+        "start": "2026-12-07T15:44:00.000",
+        "end": "2026-12-07T15:45:00.000"
+      },
+      {
+        "taskId": "task_45",
+        "start": "2026-12-07T15:45:00.000",
+        "end": "2026-12-07T15:46:00.000"
+      },
+      {
+        "taskId": "task_46",
+        "start": "2026-12-07T15:46:00.000",
+        "end": "2026-12-07T15:47:00.000"
+      },
+      {
+        "taskId": "task_47",
+        "start": "2026-12-07T15:47:00.000",
+        "end": "2026-12-07T15:48:00.000"
+      },
+      {
+        "taskId": "task_48",
+        "start": "2026-12-07T15:48:00.000",
+        "end": "2026-12-07T15:49:00.000"
+      },
+      {
+        "taskId": "task_49",
+        "start": "2026-12-07T15:49:00.000",
+        "end": "2026-12-07T15:50:00.000"
+      },
+      {
+        "taskId": "task_50",
+        "start": "2026-12-07T15:50:00.000",
+        "end": "2026-12-07T15:51:00.000"
+      },
+      {
+        "taskId": "task_51",
+        "start": "2026-12-07T15:51:00.000",
+        "end": "2026-12-07T15:52:00.000"
+      },
+      {
+        "taskId": "task_52",
+        "start": "2026-12-07T15:52:00.000",
+        "end": "2026-12-07T15:53:00.000"
+      },
+      {
+        "taskId": "task_53",
+        "start": "2026-12-07T15:53:00.000",
+        "end": "2026-12-07T15:54:00.000"
+      },
+      {
+        "taskId": "task_54",
+        "start": "2026-12-07T15:54:00.000",
+        "end": "2026-12-07T15:55:00.000"
+      },
+      {
+        "taskId": "task_55",
+        "start": "2026-12-07T15:55:00.000",
+        "end": "2026-12-07T15:56:00.000"
+      },
+      {
+        "taskId": "task_56",
+        "start": "2026-12-07T15:56:00.000",
+        "end": "2026-12-07T15:57:00.000"
+      },
+      {
+        "taskId": "task_57",
+        "start": "2026-12-07T15:57:00.000",
+        "end": "2026-12-07T15:58:00.000"
+      },
+      {
+        "taskId": "task_58",
+        "start": "2026-12-07T15:58:00.000",
+        "end": "2026-12-07T15:59:00.000"
+      },
+      {
+        "taskId": "task_59",
+        "start": "2026-12-07T15:59:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "task_60",
+        "start": "2026-12-07T16:00:00.000",
+        "end": "2026-12-07T16:01:00.000"
+      },
+      {
+        "taskId": "task_61",
+        "start": "2026-12-07T16:01:00.000",
+        "end": "2026-12-07T16:02:00.000"
+      },
+      {
+        "taskId": "task_62",
+        "start": "2026-12-07T16:02:00.000",
+        "end": "2026-12-07T16:03:00.000"
+      },
+      {
+        "taskId": "task_63",
+        "start": "2026-12-07T16:03:00.000",
+        "end": "2026-12-07T16:04:00.000"
+      },
+      {
+        "taskId": "task_64",
+        "start": "2026-12-07T16:04:00.000",
+        "end": "2026-12-07T16:05:00.000"
+      },
+      {
+        "taskId": "task_65",
+        "start": "2026-12-07T16:05:00.000",
+        "end": "2026-12-07T16:06:00.000"
+      },
+      {
+        "taskId": "task_66",
+        "start": "2026-12-07T16:06:00.000",
+        "end": "2026-12-07T16:07:00.000"
+      },
+      {
+        "taskId": "task_67",
+        "start": "2026-12-07T16:07:00.000",
+        "end": "2026-12-07T16:08:00.000"
+      },
+      {
+        "taskId": "task_68",
+        "start": "2026-12-07T16:08:00.000",
+        "end": "2026-12-07T16:09:00.000"
+      },
+      {
+        "taskId": "task_69",
+        "start": "2026-12-07T16:09:00.000",
+        "end": "2026-12-07T16:10:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search benefit",
+    "algorithm": "EDF",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 108,
+    "runtimeSamplesMicroseconds": [
+      104,
+      105,
+      105,
+      105,
+      106,
+      106,
+      106,
+      106,
+      106,
+      107,
+      107,
+      107,
+      108,
+      108,
+      108,
+      108,
+      108,
+      108,
+      109,
+      114,
+      114,
+      115,
+      129,
+      131,
+      147,
+      161,
+      164,
+      193,
+      198,
+      198,
+      367
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "practice": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search benefit",
+    "algorithm": "Slack",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 112,
+    "runtimeSamplesMicroseconds": [
+      106,
+      107,
+      108,
+      110,
+      110,
+      110,
+      110,
+      110,
+      111,
+      111,
+      111,
+      111,
+      111,
+      112,
+      112,
+      112,
+      112,
+      113,
+      113,
+      113,
+      113,
+      113,
+      115,
+      116,
+      117,
+      119,
+      119,
+      121,
+      158,
+      165,
+      197
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "practice",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search benefit",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 2,
+    "deadlineCompletionPercent": 66.66666666666667,
+    "unscheduledCount": 1,
+    "unscheduledMinutes": 60,
+    "busiestDayMinutes": 60,
+    "dailyWorkload": {
+      "2026-12-07": 60
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 111,
+    "runtimeSamplesMicroseconds": [
+      106,
+      106,
+      107,
+      107,
+      107,
+      107,
+      108,
+      109,
+      109,
+      110,
+      110,
+      111,
+      111,
+      111,
+      111,
+      111,
+      111,
+      113,
+      113,
+      114,
+      114,
+      116,
+      119,
+      120,
+      120,
+      121,
+      131,
+      137,
+      142,
+      151,
+      159
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {
+      "practice": "No available slot before the deadline"
+    },
+    "blocks": [
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T15:30:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T15:30:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search benefit",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 3,
+    "scheduledBeforeDeadline": 3,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 120,
+    "dailyWorkload": {
+      "2026-12-07": 120
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 524,
+    "runtimeSamplesMicroseconds": [
+      476,
+      477,
+      478,
+      479,
+      485,
+      486,
+      494,
+      497,
+      497,
+      501,
+      504,
+      510,
+      510,
+      511,
+      517,
+      524,
+      528,
+      529,
+      537,
+      541,
+      552,
+      556,
+      563,
+      571,
+      573,
+      575,
+      581,
+      584,
+      659,
+      680,
+      698
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "practice",
+        "start": "2026-12-07T15:00:00.000",
+        "end": "2026-12-07T16:00:00.000"
+      },
+      {
+        "taskId": "outline",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      },
+      {
+        "taskId": "draft",
+        "start": "2026-12-07T17:00:00.000",
+        "end": "2026-12-07T17:30:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search equal baseline",
+    "algorithm": "EDF",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 92,
+    "runtimeSamplesMicroseconds": [
+      87,
+      87,
+      87,
+      87,
+      88,
+      88,
+      89,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      93,
+      93,
+      96,
+      96,
+      106,
+      129,
+      137,
+      178
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search equal baseline",
+    "algorithm": "Slack",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 89,
+    "runtimeSamplesMicroseconds": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      89,
+      90,
+      91,
+      91,
+      93,
+      95,
+      95,
+      96,
+      98,
+      101,
+      115,
+      127,
+      134,
+      150,
+      163,
+      171
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search equal baseline",
+    "algorithm": "Prerequisite-aware",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 88,
+    "runtimeSamplesMicroseconds": [
+      86,
+      86,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      89,
+      89,
+      89,
+      89,
+      89,
+      111,
+      120
+    ],
+    "searchLimitReached": null,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  },
+  {
+    "scenario": "Search equal baseline",
+    "algorithm": "Bounded search",
+    "eligibleTasks": 1,
+    "scheduledBeforeDeadline": 1,
+    "deadlineCompletionPercent": 100.0,
+    "unscheduledCount": 0,
+    "unscheduledMinutes": 0,
+    "busiestDayMinutes": 30,
+    "dailyWorkload": {
+      "2026-12-07": 30
+    },
+    "overlaps": 0,
+    "deadlineViolations": 0,
+    "prerequisiteViolations": 0,
+    "runtimeMedianMicroseconds": 225,
+    "runtimeSamplesMicroseconds": [
+      212,
+      213,
+      213,
+      214,
+      214,
+      214,
+      215,
+      215,
+      215,
+      215,
+      216,
+      218,
+      219,
+      220,
+      221,
+      225,
+      229,
+      231,
+      232,
+      245,
+      248,
+      253,
+      261,
+      263,
+      281,
+      282,
+      285,
+      289,
+      297,
+      306,
+      537
+    ],
+    "searchLimitReached": false,
+    "unscheduledReasons": {},
+    "blocks": [
+      {
+        "taskId": "a",
+        "start": "2026-12-07T16:30:00.000",
+        "end": "2026-12-07T17:00:00.000"
+      }
+    ]
+  }
+]

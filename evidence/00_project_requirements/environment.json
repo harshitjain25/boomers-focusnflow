@@ -1,0 +1,28 @@
+﻿{
+    "os":  {
+
+           },
+    "flutter":  "3.47.2 stable",
+    "dart":  "3.13.2",
+    "java":  "Temurin 21.0.13.1",
+    "firebaseCLI":  "15.34.2",
+    "node":  "24.22.1",
+    "npm":  "11.19.1",
+    "androidSDK":  "platforms 34,35,36,37.0; build tools 36.0.0",
+    "deviceAlias":  "Device A",
+    "deviceModel":  "Samsung SM-S938U1",
+    "androidRelease":  "17",
+    "androidAPI":  37,
+    "screen":  "1440 x 3120",
+    "avds":  "none",
+    "firebaseEnvironments":  [
+                                 "Live Firebase project boomers-focusnflow-82bff (device verification pending)",
+                                 "Local Firebase emulator demo-focusnflow",
+                                 "Automated unit/widget test"
+                             ],
+    "buildModes":  [
+                       "debug",
+                       "release"
+                   ],
+    "timezone":  "America/New_York"
+}

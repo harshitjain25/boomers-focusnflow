@@ -1,0 +1,7 @@
+*.apk
+*.aab
+*.mp4
+**/private/
+**/render_qa/
+**/node_modules/
+**/__pycache__/

@@ -1,0 +1,10 @@
+﻿{
+    "file":  "FocusNFlow_d3b31d8_release_PRIVATE.apk",
+    "bytes":  57614358,
+    "sha256":  "094547033DAC0517F96DD2F4529F374774B5151609A02A604DC62E26E22F45C2",
+    "version":  "1.0.0+1",
+    "mode":  "release",
+    "signing":  "existing debug signing configuration",
+    "commit":  "d3b31d81f98c55f9de91844ea0cd4e9839402195",
+    "privacy":  "Local private course-portal submission only. Contains client configuration. Ignored by evidence/.gitignore."
+}

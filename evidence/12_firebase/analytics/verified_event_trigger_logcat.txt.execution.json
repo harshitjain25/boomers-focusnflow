@@ -1,0 +1,17 @@
+﻿{
+    "executable":  "C:\\Users\\parsh\\AppData\\Local\\Android\\sdk\\platform-tools\\adb.exe",
+    "arguments":  [
+                      "-s",
+                      "RFCYA0KK83X",
+                      "logcat",
+                      "-d",
+                      "--pid=17739",
+                      "-s",
+                      "FA"
+                  ],
+    "workingDirectory":  "C:\\MAD\\proj02\\boomers-focusnflow\\evidence",
+    "startedAt":  "2026-12-11T17:28:40.7973712-05:00",
+    "finishedAt":  "2026-12-11T17:28:41.0483939-05:00",
+    "durationSeconds":  0.247,
+    "exitCode":  0
+}

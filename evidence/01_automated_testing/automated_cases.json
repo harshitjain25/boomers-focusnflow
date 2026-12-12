@@ -1,0 +1,1986 @@
+[
+  {
+    "id": "AUTO-FL-001",
+    "name": "Valid attachment metadata is parsed",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-002",
+    "name": "File size boundary is enforced",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-003",
+    "name": "PNG signature is recognized",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-004",
+    "name": "JPEG signature is recognized",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-005",
+    "name": "Unsupported file signatures are rejected",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-006",
+    "name": "Invalid attachment metadata is rejected",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-007",
+    "name": "Deleted images and text messages have no attachment",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-008",
+    "name": "Attachment paths cannot reference another message",
+    "file": "chat_attachment_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-009",
+    "name": "Chat message tests Valid message passes validation",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-010",
+    "name": "Chat message tests Empty and whitespace messages are rejected",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-011",
+    "name": "Chat message tests Maximum message length is accepted",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-012",
+    "name": "Chat message tests Oversized message is rejected",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-013",
+    "name": "Chat message tests Pending message can have no server timestamp",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-014",
+    "name": "Chat message tests Confirmed message requires server timestamp",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-015",
+    "name": "Chat message tests Deleted message displays placeholder",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-016",
+    "name": "Chat message tests Only sender can delete confirmed message",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-017",
+    "name": "Chat message tests Same timestamps are ordered by message ID",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-018",
+    "name": "Chat message tests Pending messages appear after confirmed history",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-019",
+    "name": "Firestore message parsing tests Valid Firestore document is parsed correctly",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-020",
+    "name": "Firestore message parsing tests Malformed Firestore message is rejected",
+    "file": "chat_message_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-021",
+    "name": "Image is downloaded only when requested",
+    "file": "chat_image_view_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-022",
+    "name": "Failed image download can be retried",
+    "file": "chat_image_view_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-023",
+    "name": "Late download completion after disposal is safe",
+    "file": "chat_image_view_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-024",
+    "name": "gives the only exact-fit slot to the earliest deadline",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-025",
+    "name": "schedule explanations earliest deadline explains the first slot and exact-deadline finish",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-026",
+    "name": "schedule explanations slack priority explains urgency using planning-time slack",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-027",
+    "name": "schedule explanations prerequisite-aware explains scheduled and already completed prerequisites",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-028",
+    "name": "schedule explanations bounded search explains its objectives, constraints and actual break",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-029",
+    "name": "schedule explanations saved blocks retain explanations and legacy blocks can omit them",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-030",
+    "name": "merges overlapping availability without double-booking it",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-031",
+    "name": "skips finished tasks and cannot schedule before now or after due",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-032",
+    "name": "bounded search balances workload across two days",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-033",
+    "name": "bounded search prefers important and difficult tasks",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-034",
+    "name": "identifies deadline risk warnings correctly",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-035",
+    "name": "sensitivity analysis compares duration and availability",
+    "file": "earliest_deadline_scheduler_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-036",
+    "name": "default timer is 25 minutes",
+    "file": "focus_timer_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-037",
+    "name": "running timer uses the shared anchor and expires at zero",
+    "file": "focus_timer_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-038",
+    "name": "paused timer keeps the same remaining time",
+    "file": "focus_timer_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-039",
+    "name": "RoomService parsing tests Parses a valid Firestore room document",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-040",
+    "name": "RoomService parsing tests Missing occupancy produces unknown status",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-041",
+    "name": "RoomService parsing tests Invalid field types are handled safely",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-042",
+    "name": "RoomService parsing tests Outdated Firestore timestamp becomes stale",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-043",
+    "name": "RoomService parsing tests Room occupancy is always identified as simulated",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-044",
+    "name": "RoomService parsing tests Room snapshot preserves cache metadata",
+    "file": "room_service_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-045",
+    "name": "Parses all supported notification types",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-046",
+    "name": "Read notification preserves UTC timestamps",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-047",
+    "name": "Unknown notification type is rejected",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-048",
+    "name": "Mismatched document identifier is rejected",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-049",
+    "name": "Malformed notification timestamps are rejected",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-050",
+    "name": "Invalid session version is rejected",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-051",
+    "name": "Self-notifications are rejected",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-052",
+    "name": "Notifications have stable newest-first ordering",
+    "file": "session_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-053",
+    "name": "Course Groups widget tests Displays study groups for the initial course",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-054",
+    "name": "Session push payload Valid proposal payload is parsed",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-055",
+    "name": "Session push payload Accepted and revised events are supported",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-056",
+    "name": "Session push payload Missing required fields are rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-057",
+    "name": "Session push payload Unsupported event types are rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-058",
+    "name": "Session push payload Unsafe and oversized identifiers are rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-059",
+    "name": "Session push payload Invalid session versions are rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-060",
+    "name": "Session push payload Unexpected field types are rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-061",
+    "name": "Session push payload Payload supports serialization round trip",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-062",
+    "name": "Push event deduplication First notification is accepted",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-063",
+    "name": "Push event deduplication Duplicate notification is ignored",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-064",
+    "name": "Push event deduplication Receipt and opening are tracked separately",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-065",
+    "name": "Push event deduplication Processed history remains bounded",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-066",
+    "name": "Push event deduplication Processed history can be cleared",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-067",
+    "name": "Session link authorization Current member can access an existing session",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-068",
+    "name": "Session link authorization Signed-out user cannot access session",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-069",
+    "name": "Session link authorization Nonmember cannot access session",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-070",
+    "name": "Session link authorization Missing session is rejected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-071",
+    "name": "Session link authorization Membership removal during verification is detected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-072",
+    "name": "Session link authorization Account change during verification is detected",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-073",
+    "name": "Session link authorization Connection failure blocks navigation",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-074",
+    "name": "Session link authorization Invalid payload is rejected before lookup",
+    "file": "session_push_notification_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-075",
+    "name": "Empty inbox is displayed correctly",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-076",
+    "name": "Study course tests Valid course passes validation",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-077",
+    "name": "Study course tests Course search supports course code",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-078",
+    "name": "Study course tests Course search is case insensitive",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-079",
+    "name": "Study course tests Nonmatching course is excluded",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-080",
+    "name": "Study course tests Missing course data is invalid",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-081",
+    "name": "Study course tests Course map conversion preserves data",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-082",
+    "name": "Study group validation tests Valid study group passes validation",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-083",
+    "name": "Study group validation tests Empty group name is rejected",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-084",
+    "name": "Study group validation tests Excessively long group name is rejected",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-085",
+    "name": "three comparable history samples adjust working estimates without mutation",
+    "file": "study_history_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-086",
+    "name": "Study group validation tests Capacity below minimum is rejected",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-087",
+    "name": "limited comparable history leaves estimates unchanged",
+    "file": "study_history_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-088",
+    "name": "Study group validation tests Capacity above maximum is rejected",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-089",
+    "name": "Study group validation tests Group without an owner membership is invalid",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-090",
+    "name": "Study group validation tests Member count cannot exceed capacity",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-091",
+    "name": "Study group validation tests Invalid membership version is rejected",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-092",
+    "name": "Study group validation tests Malformed Firestore document is invalid",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-093",
+    "name": "Study group validation tests Group map conversion preserves data",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-094",
+    "name": "Group capacity and discovery tests Calculates available spots correctly",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-095",
+    "name": "Group capacity and discovery tests Group at capacity is full",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-096",
+    "name": "Group capacity and discovery tests Nonmember can join an available group",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-097",
+    "name": "Group capacity and discovery tests Existing member cannot join twice",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-098",
+    "name": "Group capacity and discovery tests Full group cannot be joined",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-099",
+    "name": "Group capacity and discovery tests Group belongs to selected course",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-100",
+    "name": "Group capacity and discovery tests Group from another course is excluded",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-101",
+    "name": "Group capacity and discovery tests Group search is case insensitive",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-102",
+    "name": "Group membership permission tests Owner role is recognized",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-103",
+    "name": "Group membership permission tests Owner can remove an ordinary member",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-104",
+    "name": "Group membership permission tests Ordinary member cannot remove another member",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-105",
+    "name": "Group membership permission tests Owner cannot remove themselves",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-106",
+    "name": "Group membership permission tests Ordinary member cannot remove owner",
+    "file": "study_group_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-107",
+    "name": "Notification and unread count are displayed",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-108",
+    "name": "Course Groups widget tests Changing course displays matching groups",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-109",
+    "name": "Room occupancy tests Recent reading with free seats is available",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-110",
+    "name": "Room occupancy tests Room at maximum capacity is full",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-111",
+    "name": "Group Chat widget tests Verified member sees conversation",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-112",
+    "name": "Room occupancy tests Reading younger than five minutes is current",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-113",
+    "name": "Room occupancy tests Exactly five minutes old is still current",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-114",
+    "name": "Room occupancy tests Reading older than five minutes is stale",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-115",
+    "name": "Room occupancy tests Missing occupancy is unknown",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-116",
+    "name": "Room occupancy tests Missing timestamp is unknown",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-117",
+    "name": "Room occupancy tests Negative occupancy is rejected",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-118",
+    "name": "Room occupancy tests Occupancy above capacity is rejected",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-119",
+    "name": "Room occupancy tests Future occupancy timestamp is unknown",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-120",
+    "name": "Room occupancy tests Old full-room reading is stale instead of full",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-121",
+    "name": "Room occupancy tests Invalid room capacity is rejected",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-122",
+    "name": "Room filtering tests Room matches minimum capacity",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-123",
+    "name": "Room filtering tests Room below minimum capacity is excluded",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-124",
+    "name": "Room filtering tests Room matches all selected amenities",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-125",
+    "name": "Room filtering tests Room without a required amenity is excluded",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-126",
+    "name": "Room filtering tests Amenity filtering is case insensitive",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-127",
+    "name": "Room filtering tests Room matches combined capacity and amenity filters",
+    "file": "study_room_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-128",
+    "name": "Group Chat widget tests Empty chat displays welcome message",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-129",
+    "name": "Firestore timestamps are parsed into UTC",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-130",
+    "name": "Malformed session documents are rejected",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-131",
+    "name": "Mark as read updates the unread count",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-132",
+    "name": "Notification link starts authorization",
+    "file": "session_link_button_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-133",
+    "name": "Room Discovery widget tests Displays available room and free seats",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-134",
+    "name": "Course Groups widget tests Search filters groups by name",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-135",
+    "name": "Cached private notifications are hidden",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-136",
+    "name": "Nonmembers cannot access the inbox",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-137",
+    "name": "Study session validation Valid session passes validation",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-138",
+    "name": "Study session validation Empty title is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-139",
+    "name": "Study session validation Oversized title is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-140",
+    "name": "Repeated taps are blocked while verifying access",
+    "file": "session_link_button_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-141",
+    "name": "Study session validation End before start is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-142",
+    "name": "Study session validation Zero duration is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-143",
+    "name": "Study session validation Session shorter than 15 minutes is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-144",
+    "name": "Course Groups widget tests Displays full group status",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-145",
+    "name": "Study session validation Exactly 15 minutes is accepted",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-146",
+    "name": "Study session validation Exactly three hours is accepted",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-147",
+    "name": "Study session validation Session longer than three hours is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-148",
+    "name": "Study session validation Duplicate attendees are rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-149",
+    "name": "Study session validation Invalid version is rejected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-150",
+    "name": "Time overlap detection Partially overlapping sessions conflict",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-151",
+    "name": "Time overlap detection Identical time ranges conflict",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-152",
+    "name": "Time overlap detection Contained session conflicts",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-153",
+    "name": "Room Discovery widget tests Displays full room",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-154",
+    "name": "Time overlap detection Back-to-back session is allowed",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-155",
+    "name": "Time overlap detection Session ending at existing start is allowed",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-156",
+    "name": "Time overlap detection Separated sessions do not overlap",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-157",
+    "name": "Time overlap detection Overnight overlap is detected",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-158",
+    "name": "Course Groups widget tests Displays empty course state",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-159",
+    "name": "Attendee and cross-group conflict detection Same student across groups has a conflict",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-160",
+    "name": "Attendee and cross-group conflict detection Different attendees do not conflict",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-161",
+    "name": "Membership revocation clears private data",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-162",
+    "name": "Attendee and cross-group conflict detection Unaccepted proposals do not reserve time",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-163",
+    "name": "Attendee and cross-group conflict detection Same session does not conflict with itself",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-164",
+    "name": "Attendee and cross-group conflict detection Same session ID in another group still conflicts",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-165",
+    "name": "Session status and permissions No attendees means proposed status",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-166",
+    "name": "Session status and permissions Accepted attendees mean confirmed status",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-167",
+    "name": "Session status and permissions Only proposer can revise session",
+    "file": "study_session_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-168",
+    "name": "Pending notification data is hidden",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-169",
+    "name": "Course Groups widget tests Displays empty group state",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-170",
+    "name": "Failed navigation allows retry",
+    "file": "session_link_button_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-171",
+    "name": "Room Discovery widget tests Displays stale occupancy",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-172",
+    "name": "Group Chat widget tests Outgoing message is pending until confirmed",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-173",
+    "name": "View Study Sessions opens the provided screen",
+    "file": "notifications_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-174",
+    "name": "Room Discovery widget tests Displays unknown occupancy",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-175",
+    "name": "Room Discovery widget tests Displays empty room state",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-176",
+    "name": "Group Chat widget tests Rejected outgoing message displays Failed",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-177",
+    "name": "Course Groups widget tests Create group form rejects empty name",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-178",
+    "name": "Group Chat widget tests Deleted message displays placeholder",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-179",
+    "name": "Room Discovery widget tests Filters rooms by amenities",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-180",
+    "name": "Room Discovery widget tests Cached data displays unverified availability",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-181",
+    "name": "Upcoming study sessions are displayed",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-182",
+    "name": "Group Chat widget tests Only own confirmed message can be deleted",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-183",
+    "name": "Room Discovery widget tests Occupancy automatically becomes stale",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-184",
+    "name": "Authentication screen displays login options",
+    "file": "widget_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-185",
+    "name": "Course Groups widget tests Valid group form submits expected information",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-186",
+    "name": "Session acceptance shows backend success",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-187",
+    "name": "Group Chat widget tests Previously verified member can queue offline message",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-188",
+    "name": "Group Chat widget tests Initially unverified member cannot send",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-189",
+    "name": "Scheduling conflict displays rejection",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-190",
+    "name": "Group Chat widget tests Membership removal hides history and composer",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-191",
+    "name": "Invalid login displays validation errors",
+    "file": "widget_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-192",
+    "name": "Course Groups widget tests Failed creation displays an error",
+    "file": "course_groups_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-193",
+    "name": "Group Chat widget tests Authentication change hides private chat",
+    "file": "group_chat_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-194",
+    "name": "Room Discovery widget tests Filters by capacity and resets filters",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-195",
+    "name": "Pending request can be checked without resubmission",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-196",
+    "name": "Room Discovery widget tests Pending writes display unverified availability",
+    "file": "room_discovery_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-197",
+    "name": "Nonmember cannot access session information",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-198",
+    "name": "Cached session information is hidden",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-199",
+    "name": "Proposer can open session revision editor",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FL-200",
+    "name": "Session proposal validates title and submits draft",
+    "file": "study_sessions_screen_test.dart",
+    "status": "PASS",
+    "log": "01_automated_testing/flutter/flutter_test_ba2c4b6.machine.jsonl"
+  },
+  {
+    "id": "AUTO-FB-001",
+    "name": "Group members can send and read messages",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 1197.7049,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-002",
+    "name": "Nonmember cannot read or send messages",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 183.5768,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-003",
+    "name": "Unauthenticated user cannot access chat",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 152.7514,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-004",
+    "name": "Member cannot impersonate another sender",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 73.2892,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-005",
+    "name": "Invalid and oversized messages are rejected",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 114.0448,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-006",
+    "name": "Forged timestamps and extra fields are rejected",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 94.0869,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-007",
+    "name": "Messages with equal timestamps have stable ordering",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 114.423,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-008",
+    "name": "Sender can soft-delete their own message",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 170.122,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-009",
+    "name": "Owner cannot delete another user message",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 88.0961,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-010",
+    "name": "Editing, hard deletion and restoration are denied",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 114.6742,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-011",
+    "name": "Existing message ID cannot be overwritten",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 109.3827,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-012",
+    "name": "Removed member loses chat access",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 165.4134,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-013",
+    "name": "Offline message remains pending then synchronizes",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 115.5532,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-014",
+    "name": "Offline queued message fails after membership removal",
+    "file": "chat_rules.test.mjs",
+    "durationMilliseconds": 140.4588,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-015",
+    "name": "owner can start, pause, resume and reset; members read only",
+    "file": "focus_timer_rules.test.mjs",
+    "durationMilliseconds": 600.6198,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-016",
+    "name": "rejects stale versions, invalid durations and fabricated timestamps",
+    "file": "focus_timer_rules.test.mjs",
+    "durationMilliseconds": 201.0538,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-017",
+    "name": "Authenticated user can read courses",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 299.5249,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-018",
+    "name": "Unauthenticated user cannot read courses",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 76.4762,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-019",
+    "name": "Group creation includes exactly one owner",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 110.1424,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-020",
+    "name": "Incomplete group creation is rejected",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 55.152,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-021",
+    "name": "Course query returns only matching groups",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 116.6952,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-022",
+    "name": "Unauthenticated user cannot discover groups",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 91.9287,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-023",
+    "name": "Nonmember cannot read private group information",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 125.0052,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-024",
+    "name": "Successful join grants private access",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 157.4801,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-025",
+    "name": "Duplicate membership does not increase count",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 156.9603,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-026",
+    "name": "Full group rejects an additional member",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 120.4118,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-027",
+    "name": "Concurrent requests for last seat allow only one join",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 160.5542,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-028",
+    "name": "Direct count manipulation is denied",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 49.7087,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-029",
+    "name": "Standalone membership creation is denied",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 80.6337,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-030",
+    "name": "Member cannot promote themselves to owner",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 109.9728,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-031",
+    "name": "Ordinary member cannot remove another member",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 159.4126,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-032",
+    "name": "Owner removes member and private access is revoked",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 146.7006,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-033",
+    "name": "Ordinary member can leave group",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 173.6318,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-034",
+    "name": "Owner cannot delete their own membership directly",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 45.0312,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-035",
+    "name": "Direct overcapacity batch is rejected by security rules",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 125.0471,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-036",
+    "name": "Internal operation record is not readable by clients",
+    "file": "group_rules.test.mjs",
+    "durationMilliseconds": 83.9619,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-037",
+    "name": "only the owner can read or replace the current plan",
+    "file": "saved_plan_rules.test.mjs",
+    "durationMilliseconds": 270.2404,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-038",
+    "name": "Proposal creates a session without reservations",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 1740.6171,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-039",
+    "name": "Overlapping cross-group acceptance is rejected",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 2137.0689,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-040",
+    "name": "Concurrent overlapping requests allow only one acceptance",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 787.9183,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-041",
+    "name": "Back-to-back sessions can both be accepted",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 1036.0192,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-042",
+    "name": "Repeated acceptance does not duplicate reservations",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 809.2081,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-043",
+    "name": "Revision releases reservations and rejects stale requests",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 1497.3899,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-044",
+    "name": "Nonmembers and direct session modifications are rejected",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 364.6794,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-045",
+    "name": "Ordinary member cannot revise another member's session",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 543.999,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-046",
+    "name": "Processed request cannot be edited by its creator",
+    "file": "session_integration.mjs",
+    "durationMilliseconds": 578.9393,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-047",
+    "name": "Proposal notifies other group members",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 576.4546,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-048",
+    "name": "Acceptance notifies other current members",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 590.3515,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-049",
+    "name": "Revision creates a notification for the new version",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 801.7266,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-050",
+    "name": "Notification inbox permissions are enforced",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 471.5401,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-051",
+    "name": "Repeated event processing does not duplicate or reset notifications",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 391.2206,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-052",
+    "name": "Events with zero recipients are still deduplicated",
+    "file": "session_notifications_integration.mjs",
+    "durationMilliseconds": 392.0028,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-053",
+    "name": "Group member can upload a PNG image",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 819.1181,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-054",
+    "name": "JPEG content type is permitted",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 99.2282,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-055",
+    "name": "Non-image files are rejected",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 89.7856,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-056",
+    "name": "Files exactly at the size limit are permitted",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 196.1419,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-057",
+    "name": "Files exceeding 5 MiB are rejected",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 165.516,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-058",
+    "name": "Member cannot upload under another user's ID",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 122.0072,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-059",
+    "name": "Nonmember cannot upload an image",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 79.7074,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-060",
+    "name": "Unauthenticated image uploads are rejected",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 72.565,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-061",
+    "name": "Current group member can download a linked image",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 226.1593,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-062",
+    "name": "Unlinked image cannot be downloaded",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 86.2887,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-063",
+    "name": "Nonmember cannot read a linked image",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 120.4561,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-064",
+    "name": "Removed member loses attachment access",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 170.508,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-065",
+    "name": "Deleted chat attachment becomes inaccessible",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 214.3739,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-066",
+    "name": "Existing attachments cannot be overwritten",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 134.5354,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-067",
+    "name": "Clients cannot directly delete attachment files",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 137.2769,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-068",
+    "name": "Clients cannot list stored group images",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 135.3795,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-069",
+    "name": "Image messages cannot reference another user's attachment",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 72.5905,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-070",
+    "name": "Outsiders cannot publish image messages",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 86.7371,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-071",
+    "name": "Incorrect image metadata prevents downloads",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 133.9209,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-072",
+    "name": "Image attachment metadata cannot be modified",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 172.3479,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  },
+  {
+    "id": "AUTO-FB-073",
+    "name": "Unlinked uploaded images cannot be overwritten",
+    "file": "storage_rules_integration.mjs",
+    "durationMilliseconds": 90.4264,
+    "status": "PASS",
+    "log": "01_automated_testing/firebase_all_suites_ba2c4b6.txt"
+  }
+]

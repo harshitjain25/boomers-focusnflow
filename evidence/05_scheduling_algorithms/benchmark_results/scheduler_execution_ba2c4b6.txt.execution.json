@@ -1,0 +1,16 @@
+﻿{
+    "executable":  "C:\\MAD\\flutter\\bin\\flutter.bat",
+    "arguments":  [
+                      "test",
+                      "--no-pub",
+                      "--packages=.dart_tool/package_config.json",
+                      "C:\\MAD\\proj02\\boomers-focusnflow\\evidence\\_support\\scheduler_audit_test.dart",
+                      "--reporter",
+                      "expanded"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211",
+    "startedAt":  "2026-12-11T18:09:55.2736016-05:00",
+    "finishedAt":  "2026-12-11T18:15:31.1905751-05:00",
+    "durationSeconds":  335.913,
+    "exitCode":  0
+}

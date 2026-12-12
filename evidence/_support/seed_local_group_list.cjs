@@ -1,0 +1,15 @@
+const fs=require('node:fs');const{createRequire}=require('node:module');
+if(process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080')throw new Error('Local emulator required');
+const req=createRequire('C:/Users/parsh/AppData/Local/Temp/focusnflow-final-qa-20261211/functions_sessions/package.json');
+const{initializeApp}=req('firebase-admin/app');const{getFirestore,FieldValue}=req('firebase-admin/firestore');
+initializeApp({projectId:'demo-focusnflow'});const db=getFirestore();
+const root='C:/MAD/proj02/boomers-focusnflow/evidence';const aliases=JSON.parse(fs.readFileSync(root+'/_support/private/local_aliases.json','utf8'));
+async function main(){let batch=db.batch(),created=0;
+ for(let i=1;i<=25;i++){let n=String(i).padStart(2,'0'),g=db.doc('groups/qa-stress-group-'+n);if((await g.get()).exists)continue;
+  batch.create(g,{courseId:'qa-cv',name:'QA Stress Group '+n,capacity:5,memberCount:1,membershipVersion:0,createdAt:FieldValue.serverTimestamp()});
+  batch.create(g.collection('private').doc('details'),{ownerId:aliases.A,description:'Fictional local-only list fixture '+n});
+  batch.create(g.collection('members').doc(aliases.A),{role:'owner',joinedAt:FieldValue.serverTimestamp()});created++;
+ }if(created)await batch.commit();
+ fs.writeFileSync(root+'/00_project_requirements/local_group_list_fixture_manifest.json',JSON.stringify({project:'demo-focusnflow',host:'127.0.0.1:8080',fixtureCount:25,names:'QA Stress Group 01 through QA Stress Group 25',course:'qa-cv',origin:'Local Admin SDK fixture setup; does not verify UI group creation',createdThisInvocation:created},null,2));
+ console.log('Prepared 25 fictional local-only group-list fixtures; private owner identifier withheld.');
+}main().catch(()=>{console.error('Local group fixture setup failed; details withheld.');process.exitCode=1;});

@@ -1,0 +1,6 @@
+ linux/flutter/generated_plugin_registrant.cc   | 8 ++++++++
+ linux/flutter/generated_plugins.cmake          | 2 ++
+ macos/Flutter/GeneratedPluginRegistrant.swift  | 8 ++++++++
+ windows/flutter/generated_plugin_registrant.cc | 9 +++++++++
+ windows/flutter/generated_plugins.cmake        | 3 +++
+ 5 files changed, 30 insertions(+)

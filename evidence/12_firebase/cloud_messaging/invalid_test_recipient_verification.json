@@ -1,0 +1,8 @@
+{
+  "testDialog": "Send test message",
+  "noRecipientsSelectedBeforeAddition": true,
+  "addedOnlyVerifiedQaIdentifier": true,
+  "qaCheckboxPresent": true,
+  "mode": "Targeted test only, no campaign publication",
+  "payloadVariant": "Title/body only: intentionally missing required session data to test rejection"
+}

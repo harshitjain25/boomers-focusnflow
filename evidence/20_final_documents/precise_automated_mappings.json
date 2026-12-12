@@ -1,0 +1,223 @@
+{
+  "FNF-08-007": {
+    "ids": [
+      "AUTO-QA-005"
+    ],
+    "scope": "Supplemental pure-Dart scheduler scenarios exercised multiple prerequisites, overdue inputs, circular dependencies and unscheduled reason records. This is calculation evidence, not Android input-boundary acceptance."
+  },
+  "FNF-08-012": {
+    "ids": [
+      "AUTO-QA-005"
+    ],
+    "scope": "Supplemental pure-Dart scheduler scenarios exercised multiple prerequisites, overdue inputs, circular dependencies and unscheduled reason records. This is calculation evidence, not Android input-boundary acceptance."
+  },
+  "FNF-08-013": {
+    "ids": [
+      "AUTO-QA-005"
+    ],
+    "scope": "Supplemental pure-Dart scheduler scenarios exercised multiple prerequisites, overdue inputs, circular dependencies and unscheduled reason records. This is calculation evidence, not Android input-boundary acceptance."
+  },
+  "FNF-10-004": {
+    "ids": [
+      "AUTO-QA-005"
+    ],
+    "scope": "Supplemental pure-Dart scheduler scenarios exercised multiple prerequisites, overdue inputs, circular dependencies and unscheduled reason records. This is calculation evidence, not Android input-boundary acceptance."
+  },
+  "FNF-10-001": {
+    "ids": [
+      "AUTO-FL-034"
+    ],
+    "scope": "Existing unit assertions identify overdue, tight and other deadline-risk warnings. Android warning appearance was not separately captured."
+  },
+  "FNF-10-002": {
+    "ids": [
+      "AUTO-FL-034"
+    ],
+    "scope": "Existing unit assertions identify overdue, tight and other deadline-risk warnings. Android warning appearance was not separately captured."
+  },
+  "FNF-10-003": {
+    "ids": [
+      "AUTO-FL-034"
+    ],
+    "scope": "Existing unit assertions identify overdue, tight and other deadline-risk warnings. Android warning appearance was not separately captured."
+  },
+  "FNF-10-020": {
+    "ids": [
+      "AUTO-FB-037"
+    ],
+    "scope": "Local Firebase integration asserts only the owner can read/replace the current saved plan. No deployed production-rule parity claim."
+  },
+  "FNF-11-006": {
+    "ids": [
+      "AUTO-FL-133"
+    ],
+    "scope": "Room widget asserts fresh available status/free seats using test fixtures; observed live rooms remained stale/unknown."
+  },
+  "FNF-11-007": {
+    "ids": [
+      "AUTO-FL-153"
+    ],
+    "scope": "Room widget asserts full-room status using a fixture; not a fresh live occupancy observation."
+  },
+  "FNF-12-007": {
+    "ids": [
+      "AUTO-FB-025"
+    ],
+    "scope": "Local integration asserts duplicate membership cannot increase count."
+  },
+  "FNF-12-008": {
+    "ids": [
+      "AUTO-FB-026",
+      "AUTO-FB-035",
+      "AUTO-FL-144"
+    ],
+    "scope": "Local backend and widget assert full/over-capacity rejection; no live final-seat race performed."
+  },
+  "FNF-12-009": {
+    "ids": [
+      "AUTO-FB-027"
+    ],
+    "scope": "Local concurrent last-seat test permits exactly one successful join."
+  },
+  "FNF-12-011": {
+    "ids": [
+      "AUTO-FB-028",
+      "AUTO-FB-029",
+      "AUTO-FB-030",
+      "AUTO-FB-031"
+    ],
+    "scope": "Local rules deny count manipulation, standalone memberships, self-promotion and member removal by a member."
+  },
+  "FNF-13-003": {
+    "ids": [
+      "AUTO-FL-017",
+      "AUTO-FL-018",
+      "AUTO-FB-007"
+    ],
+    "scope": "Model and local integration verify stable timestamp/ID ordering and pending-after-confirmed ordering."
+  },
+  "FNF-13-006": {
+    "ids": [
+      "AUTO-FL-010"
+    ],
+    "scope": "Existing model test rejects empty/whitespace messages; no separate Android keyboard-boundary capture."
+  },
+  "FNF-13-007": {
+    "ids": [
+      "AUTO-FL-011",
+      "AUTO-FL-012",
+      "AUTO-FB-005"
+    ],
+    "scope": "Exact accepted length and oversized rejection tested in model/local rules; not a long Android typing session."
+  },
+  "FNF-13-013": {
+    "ids": [
+      "AUTO-FL-016",
+      "AUTO-FB-009",
+      "AUTO-FB-010"
+    ],
+    "scope": "Model/local rules deny deletion of another sender message and hard delete/restore."
+  },
+  "FNF-13-022": {
+    "ids": [
+      "AUTO-FL-002",
+      "AUTO-FB-056",
+      "AUTO-FB-057"
+    ],
+    "scope": "Model and local Storage rules verify exact5MiB boundary and oversized denial."
+  },
+  "FNF-13-023": {
+    "ids": [
+      "AUTO-FL-003",
+      "AUTO-FL-004",
+      "AUTO-FL-005",
+      "AUTO-FB-055"
+    ],
+    "scope": "Model/local Storage assertions allow PNG/JPEG and reject unsupported/non-image data."
+  },
+  "FNF-13-024": {
+    "ids": [
+      "AUTO-FB-058",
+      "AUTO-FB-059",
+      "AUTO-FB-060",
+      "AUTO-FB-062",
+      "AUTO-FB-063",
+      "AUTO-FB-064"
+    ],
+    "scope": "Local Storage rules deny wrong-user, nonmember, signed-out, unlinked and removed-member image access."
+  },
+  "FNF-13-026": {
+    "ids": [
+      "AUTO-FB-065",
+      "AUTO-FB-067"
+    ],
+    "scope": "Soft-deleted attachment becomes inaccessible; direct file deletion is denied by local rules. This is supported soft-deletion semantics, not a physical object-erasure feature."
+  },
+  "FNF-14-009": {
+    "ids": [
+      "AUTO-FL-141",
+      "AUTO-FL-142",
+      "AUTO-FL-143",
+      "AUTO-FL-145",
+      "AUTO-FL-146",
+      "AUTO-FL-147"
+    ],
+    "scope": "Session model verifies end-before-start, zero/min/max duration boundaries. Android date/time picker editing remains separate."
+  },
+  "FNF-14-011": {
+    "ids": [
+      "AUTO-FB-041"
+    ],
+    "scope": "Local integration permits adjacent back-to-back sessions without overlap."
+  },
+  "FNF-14-013": {
+    "ids": [
+      "AUTO-FB-040"
+    ],
+    "scope": "Local concurrent overlapping acceptance test permits only one successful reservation."
+  },
+  "FNF-14-014": {
+    "ids": [
+      "AUTO-FB-042",
+      "AUTO-FB-046"
+    ],
+    "scope": "Local integration verifies repeated acceptance does not duplicate reservations and processed requests are immutable."
+  },
+  "FNF-14-015": {
+    "ids": [
+      "AUTO-FL-195"
+    ],
+    "scope": "Widget can check a pending request without resubmission; broader transport-failure retries not certified."
+  },
+  "FNF-14-016": {
+    "ids": [
+      "AUTO-FB-044",
+      "AUTO-FB-045"
+    ],
+    "scope": "Local integration denies nonmember/direct session mutations and revising another owner session."
+  },
+  "FNF-14-018": {
+    "ids": [
+      "AUTO-FB-044",
+      "AUTO-FB-045"
+    ],
+    "scope": "Local integration denies nonmember/direct session mutations and revising another owner session."
+  },
+  "FNF-14-017": {
+    "ids": [
+      "AUTO-FL-195",
+      "AUTO-FL-198"
+    ],
+    "scope": "Widget exercises pending-request check and hides cached unverified private data; offline Android request submission was not performed."
+  },
+  "FNF-16-031": {
+    "ids": [
+      "AUTO-FB-012",
+      "AUTO-FB-014",
+      "AUTO-FB-032",
+      "AUTO-FB-064",
+      "AUTO-QA-004"
+    ],
+    "scope": "Local tests assert removed-member loss of chat/storage/timer access; live Android owner removal also gated group/chat. No production push-token revocation claim."
+  }
+}

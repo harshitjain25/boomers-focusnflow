@@ -1,0 +1,74 @@
+[
+  {
+    "Case": "TIMER-012",
+    "State": "expired",
+    "Owner display": "00:00",
+    "Member display": "00:00",
+    "Absolute displayed difference seconds": 0,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.3255,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-012_owner_expired.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-012_member_expired.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  },
+  {
+    "Case": "TIMER-014",
+    "State": "running",
+    "Owner display": "24:54",
+    "Member display": "24:55",
+    "Absolute displayed difference seconds": 1,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.2847,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-014_owner_running.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-014_member_running.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  },
+  {
+    "Case": "TIMER-015",
+    "State": "paused",
+    "Owner display": "24:28",
+    "Member display": "24:28",
+    "Absolute displayed difference seconds": 0,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.2708,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-015_owner_paused.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-015_member_paused.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  },
+  {
+    "Case": "TIMER-016",
+    "State": "resumed",
+    "Owner display": "24:27",
+    "Member display": "24:27",
+    "Absolute displayed difference seconds": 0,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.2644,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-016_owner_resumed.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-016_member_resumed.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  },
+  {
+    "Case": "TIMER-018",
+    "State": "app_restarted",
+    "Owner display": "21:21",
+    "Member display": "21:22",
+    "Absolute displayed difference seconds": 1,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.2816,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-018_owner_app_restarted.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-018_member_app_restarted.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  },
+  {
+    "Case": "TIMER-019",
+    "State": "reset",
+    "Owner display": "25:00",
+    "Member display": "25:00",
+    "Absolute displayed difference seconds": 0,
+    "Capture start gap seconds": 0.0,
+    "Max capture transport duration seconds": 0.2887,
+    "Owner image": "11_shared_focus_timer/owner_device/TIMER-019_owner_reset.png",
+    "Member image": "11_shared_focus_timer/member_device/TIMER-019_member_reset.png",
+    "Interpretation": "Visually read from actual PNGs; sampled one-second-resolution displays, not a network latency measurement."
+  }
+]

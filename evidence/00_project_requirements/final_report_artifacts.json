@@ -1,0 +1,78 @@
+{
+  "testedCommit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "reportFamilies": 14,
+  "files": [
+    {
+      "file": "01_Final_Testing_Report.pdf",
+      "bytes": 115684,
+      "sha256": "493c35b8d665c96a875e1467977d0b839ed166ef9837537283dc3c0b30192edb"
+    },
+    {
+      "file": "02_Test_Case_Register.xlsx",
+      "bytes": 92079,
+      "sha256": "d8e0c49ba6dd476552c7bf1782853ef63f65f522a6480363851e2baea619b77e"
+    },
+    {
+      "file": "03_Requirements_Traceability_Matrix.xlsx",
+      "bytes": 43810,
+      "sha256": "809aacd1e4c2d66f405a9171dfe79d74a858ff1527675e8285d2c65a3848d844"
+    },
+    {
+      "file": "04_Graduate_Scheduler_Evaluation_Report.pdf",
+      "bytes": 8874,
+      "sha256": "7090079c730e330e4e20b8a54c8682ce5d69b54d358e2ea3badec39e9b795687"
+    },
+    {
+      "file": "05_Firebase_Integration_and_Security_Report.pdf",
+      "bytes": 161104,
+      "sha256": "58948d774040fc2b34fb9e1876695c06b9237d1280955e501ced40021b11bc50"
+    },
+    {
+      "file": "06_Two_Device_Synchronization_Report.pdf",
+      "bytes": 5541,
+      "sha256": "e4813d10f025a649ed758d6da618a6d747766683e23d8b6b66b32dd8754cb019"
+    },
+    {
+      "file": "07_Bug_and_Issue_Register.xlsx",
+      "bytes": 9740,
+      "sha256": "e3860c235544441cfc8c36eab16d8868a89553688587af3ce0de4a46c9fff7b6"
+    },
+    {
+      "file": "08_Screenshot_Evidence_Index.pdf",
+      "bytes": 22243,
+      "sha256": "c5183e73cc3c7bd09c6554b461677ba3135ee948a185c0839af1f85e1ecd46c3"
+    },
+    {
+      "file": "09_Installation_and_Testing_Guide.pdf",
+      "bytes": 5289,
+      "sha256": "191d19bab0535deaea19a84c1b760df59a5532ea85ee6c7e9a8db613c08cc4b4"
+    },
+    {
+      "file": "10_Release_Verification_Report.pdf",
+      "bytes": 217480,
+      "sha256": "520515885779d780d91643fe3e2f584605ebe71069c2a84285d8ac9bf2195751"
+    },
+    {
+      "file": "11_Project_Technical_Documentation.pdf",
+      "bytes": 9090,
+      "sha256": "c198a5a45921c8089daa7a333f67a6e9feb7c225c33515c5c35e41c49c006925"
+    },
+    {
+      "file": "12_Final_Submission_Readiness_Checklist.pdf",
+      "bytes": 5942,
+      "sha256": "9af38806e54afcf333d136d0afa6d32f916ad56206b975b2b4bf10961f951085"
+    },
+    {
+      "file": "13_Final_Demonstration_Script.pdf",
+      "bytes": 4558,
+      "sha256": "bead41b0a0943c78195366513ac50a024f494a6ecb2055b14550a2468f491d4e"
+    },
+    {
+      "file": "14_Executive_QA_Summary.pdf",
+      "bytes": 4346,
+      "sha256": "c6a266d12a2216c9f9eb84c6e6331679272a2206622a57b8a3c1d55623ef24c1"
+    }
+  ],
+  "visualReview": "All33 PDF pages and six workbook sheets rendered and inspected; XLSX has nine preview panels.",
+  "privacy": "No QA secrets in distributable report scan. APKs/private fixtures/raw videos/private original screenshot remain ignored."
+}

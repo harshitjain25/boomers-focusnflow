@@ -1,0 +1,14 @@
+﻿{
+    "executable":  "C:\\MAD\\flutter\\bin\\flutter.bat",
+    "arguments":  [
+                      "build",
+                      "apk",
+                      "--release",
+                      "--no-pub"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211",
+    "startedAt":  "2026-12-11T16:37:18.9929426-05:00",
+    "finishedAt":  "2026-12-11T16:38:45.7412738-05:00",
+    "durationSeconds":  86.744,
+    "exitCode":  0
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499" height="260" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 260" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499" height="260"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-260)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="10" y="183" width="145" height="58" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="19" y="221" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,442) scale(1,-1)">Android UI</text>
+			<text x="19" y="198" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">Home / Planner / Rooms</text>
+			<rect x="177" y="183" width="145" height="58" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="186" y="221" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,442) scale(1,-1)">Feature services</text>
+			<text x="186" y="198" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">Auth / groups / timers</text>
+			<rect x="344" y="183" width="145" height="58" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="353" y="221" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,442) scale(1,-1)">Firebase live</text>
+			<text x="353" y="198" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">Auth + Firestore</text>
+			<rect x="10" y="66" width="145" height="62" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="19" y="108" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,216) scale(1,-1)">Scheduler domain</text>
+			<text x="19" y="81" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">4 algorithms + history</text>
+			<rect x="177" y="66" width="145" height="62" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="186" y="108" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,216) scale(1,-1)">Named local demo</text>
+			<text x="186" y="81" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">Auth / DB / Storage</text>
+			<rect x="344" y="66" width="145" height="62" rx="6" ry="0" style="stroke: rgb(37%,49%,60%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,94%,96%); fill-rule: evenodd;"/>
+			<text x="353" y="108" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,216) scale(1,-1)">Local Functions</text>
+			<text x="353" y="81" style="font-family: Times-Roman; font-size: 7.4px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">Requests -&gt; sessions / inbox</text>
+			<path d="M 155,212 L 177,212 Z" style="stroke: rgb(6%,41%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 322,212 L 344,212 Z" style="stroke: rgb(6%,41%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 83,183 L 83,128 Z" style="stroke: rgb(6%,41%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 250,183 L 250,128 Z" style="stroke: rgb(6%,41%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 322,96 L 344,96 Z" style="stroke: rgb(6%,41%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="10" y="22" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,44) scale(1,-1)">Separate diagnostic: main_fcm_demo.dart -&gt; real FCM; no production session-triggered push bridge.</text>
+		</g>
+	</g>
+</svg>

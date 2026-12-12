@@ -1,0 +1,1195 @@
+# FocusNFlow — Final End-to-End Testing and Project Verification
+
+Act as a senior mobile application QA engineer, Flutter specialist, Firebase integration tester and technical documentation specialist.
+
+Perform a complete final quality assurance audit of FocusNFlow, developed by Team Boomers for Georgia State University's Mobile Application Development Graduate Project 2.
+
+This is the final testing phase before academic submission. The objective is to verify the entire application, identify genuine defects or incomplete requirements, collect authentic screenshot evidence, and generate comprehensive submission-ready testing documentation.
+
+## 1. Project information
+
+- Project: FocusNFlow
+- Team: Boomers
+- Developers: Harshit Jain and Parsh Jadon
+- GitHub: https://github.com/harshitjain25/boomers-focusnflow
+- Target branch: `main`
+- Firebase project: `boomers-focusnflow-82bff`
+- Android package: `com.example.focus_n_flow`
+- Framework: Flutter and Dart
+- Backend: Firebase
+
+Locate the existing repository on the current computer. Do not assume Harshit's macOS directory paths apply to Parsh's computer.
+
+Adapt all commands to the current operating system, installed tools and available Android devices.
+
+## 2. Mandatory restrictions
+
+These instructions must be followed throughout the testing process.
+
+- DO NOT modify application source code.
+- DO NOT implement any new features.
+- DO NOT fix discovered bugs.
+- DO NOT modify existing automated tests.
+- DO NOT modify dependencies, lockfiles, Firebase rules or application configuration.
+- DO NOT deploy Firebase rules, Cloud Functions or other services.
+- DO NOT upgrade the Firebase billing plan.
+- DO NOT commit, push or merge anything.
+- DO NOT remove or overwrite existing screenshots.
+- DO NOT delete existing production data.
+- DO NOT expose passwords, authentication tokens, private credentials or service account keys.
+- DO NOT use destructive Git commands such as `git reset --hard` or `git clean`.
+- DO NOT silently change the requirements to match the existing implementation.
+- DO NOT report a feature as passing merely because its source code exists.
+- DO NOT fabricate screenshots, test counts, logs or results.
+
+The only permanent files you may create are testing evidence, reports, documentation and supporting artifacts contained within the `evidence/` directory.
+
+If a build or testing command would modify tracked files, perform it in an isolated temporary copy of the repository.
+
+Use dedicated test accounts, fictional academic data and clearly identifiable test groups.
+
+If a test requires unavailable credentials, another physical device, billing activation, external permissions or production configuration changes, record the blocker and continue with independent tests.
+
+Do not stop after creating a testing plan. Execute as many tests as technically possible.
+
+## 3. Verify the final version of main
+
+Before starting:
+
+1. Inspect the repository and its Git status.
+2. Record all existing uncommitted changes.
+3. Fetch the latest remote repository metadata.
+4. Verify the latest commit on `origin/main`.
+5. Ensure the application being tested corresponds to the latest merged `main`.
+6. Use an isolated checkout if switching or updating the existing working directory would interfere with local changes.
+7. Record the branch name, commit hash, commit date and latest merged pull request.
+8. Inspect the complete source code structure.
+9. Identify all implemented application features.
+10. Examine existing tests, Firebase configurations and documentation.
+11. Review the original project proposal, project brief, grading rubric and graduate-track requirements if available.
+
+Do not test an outdated feature branch and present the results as final main-branch testing.
+
+If additional commits are merged into main during testing, identify which tests are affected and rerun those tests against the final commit.
+
+## 4. Establish the testing environment
+
+Record:
+
+- Operating system and version.
+- Flutter version.
+- Dart version.
+- Java version.
+- Firebase CLI version.
+- Node.js and npm versions.
+- Android SDK information.
+- Connected physical devices.
+- Available Android emulators.
+- Android operating system versions.
+- Application build mode.
+- Firebase environment used for each test.
+
+Use the existing project setup.
+
+Where required, use Java 21 for Firebase emulators without permanently changing system configuration.
+
+Use at least two Android devices, two emulators, or one physical device and one emulator wherever possible.
+
+Create two or more distinct test accounts to verify ownership, membership and unauthorized access.
+
+## 5. Automated regression testing
+
+Run all applicable existing automated test suites.
+
+### Flutter
+
+- `flutter analyze`
+- `flutter test`
+
+Capture the complete terminal output, execution duration, total test count, pass count, failure count and warnings.
+
+### Firebase and backend tests
+
+Inspect the current repository and execute every applicable suite using the correct emulator configuration:
+
+- Firestore security rules.
+- Group membership security.
+- Chat security rules.
+- Shared focus timer security.
+- Saved study plan security.
+- Session scheduling integration.
+- Session notification integration.
+- Cloud Storage integration.
+- Cloud Functions integration.
+- Notification payload validation.
+- Secure deep-link navigation.
+- Concurrent request handling.
+
+Use the repository's existing configurations, including where applicable:
+
+- `firebase.groups-emulator.json`
+- `firebase.sessions-emulator.json`
+- `firebase.storage-emulator.json`
+
+Include any additional test suites introduced on the final main branch.
+
+Do not add previously reported test counts to new results. Calculate the final totals from actual executed suites, without counting the same tests twice.
+
+Save all terminal logs under `evidence/01_automated_testing/`.
+
+## 6. Authentication and account security
+
+Test:
+
+- Application launch when signed out.
+- Registration.
+- Email/password login.
+- Google Sign-In.
+- Invalid email formats.
+- Incorrect passwords.
+- Empty input validation.
+- Duplicate registration.
+- Password reset.
+- Successful logout.
+- Authentication persistence after application restart.
+- Switching between accounts.
+- Private data isolation.
+- Unauthorized access to another user's data.
+- Authentication error handling.
+
+Capture successful authentication, validation errors and account isolation evidence without exposing credentials.
+
+## 7. User profile
+
+Test:
+
+- Creating a user profile.
+- Editing the display name.
+- Adding enrolled courses.
+- Adding multiple courses.
+- Enabling and disabling group contact.
+- Adding and removing study availability.
+- Adding and removing class timings.
+- Configuring study breaks.
+- Configuring daily study limits, if implemented.
+- Invalid time ranges.
+- Overlapping study availability.
+- Class and availability conflicts.
+- Saving profile changes.
+- Profile persistence following restart.
+- Private profile and availability protection.
+
+Verify that profile information is correctly used by the study planner.
+
+## 8. Study task management
+
+Test:
+
+- Creating a task.
+- Editing a task.
+- Setting deadlines.
+- Entering duration estimates.
+- Setting importance and difficulty.
+- Adding prerequisites.
+- Multiple prerequisites.
+- Marking tasks complete.
+- Marking tasks incomplete.
+- Recording actual study duration.
+- Missing and invalid task inputs.
+- Overdue assignments.
+- Circular dependencies.
+- Persistence after restart.
+- Isolation of tasks between different users.
+- Additional task-management features present in the final code.
+
+Verify that completed tasks are excluded from newly generated study plans.
+
+## 9. Graduate scheduling algorithms
+
+Test all four scheduling algorithms individually:
+
+1. Earliest Deadline First.
+2. Slack Priority.
+3. Prerequisite-Aware Scheduling.
+4. Bounded Search.
+
+Read the implementation to understand the actual behavior and constraints of each algorithm.
+
+Do not assume all algorithms enforce identical constraints or that bounded search must outperform the other algorithms in every case.
+
+### Required evaluation scenarios
+
+Use controlled, reproducible scenarios covering:
+
+- Normal feasible schedules.
+- Tight deadlines.
+- Exact-fit availability windows.
+- Insufficient study time.
+- Missing duration estimates.
+- Conflicting deadlines.
+- Circular prerequisites.
+- Missing prerequisites.
+- Completed prerequisites.
+- Class-time conflicts.
+- Study-break requirements.
+- High-priority and low-priority tasks.
+- Task importance and difficulty.
+- Daily workload balancing.
+- Maximum daily study duration, if implemented.
+- Multiple available days.
+- Overdue tasks.
+- Tasks outside the planning horizon.
+- No study availability.
+- Large task sets.
+- Bounded search reaching its search limit.
+
+Reproduce the fixed scenarios from the original graduate project proposal and run the existing scheduler evaluation tool, if present:
+
+`tool/scheduler_evaluation.dart`
+
+Include at least one scenario where bounded search improves the result and one scenario where it does not outperform the baseline.
+
+### Record the following metrics
+
+For every algorithm and applicable scenario, record:
+
+- Total eligible tasks.
+- Tasks scheduled before deadlines.
+- Deadline completion percentage.
+- Unscheduled task count.
+- Unscheduled study minutes.
+- Busiest day's workload.
+- Daily workload distribution.
+- Scheduling overlaps.
+- Deadline violations.
+- Prerequisite-order violations.
+- Runtime.
+- Search-limit status.
+
+Measure runtime consistently using the existing benchmark procedure. Do not invent performance numbers.
+
+Create a detailed algorithm comparison table using actual execution results.
+
+Save the input tasks, deadlines, availability windows, prerequisite relationships, settings and measured results in reproducible files.
+
+## 10. Advanced planner features
+
+Test:
+
+- Deadline risk indicators.
+- Overdue warnings.
+- Tight deadline warnings.
+- Unscheduled task explanations.
+- Scheduler placement explanations, if implemented.
+- Accuracy of algorithm-specific explanations.
+- Missing-data guidance.
+- Sensitivity analysis.
+- 20% shorter task estimates.
+- 20% longer task estimates.
+- 20% less study availability.
+- History-adjusted duration estimates.
+- Insufficient study history.
+- Enabling and disabling historical estimates.
+- Course-based study group recommendations.
+- Saving the bounded study plan.
+- Opening the saved plan.
+- Replacing an existing saved plan.
+- Saved plan persistence after restart.
+- Saved plan ownership and security.
+- Backward compatibility with older saved plans.
+- Daily study limits, if implemented on final main.
+
+Verify that sensitivity analysis does not permanently change task estimates or profile availability.
+
+Verify that successful placement explanations accurately reflect the scheduling algorithm's behavior.
+
+If a feature promised in the proposal is absent from the final code, record it as an implementation gap rather than silently skipping it.
+
+## 11. Study room discovery and occupancy
+
+Test:
+
+- Loading the study room list.
+- Room details.
+- Room capacity.
+- Amenities.
+- Capacity and amenity filters.
+- Available rooms.
+- Full rooms.
+- Stale occupancy readings.
+- Unknown occupancy readings.
+- Last-updated timestamps.
+- Real-time Firestore occupancy updates.
+- Synchronization across two devices.
+- Unauthorized occupancy modifications.
+- No matching search results.
+- Offline behavior.
+- Network errors.
+- GSU room reservation links.
+
+Verify the proposal's five-minute occupancy freshness threshold.
+
+Clearly distinguish simulated occupancy data from real campus occupancy measurements.
+
+Do not represent simulated occupancy as actual sensor-based monitoring.
+
+## 12. Course groups and membership
+
+Test:
+
+- Creating a course group.
+- Discovering available groups.
+- Filtering groups by course.
+- Viewing group details.
+- Joining a group.
+- Leaving a group.
+- Duplicate join attempts.
+- Group capacity limitations.
+- Concurrent attempts to join the final available seat.
+- Owner permissions.
+- Member permissions.
+- Removing members.
+- Access restrictions for nonmembers.
+- Access revocation following membership removal.
+- Real-time membership updates.
+- Persistence after restarting the application.
+
+Use separate accounts to demonstrate owner, regular member and unauthorized nonmember behavior.
+
+## 13. Real-time group chat
+
+Use two separate accounts across two devices wherever possible.
+
+Test:
+
+- Sending and receiving text messages.
+- Real-time synchronization.
+- Consistent message ordering.
+- Sender identification.
+- Message timestamps.
+- Empty message validation.
+- Long message handling.
+- Offline message creation.
+- Pending message indicators.
+- Message synchronization after reconnecting.
+- Message deletion.
+- Deleted message placeholders.
+- Unauthorized message deletion.
+- Chat persistence.
+- Access denial after membership removal.
+
+### Image attachments
+
+Test all implemented attachment features:
+
+- Selecting an image.
+- Uploading an image.
+- Upload progress.
+- Sending the attachment.
+- Receiving and downloading the attachment.
+- Opening the image viewer.
+- File-size restrictions.
+- File-type restrictions.
+- Unauthorized image access.
+- Failed upload handling.
+- Attachment deletion, if supported.
+
+If image attachments are restricted to the local emulator, test them in that environment and document the restriction explicitly.
+
+## 14. Group study session coordination
+
+Test:
+
+- Opening the study session screen.
+- Proposing a new session.
+- Session title and details.
+- Selecting session times.
+- Accepting a session.
+- Revising session details.
+- Viewing proposed and confirmed states.
+- Viewing upcoming sessions.
+- Invalid session timings.
+- Overlapping accepted sessions.
+- Back-to-back sessions.
+- Conflicts involving the same attendee.
+- Concurrent acceptance attempts.
+- Duplicate request processing.
+- Retry behavior.
+- Membership and ownership permissions.
+- Offline request handling.
+- Unauthorized session access.
+- Multi-device synchronization.
+- Related notification generation.
+
+Test cancellation, declining and other session actions where implemented or required by the project specification.
+
+Verify that concurrent acceptance cannot create conflicting accepted sessions for the same attendee.
+
+If session management is emulator-only, test it through the correct demo entry point.
+
+## 15. Shared Focus Timer
+
+This feature must receive comprehensive two-device acceptance testing.
+
+Use:
+
+- Account A: Group owner.
+- Account B: Regular group member.
+- Account C: Nonmember, where available.
+
+Test:
+
+1. Owner and member open the same group's timer.
+2. Initial timer displays 25:00.
+3. Owner starts the timer.
+4. Both devices show synchronized countdowns.
+5. Countdown differences remain within the proposal's two-second synchronization target on a stable connection.
+6. Owner pauses the timer.
+7. Both devices display the same paused time.
+8. Owner resumes the timer.
+9. Both devices resume correctly.
+10. Owner resets the timer.
+11. Both devices return to 25:00.
+12. Regular members cannot control the timer.
+13. Nonmembers cannot access private timer data.
+14. A member joins an already running timer.
+15. Application backgrounding does not corrupt timer state.
+16. Closing and reopening the application restores the correct state.
+17. Disconnecting and reconnecting restores synchronization.
+18. Timer expiration reaches the correct final state.
+19. Simultaneous or duplicate owner actions are handled safely.
+20. Different study groups maintain independent timers.
+
+Capture separate screenshots of both devices for the running, paused, resumed, reset and reconnection states.
+
+Record measured timer differences and the observation times.
+
+Do not claim two-device synchronization passed based only on one-device testing.
+
+Existing manual screenshots may supplement the new evidence but must be labeled as historical evidence with their original date and tested version where known.
+
+## 16. Firebase integration verification
+
+Verify every Firebase integration promised by the project.
+
+### Firebase Authentication
+
+Verify registration, login, password reset and account isolation.
+
+### Cloud Firestore
+
+Verify:
+
+- Real-time updates.
+- Private user documents.
+- Task persistence.
+- Room occupancy updates.
+- Group membership.
+- Chat.
+- Study sessions.
+- Timer synchronization.
+- Saved plans.
+- Security rules.
+- Required query indexes and reproducibility of their configuration.
+
+### Cloud Storage
+
+Verify image upload, download, file restrictions and member-only access.
+
+### Cloud Functions
+
+Verify:
+
+- Session request processing.
+- Conflict prevention.
+- Transaction behavior.
+- Idempotency.
+- Duplicate event handling.
+- Session-change notification generation.
+
+### Firebase Cloud Messaging
+
+Verify:
+
+- Device registration.
+- Notification permissions.
+- Foreground delivery.
+- Background delivery.
+- Terminated application delivery.
+- Notification tap handling.
+- Announcement opt-in, if implemented.
+- Session-related payloads.
+- Invalid payload rejection.
+- Duplicate notification handling.
+- Secure deep-link navigation.
+- Authentication checks.
+- Membership verification.
+- Access revocation.
+- Session notification delivery to intended recipients.
+
+Explicitly determine whether the complete session-change-to-device-push workflow is integrated or whether it is split between separate production and emulator demonstrations.
+
+Do not report automatic production push delivery as working if the implementation only generates local notification documents or receives manually sent diagnostic messages.
+
+### Firebase Analytics
+
+Verify the following events where implemented:
+
+- `planner_opened`
+- `plan_generated`
+- `plan_saved`
+
+Capture genuine Analytics DebugView evidence.
+
+If a funnel report is already configured and accessible, capture its evidence. Otherwise, document the steps and verification status without changing live Analytics configurations.
+
+Verify that private assignment content is not unnecessarily included in analytics payloads.
+
+### Firebase Remote Config
+
+Verify the `planner_tips_enabled` feature flag.
+
+Confirm that the planner displays or hides its tip correctly according to the fetched configuration.
+
+Use previously recorded toggle evidence or an authorized isolated testing environment if changing the live flag would affect other users.
+
+### Firebase Crashlytics
+
+Verify that the existing integration captures readable application crash reports.
+
+Use existing controlled test-crash evidence or an explicitly authorized dedicated debug instance.
+
+Do not intentionally crash an ordinary production application.
+
+### Environment classification
+
+Every Firebase test must identify its environment as one of:
+
+- Live Firebase project.
+- Local Firebase emulator.
+- Diagnostic demonstration.
+- Automated unit/widget test.
+- Existing historical evidence.
+
+Never combine these environments and claim that an emulator-only integration is deployed in production.
+
+## 17. Complete application usability testing
+
+Test all available screens and complete user journeys.
+
+Cover:
+
+- Home dashboard.
+- Profile.
+- Study Planner.
+- Room Discovery.
+- Course Groups.
+- Group Details.
+- Group Chat.
+- Study Sessions.
+- Notifications.
+- Shared Focus Timer.
+- Authentication screens.
+- All additional screens present in the final application.
+
+Verify:
+
+- Navigation.
+- Back-button behavior.
+- Form validation.
+- Loading indicators.
+- Empty states.
+- Error messages.
+- Scrolling.
+- Keyboard interactions.
+- Text overflow.
+- Small-screen compatibility.
+- Screen rotation, where supported.
+- Basic accessibility and readability.
+- Repeated button presses.
+- Unexpected crashes.
+- Network interruptions.
+- Offline and reconnect behavior.
+- Data persistence.
+- Backgrounding and reopening.
+- Long task lists.
+- Large group lists.
+- Consistency of UI across devices.
+
+Also record a complete user journey from sign-in through study planning, room discovery, joining a group, chatting, coordinating a session and using the shared timer.
+
+## 18. Final Android build verification
+
+Build the final Android application from the verified main-branch commit.
+
+Perform:
+
+- Debug build verification.
+- Release APK build verification, where the existing signing configuration permits it.
+- APK installation.
+- Application launch.
+- Release-build authentication smoke test.
+- Release-build navigation smoke test.
+- Important feature verification.
+- Restart and persistence verification.
+
+Record:
+
+- Application version.
+- Build mode.
+- APK filename.
+- APK size.
+- Build results.
+- Installation results.
+- Tested device information.
+- Known signing or release limitations.
+
+Save a copy of the successfully generated APK and its SHA-256 checksum inside `evidence/18_release_build/`, if possible.
+
+Do not alter signing configurations, create replacement production credentials or publish the application.
+
+## 19. Mandatory evidence folder structure
+
+Create or extend the following folder inside the repository:
+
+```
+evidence/
+├── 00_project_requirements/
+├── 01_automated_testing/
+│   ├── flutter/
+│   ├── firestore/
+│   ├── cloud_functions/
+│   └── cloud_storage/
+├── 02_authentication/
+├── 03_user_profile/
+├── 04_study_task_management/
+├── 05_scheduling_algorithms/
+│   ├── earliest_deadline/
+│   ├── slack_priority/
+│   ├── prerequisite_aware/
+│   ├── bounded_search/
+│   └── benchmark_results/
+├── 06_advanced_planner/
+│   ├── deadline_risk/
+│   ├── sensitivity_analysis/
+│   ├── history_adjustment/
+│   ├── explainability/
+│   └── saved_plans/
+├── 07_room_discovery/
+├── 08_course_groups/
+├── 09_group_chat/
+│   └── attachments/
+├── 10_study_sessions/
+├── 11_shared_focus_timer/
+│   ├── owner_device/
+│   ├── member_device/
+│   └── synchronization/
+├── 12_firebase/
+│   ├── authentication/
+│   ├── firestore/
+│   ├── cloud_storage/
+│   ├── cloud_functions/
+│   ├── cloud_messaging/
+│   ├── analytics/
+│   ├── remote_config/
+│   └── crashlytics/
+├── 13_notifications/
+├── 14_security_testing/
+├── 15_offline_and_reconnection/
+├── 16_ui_and_usability/
+├── 17_bug_evidence/
+├── 18_release_build/
+├── 19_end_to_end_demo/
+└── 20_final_documents/
+```
+
+Preserve any existing evidence folders and files.
+
+If a folder has no evidence because testing was blocked, record the reason in the screenshot index.
+
+## 20. Screenshot evidence standards
+
+Every major project feature and significant requirement must have supporting evidence wherever technically possible.
+
+Use actual device screenshots captured through ADB, emulator tools or available device automation.
+
+Use authentic Firebase Console screenshots where the console is accessible.
+
+Examples of descriptive filenames:
+
+- `AUTH-001_registration_success.png`
+- `AUTH-004_invalid_credentials.png`
+- `PROFILE-003_availability_saved.png`
+- `PLANNER-005_task_prerequisites.png`
+- `SCHED-001_earliest_deadline.png`
+- `SCHED-004_bounded_search_balancing.png`
+- `SCHED-008_circular_dependency.png`
+- `SCHED-010_class_conflict.png`
+- `ADV-003_sensitivity_analysis.png`
+- `ADV-006_saved_plan_reopened.png`
+- `ROOM-004_stale_occupancy.png`
+- `GROUP-003_member_joined.png`
+- `CHAT-002_message_received.png`
+- `CHAT-006_offline_pending_message.png`
+- `SESSION-004_conflicting_session_rejected.png`
+- `TIMER-003_owner_running.png`
+- `TIMER-003_member_running.png`
+- `TIMER-004_owner_paused.png`
+- `TIMER-004_member_paused.png`
+- `TIMER-008_member_reconnected.png`
+- `FCM-002_background_notification.png`
+- `ANALYTICS-001_plan_generated.png`
+- `CONFIG-001_tips_enabled.png`
+- `CONFIG-002_tips_disabled.png`
+- `CRASH-001_console_report.png`
+- `BUILD-001_release_build_success.png`
+
+Screenshot requirements:
+
+- Use genuine PNG screenshots.
+- Keep screenshots readable and at their original resolution.
+- Capture the complete relevant application screen.
+- Capture long scrollable screens in multiple screenshots when necessary.
+- Include both devices for synchronization evidence.
+- Include successful and failed scenarios.
+- Do not digitally fabricate application state.
+- Do not overwrite existing screenshots.
+- Do not expose credentials or personal information.
+- Associate every screenshot with an actual test case.
+- Distinguish newly captured evidence from historical screenshots.
+
+For important live synchronization features, record short screen recordings where possible and save them in the corresponding feature folder.
+
+## 21. Required final documents
+
+Create all the following documents inside `evidence/20_final_documents/`.
+
+Generate polished PDF and editable DOCX versions of the principal reports where suitable document-generation tools are available. Also retain structured Markdown and CSV source files where specified.
+
+### Document 1: Final End-to-End Testing Report
+
+Filename: `01_Final_Testing_Report`
+
+Include:
+
+- Title page.
+- Project and team details.
+- Tested version and commit.
+- Testing objectives.
+- Testing scope.
+- Testing methodology.
+- Environment and device details.
+- Automated test results.
+- Manual testing results.
+- Firebase integration results.
+- Feature-by-feature verification.
+- Release-build verification.
+- Security results.
+- Known limitations.
+- Defects.
+- Remaining implementation gaps.
+- Overall readiness assessment.
+- Conclusion.
+
+### Document 2: Complete Test Case Register
+
+Filename: `02_Test_Case_Register.xlsx`
+
+Include columns for:
+
+- Test case ID.
+- Requirement ID.
+- Feature.
+- Test category.
+- Test environment.
+- Device.
+- Preconditions.
+- Test data.
+- Execution steps.
+- Expected result.
+- Actual result.
+- Status.
+- Severity, where applicable.
+- Screenshot reference.
+- Log reference.
+- Tester.
+- Execution date.
+- Remarks.
+
+Also provide a CSV version.
+
+Use only these statuses:
+
+- PASS.
+- FAIL.
+- BLOCKED.
+- NOT TESTED.
+- NOT IMPLEMENTED.
+- NOT APPLICABLE.
+
+### Document 3: Requirements Traceability Matrix
+
+Filename: `03_Requirements_Traceability_Matrix.xlsx`
+
+Map every requirement from the original proposal and official project specifications to:
+
+- Requirement description.
+- Responsible developer.
+- Relevant application component.
+- Implementation status.
+- Associated test cases.
+- Automated test evidence.
+- Screenshot evidence.
+- Relevant GitHub pull request, where available.
+- Verification status.
+- Remaining limitations.
+
+Separate mandatory requirements, graduate-track requirements and optional enhancements.
+
+Identify any promised feature that remains incomplete.
+
+Do not invent rubric requirements when the original rubric is unavailable.
+
+### Document 4: Graduate Scheduler Evaluation Report
+
+Filename: `04_Graduate_Scheduler_Evaluation_Report`
+
+Include:
+
+- Research question.
+- Algorithm descriptions.
+- Baseline and proposed approaches.
+- Experimental setup.
+- Fixed evaluation scenarios.
+- Reproducible input data.
+- Actual comparative metrics.
+- Deadline success rates.
+- Unscheduled workload.
+- Daily workload distribution.
+- Prerequisite violations.
+- Deadline violations.
+- Scheduling overlaps.
+- Runtime comparison.
+- Sensitivity analysis.
+- Cases where bounded search performs better.
+- Cases where bounded search performs equally or worse.
+- Limitations.
+- Interpretation and conclusion.
+
+Create meaningful graphs and tables using actual measured data.
+
+This report must be appropriate for the graduate academic evaluation.
+
+### Document 5: Firebase Integration and Security Report
+
+Filename: `05_Firebase_Integration_and_Security_Report`
+
+Document:
+
+- Firebase architecture.
+- All eight proposed Firebase services.
+- Individual integration results.
+- Data access restrictions.
+- Security rules testing.
+- Ownership and membership verification.
+- Notification security.
+- Transaction and concurrency testing.
+- Emulator versus production integration.
+- Known limitations.
+- Supporting console screenshots.
+- Final integration status.
+
+### Document 6: Two-Device Synchronization Report
+
+Filename: `06_Two_Device_Synchronization_Report`
+
+Include detailed findings for:
+
+- Study room occupancy.
+- Group membership.
+- Group chat.
+- Group sessions.
+- Notifications.
+- Shared focus timer.
+
+Include paired screenshots, device details, test accounts identified only by aliases, measured synchronization differences and reconnection results.
+
+### Document 7: Bug and Issue Register
+
+Filename: `07_Bug_and_Issue_Register.xlsx`
+
+For every discovered issue, document:
+
+- Bug ID.
+- Description.
+- Affected feature.
+- Severity.
+- Priority.
+- Preconditions.
+- Steps to reproduce.
+- Expected behavior.
+- Actual behavior.
+- Reproduction frequency.
+- Affected environment.
+- Screenshot.
+- Log reference.
+- Recommended owner.
+- Suggested next action.
+
+Use severity levels:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+
+Distinguish bugs from intentionally documented limitations and unimplemented requirements.
+
+Do not fix the issues.
+
+### Document 8: Screenshot Evidence Index
+
+Filename: `08_Screenshot_Evidence_Index`
+
+Create an indexed evidence document containing:
+
+- Screenshot ID.
+- Feature.
+- Test case ID.
+- Description.
+- Device and environment.
+- Date captured.
+- Relative file location.
+- Relevant result.
+- Caption.
+
+For the PDF version, include organized actual screenshot images with clear captions.
+
+The reader should be able to locate any grading evidence quickly.
+
+### Document 9: Application Installation and Testing Guide
+
+Filename: `09_Installation_and_Testing_Guide`
+
+Include:
+
+- Prerequisites.
+- Repository setup.
+- Flutter installation instructions.
+- APK installation instructions.
+- Available application entry points.
+- Emulator startup commands.
+- Test execution commands.
+- Firebase environmental requirements.
+- How to reproduce the scheduler evaluation.
+- How to demonstrate emulator-only features.
+- Known setup limitations.
+- Troubleshooting guidance.
+
+Ensure that another developer or grader can reproduce the demonstration.
+
+### Document 10: Final Release Verification Report
+
+Filename: `10_Release_Verification_Report`
+
+Include:
+
+- Final commit.
+- Build commands.
+- Debug and release build results.
+- APK information.
+- Signing limitations, if any.
+- Checksum.
+- Device installation verification.
+- Release smoke-test results.
+- Outstanding release blockers.
+
+### Document 11: Final Project Technical Documentation
+
+Filename: `11_Project_Technical_Documentation`
+
+Include:
+
+- Project overview.
+- Application architecture.
+- Screen and navigation structure.
+- Data model.
+- Firestore collection structure.
+- Firebase service integrations.
+- Scheduler algorithm architecture.
+- Shared timer synchronization design.
+- Group session transaction design.
+- Security model.
+- Offline behavior.
+- Deployment limitations.
+- Testing approach.
+- Actual implementation scope.
+
+Create accurate architecture and data-flow diagrams derived from the existing source code.
+
+Do not modify the repository's existing README.
+
+Instead, provide a proposed final README as `README_PROPOSED.md` inside the evidence documents folder.
+
+### Document 12: Final Submission Readiness Checklist
+
+Filename: `12_Final_Submission_Readiness_Checklist`
+
+Include:
+
+- Mandatory project requirements.
+- Graduate-track requirements.
+- Feature implementation status.
+- Testing completion status.
+- Evidence availability.
+- Firebase verification status.
+- APK availability.
+- Repository documentation.
+- Remaining Harshit responsibilities.
+- Remaining Parsh responsibilities.
+- Outstanding submission deliverables.
+- Required graduate-topic questions, if provided in the official project specification.
+- Overall submission readiness.
+
+Mark each item complete, incomplete or blocked based on evidence.
+
+### Document 13: Final Demonstration Script
+
+Filename: `13_Final_Demonstration_Script`
+
+Prepare a practical demonstration sequence for Harshit and Parsh.
+
+Include:
+
+- Introduction.
+- Problem statement.
+- Main user journeys.
+- Harshit's contribution.
+- Parsh's contribution.
+- Graduate scheduling algorithm demonstrations.
+- Firebase service demonstrations.
+- Two-device synchronization demonstration.
+- Security and testing evidence.
+- Emulator-only features and their limitations.
+- Recommended backup screenshots if a live demonstration fails.
+- Conclusion.
+
+Base the contribution descriptions on the proposal, Git history and verified implementation.
+
+Do not invent individual contributions.
+
+### Document 14: Executive QA Summary
+
+Filename: `14_Executive_QA_Summary`
+
+Create a concise one-to-two-page report containing:
+
+- Total unique automated tests executed.
+- Automated pass and failure counts.
+- Manual tests executed.
+- Manual pass and failure counts.
+- Blocked and untested cases.
+- Requirements verified.
+- Unimplemented requirements.
+- Critical defects.
+- High-priority defects.
+- Final readiness verdict.
+- Recommended next actions.
+
+This should allow both developers to understand the project status immediately.
+
+## 22. Evidence master index
+
+Create `evidence/README.md` as the central entry point for all evidence.
+
+It must include:
+
+- Project information.
+- Final tested commit.
+- Testing date.
+- Testing summary.
+- Links to every evidence folder.
+- Links to every generated report.
+- APK location, where available.
+- Links to test logs.
+- Known limitations.
+- Outstanding issues.
+- Instructions for navigating the evidence.
+
+Use relative links so the evidence package remains portable.
+
+Verify all links before completing the task.
+
+## 23. Document quality requirements
+
+All generated documents must:
+
+- Use professional academic formatting.
+- Use simple, clear English.
+- Use consistent headings, fonts and tables.
+- Include page numbers where appropriate.
+- Include genuine screenshots with descriptive captions.
+- Use actual test metrics.
+- Clearly distinguish implementation from verification.
+- Clearly distinguish production Firebase from emulator testing.
+- Identify missing evidence.
+- Avoid exaggerated claims.
+- Avoid unnecessary duplication of screenshots.
+- Contain no exposed passwords or secrets.
+- Be suitable for inclusion with an academic project submission.
+
+Do not claim the application is 100% complete unless every mandatory requirement has been verified.
+
+Do not use estimated percentages as measured test results.
+
+## 24. Final integrity verification
+
+After completing testing and documentation:
+
+1. Compare the final Git status with the original Git status.
+2. Verify that no application source files were modified.
+3. Verify that no existing automated tests were modified.
+4. Verify that no Firebase rules or configuration files were modified.
+5. Verify that no existing user changes were lost.
+6. Verify that no commits, pushes, merges or deployments occurred.
+7. Verify that every newly created permanent deliverable is inside `evidence/`.
+8. Verify that all screenshots are genuine and readable.
+9. Verify that every major requirement has evidence or a documented reason why evidence is unavailable.
+10. Verify that the test counts are accurate and consistent across all reports.
+11. Verify that all document and screenshot references resolve correctly.
+12. Open and inspect generated PDFs, DOCX files and spreadsheets to identify formatting problems.
+13. Check that no files contain exposed credentials.
+
+## 25. Final response
+
+When everything is complete, provide a final summary containing:
+
+- Tested Git commit.
+- Total implemented features.
+- Total verified requirements.
+- Total automated tests and results.
+- Total manual tests and results.
+- Total blocked and untested cases.
+- Number of screenshots captured.
+- Number of documents created.
+- Number and severity of discovered bugs.
+- Unimplemented or partially implemented requirements.
+- Outstanding responsibilities for Harshit.
+- Outstanding responsibilities for Parsh.
+- Release APK status.
+- Evidence folder location.
+- Final submission readiness verdict.
+
+Use one of these final verdicts:
+
+- READY FOR SUBMISSION.
+- READY WITH DOCUMENTED LIMITATIONS.
+- NOT READY — FIXES REQUIRED.
+
+Support the verdict with actual findings.
+
+Your role is final testing, verification, evidence collection and documentation only.
+
+Do not make application changes under any circumstances.
+
+Begin by inspecting the latest main branch, the project requirements and the available testing environment. Then execute the complete testing process and generate all required evidence and documents.

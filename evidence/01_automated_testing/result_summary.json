@@ -1,0 +1,40 @@
+{
+  "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "date": "2026-12-11",
+  "flutterCount": 200,
+  "firebaseCount": 73,
+  "existingUniqueAutomatedTests": 273,
+  "existingPass": 273,
+  "existingFail": 0,
+  "flutterByFile": {
+    "chat_attachment_test.dart": 8,
+    "chat_message_test.dart": 12,
+    "chat_image_view_test.dart": 3,
+    "earliest_deadline_scheduler_test.dart": 12,
+    "focus_timer_test.dart": 3,
+    "room_service_test.dart": 6,
+    "session_notification_test.dart": 8,
+    "course_groups_screen_test.dart": 9,
+    "session_push_notification_test.dart": 21,
+    "notifications_screen_test.dart": 8,
+    "study_group_test.dart": 29,
+    "study_history_test.dart": 2,
+    "study_room_test.dart": 18,
+    "group_chat_screen_test.dart": 10,
+    "study_sessions_screen_test.dart": 10,
+    "session_link_button_test.dart": 3,
+    "room_discovery_screen_test.dart": 10,
+    "study_session_test.dart": 26,
+    "widget_test.dart": 2
+  },
+  "firebaseByFile": {
+    "chat_rules.test.mjs": 14,
+    "focus_timer_rules.test.mjs": 2,
+    "group_rules.test.mjs": 20,
+    "saved_plan_rules.test.mjs": 1,
+    "session_integration.mjs": 9,
+    "session_notifications_integration.mjs": 6,
+    "storage_rules_integration.mjs": 21
+  },
+  "nodeRuntimeCaveat": "Functions declare Node 22; Firebase emulator used host Node 24.22.1. No source/runtime configuration changed."
+}

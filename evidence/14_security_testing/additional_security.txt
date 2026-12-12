@@ -1,0 +1,34 @@
+﻿i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-focusnflow", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test --test-concurrency=1 C:/MAD/proj02/boomers-focusnflow/evidence/_support/additional_security.test.mjs
+[2026-12-11T21:41:48.250Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x6df695fe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L175
+✔ QA profile private data is isolated between owner, second account and signed-out client (2079.4975ms)
+[2026-12-11T21:41:48.399Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x6df69603 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L179
+[2026-12-11T21:41:48.415Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x6df69604 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L179, false for 'update' @ L179
+✔ QA task private data and modifications are isolated between accounts (118.7886ms)
+[2026-12-11T21:41:48.522Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x6df69608 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L199
+[2026-12-11T21:41:48.538Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x6df69609 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L199, false for 'update' @ L199
+✔ QA rooms require sign-in and reject occupancy modification by ordinary clients (123.0506ms)
+✔ QA timer data stays separate across groups and removed members lose access (151.2595ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2684.3217
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

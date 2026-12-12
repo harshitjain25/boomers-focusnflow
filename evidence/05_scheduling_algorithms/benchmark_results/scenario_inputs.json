@@ -1,0 +1,1503 @@
+[
+  {
+    "name": "Normal",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "outline",
+        "title": "outline",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "draft",
+        "title": "draft",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [
+          "outline"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "quiz",
+        "title": "quiz",
+        "dueAt": "2026-12-07T17:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Exact fit",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T17:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 990,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Tight deadline",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T15:30:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 960
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Insufficient time",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 990,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Missing estimate",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "missing",
+        "title": "missing",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 0,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "valid",
+        "title": "valid",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Conflicting deadlines",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T16:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T16:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 960
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Circular prerequisites",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "b"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "a"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Missing prerequisite",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "absent"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Completed prerequisite",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "done",
+        "title": "done",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": true,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "next",
+        "title": "next",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "done"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Multiple prerequisites",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "c",
+        "title": "c",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "a",
+          "b"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Class conflict",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 990
+      },
+      {
+        "weekday": 1,
+        "startMinute": 1050,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Study breaks",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "c",
+        "title": "c",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 60
+  },
+  {
+    "name": "Priority and difficulty",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "low",
+        "title": "low",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 1,
+        "difficulty": 1
+      },
+      {
+        "id": "high",
+        "title": "high",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 3,
+        "difficulty": 3
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 960
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Daily balancing",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-08T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-08T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1020
+      },
+      {
+        "weekday": 2,
+        "startMinute": 960,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Multiple days",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-09T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-09T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "c",
+        "title": "c",
+        "dueAt": "2026-12-09T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1020
+      },
+      {
+        "weekday": 2,
+        "startMinute": 960,
+        "endMinute": 1020
+      },
+      {
+        "weekday": 3,
+        "startMinute": 960,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Overdue",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "old",
+        "title": "old",
+        "dueAt": "2026-12-07T14:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "current",
+        "title": "current",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Beyond horizon",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "future",
+        "title": "future",
+        "dueAt": "2026-12-16T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "No availability",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Invalid windows",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 1000,
+        "endMinute": 900
+      },
+      {
+        "weekday": 1,
+        "startMinute": -1,
+        "endMinute": 30
+      },
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 1500
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Overlapping windows",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "b",
+        "title": "b",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "c",
+        "title": "c",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 960,
+        "endMinute": 1020
+      },
+      {
+        "weekday": 1,
+        "startMinute": 990,
+        "endMinute": 1050
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Large task set and limit",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "task_00",
+        "title": "task_00",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_01",
+        "title": "task_01",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_02",
+        "title": "task_02",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_03",
+        "title": "task_03",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_04",
+        "title": "task_04",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_05",
+        "title": "task_05",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_06",
+        "title": "task_06",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_07",
+        "title": "task_07",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_08",
+        "title": "task_08",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_09",
+        "title": "task_09",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_10",
+        "title": "task_10",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_11",
+        "title": "task_11",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_12",
+        "title": "task_12",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_13",
+        "title": "task_13",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_14",
+        "title": "task_14",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_15",
+        "title": "task_15",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_16",
+        "title": "task_16",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_17",
+        "title": "task_17",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_18",
+        "title": "task_18",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_19",
+        "title": "task_19",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_20",
+        "title": "task_20",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_21",
+        "title": "task_21",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_22",
+        "title": "task_22",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_23",
+        "title": "task_23",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_24",
+        "title": "task_24",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_25",
+        "title": "task_25",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_26",
+        "title": "task_26",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_27",
+        "title": "task_27",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_28",
+        "title": "task_28",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_29",
+        "title": "task_29",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_30",
+        "title": "task_30",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_31",
+        "title": "task_31",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_32",
+        "title": "task_32",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_33",
+        "title": "task_33",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_34",
+        "title": "task_34",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_35",
+        "title": "task_35",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_36",
+        "title": "task_36",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_37",
+        "title": "task_37",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_38",
+        "title": "task_38",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_39",
+        "title": "task_39",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_40",
+        "title": "task_40",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_41",
+        "title": "task_41",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_42",
+        "title": "task_42",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_43",
+        "title": "task_43",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_44",
+        "title": "task_44",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_45",
+        "title": "task_45",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_46",
+        "title": "task_46",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_47",
+        "title": "task_47",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_48",
+        "title": "task_48",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_49",
+        "title": "task_49",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_50",
+        "title": "task_50",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_51",
+        "title": "task_51",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_52",
+        "title": "task_52",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_53",
+        "title": "task_53",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_54",
+        "title": "task_54",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_55",
+        "title": "task_55",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_56",
+        "title": "task_56",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_57",
+        "title": "task_57",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_58",
+        "title": "task_58",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_59",
+        "title": "task_59",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_60",
+        "title": "task_60",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_61",
+        "title": "task_61",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_62",
+        "title": "task_62",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_63",
+        "title": "task_63",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_64",
+        "title": "task_64",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_65",
+        "title": "task_65",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_66",
+        "title": "task_66",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_67",
+        "title": "task_67",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_68",
+        "title": "task_68",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "task_69",
+        "title": "task_69",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 1,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 1080
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Search benefit",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "outline",
+        "title": "outline",
+        "dueAt": "2026-12-07T17:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "practice",
+        "title": "practice",
+        "dueAt": "2026-12-07T17:15:00.000",
+        "durationMinutes": 60,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "draft",
+        "title": "draft",
+        "dueAt": "2026-12-07T17:30:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [
+          "outline"
+        ],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 900,
+        "endMinute": 960
+      },
+      {
+        "weekday": 1,
+        "startMinute": 990,
+        "endMinute": 1050
+      }
+    ],
+    "breakAfterMinutes": 0
+  },
+  {
+    "name": "Search equal baseline",
+    "now": "2026-12-07T15:00:00.000",
+    "tasks": [
+      {
+        "id": "a",
+        "title": "a",
+        "dueAt": "2026-12-07T18:00:00.000",
+        "durationMinutes": 30,
+        "completed": false,
+        "prerequisiteIds": [],
+        "importance": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "weekday": 1,
+        "startMinute": 990,
+        "endMinute": 1020
+      }
+    ],
+    "breakAfterMinutes": 0
+  }
+]

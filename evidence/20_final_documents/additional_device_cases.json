@@ -1,0 +1,401 @@
+[
+  {
+    "name": "Android17 local QA B sign-in succeeds",
+    "feature": "Local demo compatibility",
+    "requirements": "",
+    "prefixes": "ATTACH-004,SESSION-004",
+    "steps": "Install unchanged local-demo APK on API37; sign in fictional B",
+    "actual": "Same APK that failed on Android16 authenticated on Android17; local-only account B visible.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Member downloads and views owner attachment",
+    "feature": "Image attachments",
+    "requirements": "FNF-13-020",
+    "prefixes": "ATTACH-004",
+    "steps": "B joins local group; opens owner message; taps View Image",
+    "actual": "Fictional QA PNG rendered on member device.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Second device sees and accepts revised session",
+    "feature": "Study sessions",
+    "requirements": "FNF-14-019 FNF-16-007",
+    "prefixes": "SESSION-004",
+    "steps": "B opens local sessions after A revision; accepts version2",
+    "actual": "Member saw revised title/version2 and Confirmed 1 accepted; owner received acceptance event.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Recipient gets local session-change notification",
+    "feature": "Notifications",
+    "requirements": "FNF-14-020 FNF-16-017",
+    "prefixes": "INBOX-002",
+    "steps": "B accepts version2; A opens own inbox",
+    "actual": "Owner received Session accepted, version2, 1 unread. Local inbox only; no FCM claim.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Notification read state updates",
+    "feature": "Notifications",
+    "requirements": "",
+    "prefixes": "INBOX-003",
+    "steps": "A marks unread item as read",
+    "actual": "Read badge and 0 unread displayed.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Inbox session link verifies membership",
+    "feature": "Notifications",
+    "requirements": "FNF-16-028 FNF-16-029 FNF-16-030",
+    "prefixes": "INBOX-004",
+    "steps": "A taps Open Study Session from local inbox",
+    "actual": "Membership verified screen with correct title, version2 and 1 participant opened.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Overlapping accepted session is rejected",
+    "feature": "Study sessions",
+    "requirements": "FNF-14-010 FNF-14-012",
+    "prefixes": "SESSION-005",
+    "steps": "B already accepted18:40-19:40; proposes18:55-19:55 and attempts acceptance",
+    "actual": "Request rejected: conflicts with another accepted study session. Original remained Confirmed, new proposal0 accepted.",
+    "env": "Local Firebase emulator",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Malformed email is rejected on release",
+    "feature": "Authentication",
+    "requirements": "FNF-06-005",
+    "prefixes": "AUTH-006",
+    "steps": "Submit not-an-email",
+    "actual": "Enter a valid email address shown; no login.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Incorrect QA password is rejected",
+    "feature": "Authentication",
+    "requirements": "FNF-06-006 FNF-06-015",
+    "prefixes": "AUTH-007",
+    "steps": "Submit existing fictional QA email with deliberately wrong input",
+    "actual": "Firebase auth error shown; session remained signed out; valid login restored afterward.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Duplicate QA registration is rejected",
+    "feature": "Authentication",
+    "requirements": "FNF-06-008",
+    "prefixes": "AUTH-008",
+    "steps": "Register same fictional QA email again",
+    "actual": "Email already in use error; no duplicate account; valid QA account preserved.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Overlapping availability is rejected",
+    "feature": "User profile",
+    "requirements": "FNF-07-011",
+    "prefixes": "PROFILE-003",
+    "steps": "Add second Saturday09:00-11:00 over saved09:00-11:00",
+    "actual": "Overlap validation shown; original single window retained.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Class window adds and removes",
+    "feature": "User profile",
+    "requirements": "FNF-07-007",
+    "prefixes": "PROFILE-004,PROFILE-005,PROFILE-006",
+    "steps": "Add Saturday09:00-11:00 class; save; remove QA-added class; save",
+    "actual": "Class appeared; later No class times added yet displayed and saved.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Class conflict removes all usable planner time",
+    "feature": "User profile",
+    "requirements": "FNF-07-012",
+    "prefixes": "PLANNER-006",
+    "steps": "Add class covering all Saturday availability; generate plan",
+    "actual": "Guidance requested availability outside class times; no conflicting schedule generated. Removed QA-added class afterward.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Group contact can be disabled",
+    "feature": "User profile",
+    "requirements": "FNF-07-005",
+    "prefixes": "PROFILE-002,PROFILE-006",
+    "steps": "Toggle previously enabled group contact off and save",
+    "actual": "Switch visibly off; save succeeded. Only dedicated QA profile changed.",
+    "env": "Live Firebase project",
+    "commit": "d3b31d81f98c55f9de91844ea0cd4e9839402195"
+  },
+  {
+    "name": "Final-main release installs and retains QA data",
+    "feature": "Android release",
+    "requirements": "FNF-18-003 FNF-18-004 FNF-18-008",
+    "prefixes": "BUILD-002",
+    "steps": "Install ba2c4b6 release over prior build; force-stop/relaunch",
+    "actual": "QA Owner A, courses and availability persisted; final binary installed successfully.",
+    "env": "Live Firebase project",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Older saved plan opens without explanation field",
+    "feature": "Advanced planner",
+    "requirements": "FNF-10-021",
+    "prefixes": "ADV-006",
+    "steps": "Open17:28 snapshot saved with d3b31d8 after installing ba2c4b6",
+    "actual": "Legacy QA Draft block opened; missing explanation did not cause error.",
+    "env": "Live Firebase project",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Final-main algorithm-specific explanations render accurately",
+    "feature": "Advanced planner",
+    "requirements": "FNF-10-005 FNF-10-006",
+    "prefixes": "EXPLAIN-001,EXPLAIN-002,EXPLAIN-003",
+    "steps": "Generate from saved fictional tasks; inspect all four algorithms",
+    "actual": "EDF first-fit/deadline417min; Slack1305min at generation; prerequisite complete guidance and bounded high/hard objective/daily60min visible. New unit tests also cover edge cases.",
+    "env": "Live Firebase project",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Saved explanation persists after restart",
+    "feature": "Advanced planner",
+    "requirements": "FNF-10-016 FNF-10-017 FNF-10-018 FNF-10-019",
+    "prefixes": "ADV-007",
+    "steps": "Save bounded plan with explanation, restart, reopen saved plan",
+    "actual": "Why this time text retained in snapshot after restart.",
+    "env": "Live Firebase project",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Editing task and marking incomplete work",
+    "feature": "Study tasks",
+    "requirements": "FNF-08-002 FNF-08-009",
+    "prefixes": "TASK-006",
+    "steps": "Toggle completed Outline incomplete; rename Draft to QA Draft Revised; save",
+    "actual": "Updated title visible and Outline returned to generated schedule.",
+    "env": "Live Firebase project",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Bounded explanation matches prerequisite and break placement",
+    "feature": "Advanced planner",
+    "requirements": "FNF-10-006",
+    "prefixes": "EXPLAIN-004",
+    "steps": "Regenerate after marking Outline incomplete; inspect bounded Draft explanation",
+    "actual": "Outline09:00-09:30, Draft09:40-10:40; explanation correctly describes prerequisite and at least10-minute gap for60-minute break threshold.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Release login and home fit360x640dp",
+    "feature": "Usability",
+    "requirements": "FNF-17-022 FNF-18-005",
+    "prefixes": "UI-001,UI-002",
+    "steps": "Set only temporary emulator720x1280 atdensity320; login QA B",
+    "actual": "Auth controls usable; QA B signed in and home rendered. This samples auth/home only, not every form or font scale.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Landscape home renders and settings restore",
+    "feature": "Usability",
+    "requirements": "FNF-17-023",
+    "prefixes": "UI-003",
+    "steps": "Rotate temporary emulator to landscape; inspect; restore rotation and physical size/density",
+    "actual": "Home and tabs rendered without visible overflow. Original emulator settings and display dimensions restored.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Room filters show empty state and clear correctly",
+    "feature": "Room discovery",
+    "requirements": "FNF-11-005 FNF-11-014",
+    "prefixes": "ROOM-006,ROOM-007",
+    "steps": "Choose8+ seats plusMonitor; inspect thenClear filters",
+    "actual": "0 rooms and No rooms match your filters; clear restored4 sample rooms. Occupancy remains simulated.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Notification denial and grant are handled",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-019",
+    "prefixes": "FCM-001,FCM-002,FCM-003",
+    "steps": "Run existing FCM debug entrypoint; deny then grant Android permission",
+    "actual": "Denied guidance shown; retry grant reached authorized state. Phone notification settings were not changed.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Real FCM device registration succeeds",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-018 FNF-16-038",
+    "prefixes": "FCM-003",
+    "steps": "Enable Push Notifications after grant",
+    "actual": "Device registration successful observed; private installation ID stored only in ignored private file. Screenshot viewport reduced to1080x1000 to keep identifier offscreen.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Real valid foreground notification is received",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-020 FNF-16-025",
+    "prefixes": "FCM-005",
+    "steps": "Send reviewed session payload through Console test dialog only to verified QA emulator",
+    "actual": "Foreground counter1 and Foreground: New study session observed. No campaign published or scheduled; fictional session identifiers do not grant private-session access.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Real malformed foreground payload is rejected",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-026",
+    "prefixes": "FCM-004",
+    "steps": "Send title/body-only test with required session data omitted",
+    "actual": "Invalid payloads1 and Invalid notification payload ignored; no valid foreground count increment.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Repeated logical FCM event is ignored",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-027",
+    "prefixes": "FCM-006",
+    "steps": "Send same eventId again in foreground",
+    "actual": "Foreground remained1; Duplicates ignored increased1.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Background notification and tap work",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-021 FNF-16-023",
+    "prefixes": "FCM-007,FCM-008",
+    "steps": "Home QA app; send same reviewed QA-only payload; tap its notification",
+    "actual": "System notification arrived; Opened1 and Background notification opened event logged.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Terminated-process notification and tap work",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-022 FNF-16-023",
+    "prefixes": "FCM-009,FCM-010,FCM-011",
+    "steps": "Verify QA debug process absent without force-stop; send to same QA target; tap and observe cold launch",
+    "actual": "Notification arrived; final retest logged Terminated-state notification opened with Opened1. Earlier retained-task attempt routed background callback and deduplicated; task removal was not established. Final full-resolution screenshot is primary.",
+    "env": "Real Firebase diagnostic on QA Android17 emulator",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "All three final-main Analytics events arrive in Console",
+    "feature": "Firebase services",
+    "requirements": "FNF-16-033 FNF-16-034 FNF-16-035",
+    "prefixes": "ANALYTICS-005",
+    "steps": "Record final-main phone trigger window18:51:29-18:51:37; cold launch, open planner, generate, save; inspect live DebugView",
+    "actual": "Console showed planner_opened18:51:32, plan_generated18:51:35, plan_saved18:51:37, matching the explicit trigger window. Fresh evidence supersedes earlier unverified observations.",
+    "env": "Live Firebase Analytics; Samsung QA owner A release",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Availability can be removed and restored",
+    "feature": "User profile",
+    "requirements": "FNF-07-006 FNF-10-007",
+    "prefixes": "PROFILE-008,PROFILE-009,PLANNER-007",
+    "steps": "Remove the QA Saturday availability; save; Generate; restore Saturday09:00-11:00 and save",
+    "actual": "Planner showed missing-availability guidance after removal; restored saved availability returned to the profile. Fictional QA settings only.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Availability end before start is rejected",
+    "feature": "User profile",
+    "requirements": "FNF-07-010",
+    "prefixes": "PROFILE-007",
+    "steps": "Try Monday09:00 start and08:00 end",
+    "actual": "Visible end-after-start validation prevented invalid availability.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Planner recommendation opens course groups",
+    "feature": "Advanced planner",
+    "requirements": "FNF-10-015 FNF-12-003",
+    "prefixes": "ADV-009,GROUP-008",
+    "steps": "Use Browse course groups from planner; switch MAD to Computer Vision; search QA group",
+    "actual": "Course-specific list changed; the existing QA group was found under Computer Vision. No recommendation-ranking accuracy beyond course navigation claimed.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Live group and chat persist after final-main restart",
+    "feature": "Course groups and chat",
+    "requirements": "FNF-12-016 FNF-13-014",
+    "prefixes": "GROUP-008,CHAT-010",
+    "steps": "Restart final-main phone; reopen CV QA group and its chat",
+    "actual": "QA group still existed with1/5 membership; prior fictional offline message003 and soft-deletion placeholders remained.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Long task list preserves all25 rows while scrolling",
+    "feature": "Study tasks",
+    "requirements": "FNF-17-031 FNF-17-019",
+    "prefixes": "UI-004,UI-005",
+    "steps": "Create25 authenticated create-only QA C fixtures, then inspect overlapping scrolls through the Android planner",
+    "actual": "All25 task numbers observed across5 scrolls; top/bottom captured. Fixture preparation used REST, not UI creation; no large-input planning latency claimed.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Room cached data is marked unverified offline",
+    "feature": "Room discovery",
+    "requirements": "FNF-11-015 FNF-11-016 FNF-17-027 FNF-17-028",
+    "prefixes": "ROOM-008",
+    "steps": "Disable only QA emulator Wi-Fi/data; inspect Rooms; restore both",
+    "actual": "Cached list remained with Showing cached or unconfirmed data and Current availability is unverified. Restored network; no error injection beyond disconnection.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "GSU reservations button hands off public URL",
+    "feature": "Room discovery",
+    "requirements": "FNF-11-017",
+    "prefixes": "ROOM-009",
+    "steps": "Tap Open GSU Reservations; use signed-out emulator Chrome",
+    "actual": "Chrome address bar showed rooms.library.gsu.edu/reserve/atlanta over secure connection. Booking, campus login and external service availability not tested.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Independent nonmember C cannot enter private timer",
+    "feature": "Shared Focus Timer",
+    "requirements": "FNF-15-003",
+    "prefixes": "GROUP-010",
+    "steps": "Open ownerA QA group as fictional C without joining",
+    "actual": "Only public capacity and Join Group shown; private details/group activities gated. No unauthorized timer content or controls shown.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4"
+  },
+  {
+    "name": "Large local group list preserves all25 filtered rows",
+    "feature": "Course groups",
+    "requirements": "FNF-17-032 FNF-17-019",
+    "prefixes": "UI-006,UI-007",
+    "steps": "Seed25 local-only Admin fixtures; search QA Stress Group; inspect overlapping Android scrolls",
+    "actual": "All25 fictional groups observed in filtered local list; top/bottom captured. Does not verify UI group creation or production scale.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+    "env": "Local Firebase emulator debug build"
+  },
+  {
+    "name": "Availability removal has an accessible label",
+    "feature": "Accessibility",
+    "requirements": "FNF-17-024",
+    "prefixes": "PROFILE-008",
+    "steps": "Inspect Android accessibility node for profile availability remove button",
+    "actual": "Remove button has empty text and empty content-desc; source IconButton has no tooltip. BUG-005. TalkBack spoken output and full accessibility audit not executed.",
+    "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+    "status": "FAIL",
+    "severity": "Low"
+  }
+]

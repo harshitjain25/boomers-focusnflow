@@ -1,0 +1,5 @@
+﻿Resolving dependencies...
+Because focus_n_flow depends on firebase_crashlytics any which doesn't exist (could not find package firebase_crashlytics in cache), version solving failed.
+System.Management.Automation.RemoteException
+Try again without --offline!
+Failed to update packages.

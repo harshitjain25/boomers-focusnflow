@@ -1,0 +1,13 @@
+﻿{
+    "executable":  "C:\\MAD\\flutter\\bin\\flutter.bat",
+    "arguments":  [
+                      "test",
+                      "--no-pub",
+                      "--machine"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211",
+    "startedAt":  "2026-12-11T16:33:02.1728821-05:00",
+    "finishedAt":  "2026-12-11T16:33:13.3153389-05:00",
+    "durationSeconds":  11.139,
+    "exitCode":  0
+}

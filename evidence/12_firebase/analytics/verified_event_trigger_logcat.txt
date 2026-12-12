@@ -1,0 +1,16 @@
+﻿--------- beginning of main
+12-11 17:17:09.771 17739 17820 I FA      : App measurement initialized, version: 198006
+12-11 17:17:09.771 17739 17820 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 17:17:09.771 17739 17820 I FA      : Faster debug mode event logging enabled. To disable, run:
+12-11 17:17:09.771 17739 17820 I FA      :   adb shell setprop debug.firebase.analytics.app .none.
+12-11 17:17:09.788 17739 17820 I FA      : Tag Manager is not found and thus will not be used
+12-11 17:27:46.124 17739 20575 V FA      : Connecting to remote service
+12-11 17:27:46.128 17739 20575 D FA      : Connected to remote service
+12-11 17:27:46.128 17739 20575 V FA      : Processing queued up service tasks: 1
+12-11 17:27:46.129 17739 20575 V FA      : Logging telemetry for logEvent from database
+12-11 17:27:51.129 17739 20575 V FA      : Inactivity, disconnecting from the service
+12-11 17:28:38.304 17739 20851 V FA      : Connecting to remote service
+12-11 17:28:38.308 17739 20851 D FA      : Connected to remote service
+12-11 17:28:38.308 17739 20851 V FA      : Processing queued up service tasks: 1
+12-11 17:28:38.310 17739 20851 V FA      : Logging telemetry for logEvent from database
+12-11 17:28:40.701 17739 20851 V FA      : Logging telemetry for logEvent from database

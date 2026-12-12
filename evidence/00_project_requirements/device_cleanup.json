@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-12T00:27:22.205019+00:00",
+  "appDataCleared": false,
+  "qaPhoneAccount": "A; original user data preserved; user may sign back in normally",
+  "qaEmulatorAccount": "C (live); local B exists only in named demo environment",
+  "localBackendStopped": true,
+  "devices": {
+    "RFCYA0KK83X": {
+      "appHeaderVisible": false,
+      "homeVisible": false,
+      "remainingReversePorts": "",
+      "screenSize": "Physical size: 1440x3120",
+      "density": "Physical density: 600"
+    },
+    "emulator-5554": {
+      "appHeaderVisible": true,
+      "homeVisible": true,
+      "remainingReversePorts": "",
+      "screenSize": "Physical size: 1080x2400",
+      "density": "Physical density: 420"
+    }
+  },
+  "phoneAnalyticsDebugDisabled": true,
+  "phoneAnalyticsLogTagRestoredEmpty": true,
+  "emulatorWifiEnabled": true,
+  "emulatorMobileDataEnabled": true,
+  "localBackendPortsClosed": {
+    "8080": true,
+    "9099": true,
+    "9199": true,
+    "5001": true,
+    "4400": true
+  },
+  "phoneLastScreen": "App Home not observed during final cleanup; no claim about current foreground. Installed release and fictional QA A session were verified earlier. Original user may sign back in normally."
+}

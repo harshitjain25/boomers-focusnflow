@@ -1,0 +1,28 @@
+{
+  "recipient": "Only the QA Android17 emulator installation just registered by this run; private identifier withheld",
+  "recipientIdentifierSHA256": "e3c771e97902b4b2b0a62862dd430059c00b698ee24a53a1e9e072bb10971307",
+  "mode": "Firebase Console targeted test only; never publish or schedule a campaign",
+  "notification": {
+    "title": "FocusNFlow fictional QA test",
+    "body": "Diagnostic message for the dedicated QA emulator only"
+  },
+  "data": {
+    "type": "SESSION_PROPOSED",
+    "eventId": "qa_final_20261211_fg_01",
+    "groupId": "qa_diagnostic_group",
+    "sessionId": "qa_diagnostic_session",
+    "sessionVersion": "1"
+  },
+  "plannedVariants": [
+    "foreground valid payload",
+    "duplicate of the same foreground event",
+    "background notification and tap",
+    "terminated app notification and tap",
+    "invalid payload with missing required data"
+  ],
+  "restrictions": [
+    "No topics, segments, audiences, broadcast, scheduling or campaign publication",
+    "Do not send unless the final test dialog contains only the verified QA installation identifier",
+    "Stop if Console requires production configuration or billing changes"
+  ]
+}

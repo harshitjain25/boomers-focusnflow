@@ -1,0 +1,93 @@
+﻿scenario,algorithm,eligibleTasks,scheduledBeforeDeadline,deadlineCompletionPercent,unscheduledCount,unscheduledMinutes,busiestDayMinutes,dailyWorkload,overlaps,deadlineViolations,prerequisiteViolations,runtimeMedianMicroseconds,searchLimitReached
+Normal,EDF,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,1,103,
+Normal,Slack,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,1,101,
+Normal,Prerequisite-aware,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,0,102,
+Normal,Bounded search,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,0,506,False
+Exact fit,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,94,
+Exact fit,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,94,
+Exact fit,Prerequisite-aware,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,94,
+Exact fit,Bounded search,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,226,False
+Tight deadline,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,91,
+Tight deadline,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,92,
+Tight deadline,Prerequisite-aware,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,91,
+Tight deadline,Bounded search,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,224,False
+Insufficient time,EDF,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,93,
+Insufficient time,Slack,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,95,
+Insufficient time,Prerequisite-aware,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,92,
+Insufficient time,Bounded search,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,247,False
+Missing estimate,EDF,2,1,50.0,1,0,30,{'2026-12-07': 30},0,0,0,94,
+Missing estimate,Slack,2,1,50.0,1,0,30,{'2026-12-07': 30},0,0,0,92,
+Missing estimate,Prerequisite-aware,2,1,50.0,1,0,30,{'2026-12-07': 30},0,0,0,95,
+Missing estimate,Bounded search,2,1,50.0,1,0,30,{'2026-12-07': 30},0,0,0,226,False
+Conflicting deadlines,EDF,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,92,
+Conflicting deadlines,Slack,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,94,
+Conflicting deadlines,Prerequisite-aware,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,92,
+Conflicting deadlines,Bounded search,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,234,False
+Circular prerequisites,EDF,2,2,100.0,0,0,60,{'2026-12-07': 60},0,0,1,92,
+Circular prerequisites,Slack,2,2,100.0,0,0,60,{'2026-12-07': 60},0,0,1,93,
+Circular prerequisites,Prerequisite-aware,2,0,0.0,2,60,0,{},0,0,0,88,
+Circular prerequisites,Bounded search,2,0,0.0,2,60,0,{},0,0,0,175,False
+Missing prerequisite,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,1,89,
+Missing prerequisite,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,1,91,
+Missing prerequisite,Prerequisite-aware,1,0,0.0,1,30,0,{},0,0,0,100,
+Missing prerequisite,Bounded search,1,0,0.0,1,30,0,{},0,0,0,177,False
+Completed prerequisite,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,91,
+Completed prerequisite,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,90,
+Completed prerequisite,Prerequisite-aware,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,90,
+Completed prerequisite,Bounded search,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,227,False
+Multiple prerequisites,EDF,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,97,
+Multiple prerequisites,Slack,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,96,
+Multiple prerequisites,Prerequisite-aware,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,97,
+Multiple prerequisites,Bounded search,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,458,False
+Class conflict,EDF,2,1,50.0,1,60,30,{'2026-12-07': 30},0,0,0,109,
+Class conflict,Slack,2,1,50.0,1,60,30,{'2026-12-07': 30},0,0,0,106,
+Class conflict,Prerequisite-aware,2,1,50.0,1,60,30,{'2026-12-07': 30},0,0,0,106,
+Class conflict,Bounded search,2,1,50.0,1,60,30,{'2026-12-07': 30},0,0,0,271,False
+Study breaks,EDF,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,95,
+Study breaks,Slack,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,94,
+Study breaks,Prerequisite-aware,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,97,
+Study breaks,Bounded search,3,3,100.0,0,0,90,{'2026-12-07': 90},0,0,0,810,False
+Priority and difficulty,EDF,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,89,
+Priority and difficulty,Slack,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,88,
+Priority and difficulty,Prerequisite-aware,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,89,
+Priority and difficulty,Bounded search,2,1,50.0,1,60,60,{'2026-12-07': 60},0,0,0,239,False
+Daily balancing,EDF,2,2,100.0,0,0,60,{'2026-12-07': 60},0,0,0,105,
+Daily balancing,Slack,2,2,100.0,0,0,60,{'2026-12-07': 60},0,0,0,105,
+Daily balancing,Prerequisite-aware,2,2,100.0,0,0,60,{'2026-12-07': 60},0,0,0,111,
+Daily balancing,Bounded search,2,2,100.0,0,0,30,"{'2026-12-07': 30, '2026-12-08': 30}",0,0,0,546,False
+Multiple days,EDF,3,3,100.0,0,0,60,"{'2026-12-07': 60, '2026-12-08': 60, '2026-12-09': 60}",0,0,0,123,
+Multiple days,Slack,3,3,100.0,0,0,60,"{'2026-12-07': 60, '2026-12-08': 60, '2026-12-09': 60}",0,0,0,123,
+Multiple days,Prerequisite-aware,3,3,100.0,0,0,60,"{'2026-12-07': 60, '2026-12-08': 60, '2026-12-09': 60}",0,0,0,129,
+Multiple days,Bounded search,3,3,100.0,0,0,60,"{'2026-12-07': 60, '2026-12-08': 60, '2026-12-09': 60}",0,0,0,1388,False
+Overdue,EDF,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,90,
+Overdue,Slack,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,90,
+Overdue,Prerequisite-aware,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,91,
+Overdue,Bounded search,2,1,50.0,1,30,30,{'2026-12-07': 30},0,0,0,220,False
+Beyond horizon,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,95,
+Beyond horizon,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,93,
+Beyond horizon,Prerequisite-aware,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,92,
+Beyond horizon,Bounded search,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,223,False
+No availability,EDF,1,0,0.0,1,30,0,{},0,0,0,55,
+No availability,Slack,1,0,0.0,1,30,0,{},0,0,0,55,
+No availability,Prerequisite-aware,1,0,0.0,1,30,0,{},0,0,0,56,
+No availability,Bounded search,1,0,0.0,1,30,0,{},0,0,0,115,False
+Invalid windows,EDF,1,0,0.0,1,30,0,{},0,0,0,75,
+Invalid windows,Slack,1,0,0.0,1,30,0,{},0,0,0,75,
+Invalid windows,Prerequisite-aware,1,0,0.0,1,30,0,{},0,0,0,74,
+Invalid windows,Bounded search,1,0,0.0,1,30,0,{},0,0,0,149,False
+Overlapping windows,EDF,3,2,66.66666666666667,1,30,90,{'2026-12-07': 90},0,0,0,109,
+Overlapping windows,Slack,3,2,66.66666666666667,1,30,90,{'2026-12-07': 90},0,0,0,107,
+Overlapping windows,Prerequisite-aware,3,2,66.66666666666667,1,30,90,{'2026-12-07': 90},0,0,0,111,
+Overlapping windows,Bounded search,3,2,66.66666666666667,1,30,90,{'2026-12-07': 90},0,0,0,510,False
+Large task set and limit,EDF,70,70,100.0,0,0,70,{'2026-12-07': 70},0,0,0,318,
+Large task set and limit,Slack,70,70,100.0,0,0,70,{'2026-12-07': 70},0,0,0,321,
+Large task set and limit,Prerequisite-aware,70,70,100.0,0,0,70,{'2026-12-07': 70},0,0,0,300,
+Large task set and limit,Bounded search,70,70,100.0,0,0,70,{'2026-12-07': 70},0,0,0,9862935,True
+Search benefit,EDF,3,2,66.66666666666667,1,60,60,{'2026-12-07': 60},0,0,0,109,
+Search benefit,Slack,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,0,110,
+Search benefit,Prerequisite-aware,3,2,66.66666666666667,1,60,60,{'2026-12-07': 60},0,0,0,107,
+Search benefit,Bounded search,3,3,100.0,0,0,120,{'2026-12-07': 120},0,0,0,493,False
+Search equal baseline,EDF,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,90,
+Search equal baseline,Slack,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,95,
+Search equal baseline,Prerequisite-aware,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,94,
+Search equal baseline,Bounded search,1,1,100.0,0,0,30,{'2026-12-07': 30},0,0,0,222,False

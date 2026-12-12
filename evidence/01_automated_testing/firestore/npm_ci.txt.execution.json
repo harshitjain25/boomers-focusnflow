@@ -1,0 +1,14 @@
+﻿{
+    "executable":  "C:\\Program Files\\nodejs\\npm.cmd",
+    "arguments":  [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211\\test\\firestore_rules",
+    "startedAt":  "2026-12-11T16:31:25.2607143-05:00",
+    "finishedAt":  "2026-12-11T16:31:32.5080880-05:00",
+    "durationSeconds":  7.243,
+    "exitCode":  0
+}

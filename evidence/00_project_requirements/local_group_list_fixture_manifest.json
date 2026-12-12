@@ -1,0 +1,9 @@
+{
+  "project": "demo-focusnflow",
+  "host": "127.0.0.1:8080",
+  "fixtureCount": 25,
+  "names": "QA Stress Group 01 through QA Stress Group 25",
+  "course": "qa-cv",
+  "origin": "Local Admin SDK fixture setup; does not verify UI group creation",
+  "createdThisInvocation": 25
+}

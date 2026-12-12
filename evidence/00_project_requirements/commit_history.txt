@@ -1,0 +1,71 @@
+﻿d3b31d8 | Harshit Jain | 2026-12-11 | Merge pull request #26 from harshitjain25/harshit/shared-focus-timer
+dddbc47 | Harshit Jain | 2026-12-11 | Merge pull request #25 from harshitjain25/harshit/final-planner-integrations
+1c3b0df | Harshit Jain | 2026-12-11 | Complete study planner and Firebase integrations
+55b1207 | Harshit Jain | 2026-12-11 | Implement synchronized shared focus timer
+788d1c0 | Parsh Jadon | 2026-12-11 | Merge pull request #24 from harshitjain25/parsh/fcm-notifications
+ab73c6a | Parsh Jadon | 2026-12-11 | Add session notification Cloud Function and integration tests
+7d68fb2 | Parsh Jadon | 2026-12-11 | Document final FCM implementation and 260 passing automated tests
+d626423 | Parsh Jadon | 2026-12-11 | Implement secure notification deep linking with live membership verification and navigation tests
+592d00b | Parsh Jadon | 2026-12-11 | Implement FCM payload validation event deduplication and secure session link authorization
+63191b5 | Parsh Jadon | 2026-12-11 | Implement Android Firebase Cloud Messaging registration and push notification diagnostic demo
+f30c5dd | Parsh Jadon | 2026-12-11 | Merge pull request #23 from harshitjain25/parsh/chat-image-attachments
+20d95fa | Parsh Jadon | 2026-12-11 | Complete group chat image attachment integration and restore notification security rules
+ceae173 | Parsh Jadon | 2026-12-10 | Integrate secure image attachments into group chat with upload progress and private image viewing
+262f203 | Harshit Jain | 2026-12-10 | Merge pull request #22 from harshitjain25/harshit/scheduler-sensitivity
+dc193f1 | Harshit Jain | 2026-12-10 | Add sensitivity analysis for study scheduling scenarios
+703f6a1 | Parsh Jadon | 2026-12-10 | Implement secure image attachment service and verify storage immutability
+cb21346 | Harshit Jain | 2026-12-10 | Merge pull request #21 from harshitjain25/harshit/deadline-risk
+c2f86a0 | Harshit Jain | 2026-12-10 | Add deadline risk indicators to study planner
+1280b5f | Parsh Jadon | 2026-12-10 | Add secure Cloud Storage emulator configuration and attachment access tests
+3eab160 | Harshit Jain | 2026-12-10 | Merge pull request #20 from harshitjain25/harshit/task-priority
+bbdaadc | Harshit Jain | 2026-12-10 | Add importance and difficulty aware task scheduling
+972cce1 | Parsh Jadon | 2026-12-10 | Merge pull request #19 from harshitjain25/parsh/session-notifications
+c23de45 | Parsh Jadon | 2026-12-10 | Implement real-time session notification inbox with unread tracking and membership protection
+9c80f17 | Harshit Jain | 2026-12-10 | Merge pull request #18 from harshitjain25/harshit/scheduler-daily-load
+040f966 | Harshit Jain | 2026-12-10 | Optimize bounded scheduling for daily workload balancing
+b7ea8b3 | Parsh Jadon | 2026-12-10 | Merge pull request #17 from harshitjain25/parsh/session-scheduling
+dba3f98 | Parsh Jadon | 2026-12-09 | Implement study session scheduling UI and isolated Firebase emulator demo
+fb6a2dd | Harshit Jain | 2026-12-09 | Merge pull request #16 from harshitjain25/harshit/scheduler-breaks
+4f68780 | Harshit Jain | 2026-12-09 | Add study break preferences to bounded scheduling
+ec992ef | Parsh Jadon | 2026-12-09 | Implement conflict-free group session scheduling with Cloud Functions and transactional reservations
+b7aa2e0 | Harshit Jain | 2026-12-09 | Merge pull request #15 from harshitjain25/parsh/group-chat
+ccd4c1a | Parsh Jadon | 2026-12-09 | Implement real-time group chat UI with offline delivery and membership access controls
+4db381b | Parsh Jadon | 2026-12-09 | Implement secure group chat backend with UTC timestamps and offline messaging tests
+ac877ee | Parsh Jadon | 2026-12-09 | Merge pull request #14 from harshitjain25/parsh/course-groups
+ebcabe4 | Parsh Jadon | 2026-12-09 | Implement course groups UI, membership controls and widget tests
+9e1a98e | Parsh Jadon | 2026-12-09 | Remove accidental gitignore entry
+887e09c | Parsh Jadon | 2026-12-09 | Preserve credential and build file exclusions
+483a8f7 | Parsh Jadon | 2026-12-09 | Implement atomic group membership operations and Firestore security tests
+2df870b | Parsh Jadon | 2026-12-09 | Add course and study group models, discovery service and unit tests
+f4b3d20 | Parsh Jadon | 2026-12-09 | Merge pull request #12 from harshitjain25/parsh/room-discovery
+fa8c790 | Parsh Jadon | 2026-12-09 | Implement room discovery UI and fix occupancy accessibility semantics
+c2d762a | Parsh Jadon | 2026-12-09 | Merge remote-tracking branch 'origin/main' into parsh/room-discovery
+3c1c3c5 | Harshit Jain | 2026-12-09 | Merge pull request #11 from harshitjain25/harshit/scheduler-class-blocks
+d49d04f | Harshit Jain | 2026-12-09 | Exclude class times from study schedules
+d7f5efc | Harshit Jain | 2026-12-09 | Merge pull request #10 from harshitjain25/harshit/bounded-study-scheduler
+e1b4bd0 | Harshit Jain | 2026-12-09 | Add bounded search to study scheduling
+4cc3562 | Parsh Jadon | 2026-12-09 | Merge remote-tracking branch 'origin/main' into parsh/room-discovery
+af6a96c | Parsh Jadon | 2026-12-09 | Restore Flutter build exclusions alongside credential protection
+a155b87 | Parsh Jadon | 2026-12-09 | Add authenticated read-only access for study rooms
+cd88421 | Parsh Jadon | 2026-12-09 | Protect private credentials and Firebase emulator files
+e717ce1 | Harshit Jain | 2026-12-09 | Merge pull request #9 from harshitjain25/harshit/scheduler-prerequisites
+d3b454e | Harshit Jain | 2026-12-09 | Enforce prerequisites in study scheduling
+25c5548 | Parsh Jadon | 2026-12-09 | Add Firestore room service with real-time streams and parsing tests
+1e5d516 | Parsh Jadon | 2026-12-09 | Add study room model, occupancy validation and unit tests
+da2573f | Harshit Jain | 2026-12-07 | Merge pull request #8 from harshitjain25/harshit/task-prerequisites
+8f1cd5d | Harshit Jain | 2026-12-07 | Save task prerequisites in the study planner
+90c933a | Harshit Jain | 2026-12-07 | Merge pull request #7 from harshitjain25/harshit/slack-scheduler
+ad5b416 | Harshit Jain | 2026-12-07 | Compare earliest-deadline and slack-priority schedules
+108f8d1 | Harshit Jain | 2026-12-07 | Merge pull request #6 from harshitjain25/harshit/earliest-deadline-scheduler
+85d315e | Harshit Jain | 2026-12-07 | Add earliest-deadline study scheduler
+383e542 | Harshit Jain | 2026-12-07 | Merge pull request #5 from harshitjain25/harshit/study-planner
+392fcd1 | Harshit Jain | 2026-12-07 | Add private study planner task management
+17ca8b1 | Harshit Jain | 2026-12-05 | Merge pull request #4 from harshitjain25/harshit/navigation
+7d5767b | Harshit Jain | 2026-12-05 | Implement personalized dashboard and main navigation
+ba2469a | Harshit Jain | 2026-11-28 | Merge pull request #3 from harshitjain25/harshit/user-profile
+ade029f | Harshit Jain | 2026-11-28 | Implement Firestore user profiles and study availability
+9f52cf1 | Harshit Jain | 2026-11-28 | Merge pull request #2 from harshitjain25/harshit/authentication
+0c86a6d | Harshit Jain | 2026-11-28 | Implement Firebase authentication and session management
+cde2743 | Harshit Jain | 2026-11-24 | Merge pull request #1 from harshitjain25/harshit/firebase-foundation
+c9d4a67 | Harshit Jain | 2026-11-24 | Configure Firebase foundation for FocusNFlow
+e180f52 | Harshit Jain | 2026-11-21 | Initialize FocusNFlow Flutter app

@@ -1,0 +1,14 @@
+﻿{
+    "executable":  "C:\\Program Files\\nodejs\\npm.cmd",
+    "arguments":  [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                  ],
+    "workingDirectory":  "C:\\Users\\parsh\\AppData\\Local\\Temp\\focusnflow-final-qa-20261211\\functions_sessions",
+    "startedAt":  "2026-12-11T16:31:55.7764980-05:00",
+    "finishedAt":  "2026-12-11T16:31:57.9593075-05:00",
+    "durationSeconds":  2.18,
+    "exitCode":  0
+}

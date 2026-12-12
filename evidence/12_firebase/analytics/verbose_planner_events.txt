@@ -1,0 +1,6 @@
+﻿--------- beginning of main
+12-11 17:17:09.771 17739 17820 I FA      : App measurement initialized, version: 198006
+12-11 17:17:09.771 17739 17820 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 17:17:09.771 17739 17820 I FA      : Faster debug mode event logging enabled. To disable, run:
+12-11 17:17:09.771 17739 17820 I FA      :   adb shell setprop debug.firebase.analytics.app .none.
+12-11 17:17:09.788 17739 17820 I FA      : Tag Manager is not found and thus will not be used

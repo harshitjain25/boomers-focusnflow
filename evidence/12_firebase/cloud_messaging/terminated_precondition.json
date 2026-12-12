@@ -1,0 +1,6 @@
+﻿{
+    "at":  "2026-12-11T18:43:15.3084039-05:00",
+    "qaDiagnosticProcessAbsent":  true,
+    "method":  "Home then kill QA debuggable app own process; not force-stop",
+    "environment":  "QA Android17 emulator"
+}

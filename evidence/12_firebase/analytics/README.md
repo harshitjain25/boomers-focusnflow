@@ -1,0 +1,27 @@
+# analytics
+
+Evidence is scoped to verified main ba2c4b6. See the [master index](../../README.md).
+
+- [ANALYTICS-001_planner_debug_events_triggered.png](ANALYTICS-001_planner_debug_events_triggered.png)
+- [ANALYTICS-002_console_debugview_observed.png](ANALYTICS-002_console_debugview_observed.png)
+- [ANALYTICS-002_console_debugview_observed_lossless_png.png](ANALYTICS-002_console_debugview_observed_lossless_png.png)
+- [ANALYTICS-003_console_debugview_clean.png](ANALYTICS-003_console_debugview_clean.png)
+- [ANALYTICS-003_console_debugview_clean_lossless_png.png](ANALYTICS-003_console_debugview_clean_lossless_png.png)
+- [ANALYTICS-004_final_debugview_observation.jpg](ANALYTICS-004_final_debugview_observation.jpg)
+- [ANALYTICS-004_final_debugview_observation_lossless_png.png](ANALYTICS-004_final_debugview_observation_lossless_png.png)
+- [ANALYTICS-005_fresh_final_main_events_correlated.jpg](ANALYTICS-005_fresh_final_main_events_correlated.jpg)
+- [ANALYTICS-005_fresh_final_main_events_correlated_lossless_png.png](ANALYTICS-005_fresh_final_main_events_correlated_lossless_png.png)
+- [ANALYTICS-006_plan_generated_parameters.jpg](ANALYTICS-006_plan_generated_parameters.jpg)
+- [ANALYTICS-006_plan_generated_parameters_lossless_png.png](ANALYTICS-006_plan_generated_parameters_lossless_png.png)
+- [ANALYTICS-007_planner_opened_console.jpg](ANALYTICS-007_planner_opened_console.jpg)
+- [ANALYTICS-007_planner_opened_console_lossless_png.png](ANALYTICS-007_planner_opened_console_lossless_png.png)
+- [app_analytics_logcat.txt](app_analytics_logcat.txt)
+- [app_analytics_logcat.txt.execution.json](app_analytics_logcat.txt.execution.json)
+- [final_event_console_correlation.json](final_event_console_correlation.json)
+- [final_event_trigger_window.json](final_event_trigger_window.json)
+- [original_debug_app_property.txt](original_debug_app_property.txt)
+- [original_fa_log_tag.txt](original_fa_log_tag.txt)
+- [verbose_planner_events.txt](verbose_planner_events.txt)
+- [verbose_planner_events.txt.execution.json](verbose_planner_events.txt.execution.json)
+- [verified_event_trigger_logcat.txt](verified_event_trigger_logcat.txt)
+- [verified_event_trigger_logcat.txt.execution.json](verified_event_trigger_logcat.txt.execution.json)

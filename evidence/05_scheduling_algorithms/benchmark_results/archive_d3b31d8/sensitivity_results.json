@@ -1,0 +1,23 @@
+[
+  {
+    "label": "20% shorter tasks",
+    "scheduled": 3,
+    "unscheduled": 0,
+    "peakMinutes": 96,
+    "hitLimit": false
+  },
+  {
+    "label": "20% longer tasks",
+    "scheduled": 2,
+    "unscheduled": 1,
+    "peakMinutes": 108,
+    "hitLimit": false
+  },
+  {
+    "label": "20% less study availability",
+    "scheduled": 2,
+    "unscheduled": 1,
+    "peakMinutes": 90,
+    "hitLimit": false
+  }
+]

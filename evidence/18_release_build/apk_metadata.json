@@ -1,0 +1,11 @@
+﻿{
+    "commit":  "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+    "file":  "FocusNFlow_ba2c4b6_release_PRIVATE.apk",
+    "bytes":  57696278,
+    "sha256":  "8CA6441A533588B01941188663E8C5014985F9654483E0D33D1E26D0A98BE9EF",
+    "package":  "com.example.focus_n_flow",
+    "version":  "1.0.0+1",
+    "mode":  "release",
+    "signing":  "Existing debug signing configuration",
+    "privacy":  "Ignored local/private course artifact; contains Firebase client configuration"
+}

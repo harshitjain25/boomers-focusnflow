@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-12T00:50:02.956854+00:00",
+  "stagedFileCountBeforeThisReportRefresh": 407,
+  "sourceEvidenceFilesCompared": 399,
+  "unexpectedByteChanges": [],
+  "allowedSharingOnlyChanges": [
+    "evidence/11_shared_focus_timer/synchronization/README.md",
+    "evidence/18_release_build/README.md",
+    "evidence/README.md"
+  ],
+  "volatileLogSnapshots": [
+    {
+      "file": "evidence/00_project_requirements/qa_android17_emulator_stdout.txt",
+      "scope": "Authentic prefix snapshot; running emulator appended stdout after export"
+    }
+  ],
+  "portableLinkErrors": [],
+  "publicImageFiles": 159,
+  "pdfReports": 11,
+  "xlsxRegisters": 3,
+  "lineEndingPreservation": "Git attributes disable text conversion; staged bytes match export files. All screenshots/PDFs/workbooks retain original bytes. Root README/git settings/hooks are new sharing metadata.",
+  "result": "PASS"
+}

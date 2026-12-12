@@ -1,0 +1,12 @@
+{
+  "12_firebase/FBASE-001_console_overview_spark_lossless_png.png": "12_firebase/FBASE-001_console_overview_spark.png",
+  "12_firebase/analytics/ANALYTICS-002_console_debugview_observed_lossless_png.png": "12_firebase/analytics/ANALYTICS-002_console_debugview_observed.png",
+  "12_firebase/analytics/ANALYTICS-003_console_debugview_clean_lossless_png.png": "12_firebase/analytics/ANALYTICS-003_console_debugview_clean.png",
+  "12_firebase/crashlytics/CRASH-001_existing_controlled_test_event_lossless_png.png": "12_firebase/crashlytics/CRASH-001_existing_controlled_test_event.jpg",
+  "12_firebase/remote_config/CONFIG-001_live_planner_tips_true_lossless_png.png": "12_firebase/remote_config/CONFIG-001_live_planner_tips_true.png",
+  "12_firebase/remote_config/CONFIG-002_parameter_true_version_5_lossless_png.png": "12_firebase/remote_config/CONFIG-002_parameter_true_version_5.png",
+  "12_firebase/analytics/ANALYTICS-004_final_debugview_observation_lossless_png.png": "12_firebase/analytics/ANALYTICS-004_final_debugview_observation.jpg",
+  "12_firebase/analytics/ANALYTICS-005_fresh_final_main_events_correlated_lossless_png.png": "12_firebase/analytics/ANALYTICS-005_fresh_final_main_events_correlated.jpg",
+  "12_firebase/analytics/ANALYTICS-006_plan_generated_parameters_lossless_png.png": "12_firebase/analytics/ANALYTICS-006_plan_generated_parameters.jpg",
+  "12_firebase/analytics/ANALYTICS-007_planner_opened_console_lossless_png.png": "12_firebase/analytics/ANALYTICS-007_planner_opened_console.jpg"
+}

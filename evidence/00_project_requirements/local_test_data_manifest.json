@@ -1,0 +1,14 @@
+{
+  "environment": "Local Firebase emulator",
+  "project": "demo-focusnflow",
+  "group": "qa-session-group",
+  "name": "QA Local Session Group",
+  "capacity": 2,
+  "courseId": "qa-cv",
+  "accounts": {
+    "A": "owner",
+    "B": "joining member",
+    "C": "nonmember"
+  },
+  "fixtureOrigin": "Local Admin SDK seeding; does not count as UI creation verification"
+}

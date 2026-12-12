@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-12T00:34:31.074367+00:00",
+  "originalHead": "55b12073f8fc4d7d26178afd2c7d73d255898ec8",
+  "expectedOriginalHead": "55b12073f8fc4d7d26178afd2c7d73d255898ec8",
+  "originalBranch": "harshit/shared-focus-timer",
+  "originalTrackedFileBaselineCount": 213,
+  "trackedFileHashChanges": [],
+  "missingTrackedFiles": [],
+  "initialTrackedStatus": [
+    " M linux/flutter/generated_plugin_registrant.cc",
+    " M linux/flutter/generated_plugins.cmake",
+    " M macos/Flutter/GeneratedPluginRegistrant.swift",
+    " M windows/flutter/generated_plugin_registrant.cc",
+    " M windows/flutter/generated_plugins.cmake"
+  ],
+  "finalTrackedStatus": [
+    " M linux/flutter/generated_plugin_registrant.cc",
+    " M linux/flutter/generated_plugins.cmake",
+    " M macos/Flutter/GeneratedPluginRegistrant.swift",
+    " M windows/flutter/generated_plugin_registrant.cc",
+    " M windows/flutter/generated_plugins.cmake"
+  ],
+  "trackedStatusPreserved": true,
+  "finalUntrackedStatus": [
+    "?? evidence/"
+  ],
+  "isolatedHead": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "lastFetchedOriginMain": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "finalMainMatchesTestedCommit": true,
+  "isolatedStatus": " M linux/flutter/generated_plugin_registrant.cc\n M linux/flutter/generated_plugin_registrant.h\n M linux/flutter/generated_plugins.cmake\n M macos/Flutter/GeneratedPluginRegistrant.swift\n M windows/flutter/generated_plugin_registrant.cc\n M windows/flutter/generated_plugin_registrant.h\n M windows/flutter/generated_plugins.cmake",
+  "actions": "Latest main pulled with fast-forward in isolated checkout; final fetch only. No app edits, commits, pushes, merges, rule deployments or billing changes performed by QA agent.",
+  "scope": "Comparison covers every original tracked baseline file; new permanent QA deliverables are under evidence."
+}

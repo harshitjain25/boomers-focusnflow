@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-12T00:35:23.916514+00:00",
+  "relativeLinksChecked": 616,
+  "brokenLinks": [],
+  "consistencyErrors": [],
+  "uniqueAutomatedPass": 278,
+  "interactivePass": 90,
+  "interactiveFail": 4,
+  "requirementsByStatus": {
+    "BLOCKED": 9,
+    "PASS": 272,
+    "NOT IMPLEMENTED": 3,
+    "NOT TESTED": 10,
+    "FAIL": 3
+  },
+  "distinctCapturePixelHashes": 150,
+  "imageFiles": 160,
+  "reportFamilies": 14,
+  "pdfPages": {
+    "01_Final_Testing_Report.pdf": 4,
+    "04_Graduate_Scheduler_Evaluation_Report.pdf": 3,
+    "05_Firebase_Integration_and_Security_Report.pdf": 3,
+    "06_Two_Device_Synchronization_Report.pdf": 2,
+    "08_Screenshot_Evidence_Index.pdf": 10,
+    "09_Installation_and_Testing_Guide.pdf": 2,
+    "10_Release_Verification_Report.pdf": 2,
+    "11_Project_Technical_Documentation.pdf": 3,
+    "12_Final_Submission_Readiness_Checklist.pdf": 2,
+    "13_Final_Demonstration_Script.pdf": 1,
+    "14_Executive_QA_Summary.pdf": 1
+  },
+  "workbooks": 3,
+  "workbookFormulaErrors": [],
+  "secretScanPublicTextContainers": 209,
+  "secretFindings": [],
+  "privateApkInspection": [
+    {
+      "file": "FocusNFlow_ba2c4b6_controlled_crash_debug_PRIVATE.apk",
+      "bytes": 178941948,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    },
+    {
+      "file": "FocusNFlow_ba2c4b6_fcm_debug_PRIVATE.apk",
+      "bytes": 162111077,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    },
+    {
+      "file": "FocusNFlow_ba2c4b6_local_demo_debug_PRIVATE.apk",
+      "bytes": 162111077,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    },
+    {
+      "file": "FocusNFlow_ba2c4b6_release_PRIVATE.apk",
+      "bytes": 57696278,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    },
+    {
+      "file": "FocusNFlow_d3b31d8_local_demo_debug_PRIVATE.apk",
+      "bytes": 162111077,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    },
+    {
+      "file": "FocusNFlow_d3b31d8_release_PRIVATE.apk",
+      "bytes": 57614358,
+      "containsClientKeyPattern": true,
+      "distribution": "Ignored private artifact; never publish to GitHub"
+    }
+  ],
+  "privateScanScope": "Known QA passwords/long private identifiers plus key/JWT/private-key/token patterns. Not a guarantee against all secret types. Screenshot privacy reviewed separately."
+}

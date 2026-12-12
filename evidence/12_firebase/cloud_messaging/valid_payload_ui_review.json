@@ -1,0 +1,18 @@
+{
+  "observedFields": [
+    "text field (edit) (settable, string) Custom data key Description: Key Value: type",
+    "text field (edit) (settable, string) Custom data value Description: Value Value: SESSION_PROPOSED",
+    "text field (edit) (settable, string) Custom data key Description: Key Value: eventId",
+    "text field (edit) (settable, string) Custom data value Description: Value Value: qa_final_20261211_fg_01",
+    "text field (edit) (settable, string) Custom data key Description: Key Value: groupId",
+    "text field (edit) (settable, string) Custom data value Description: Value Value: qa_diagnostic_group",
+    "text field (edit) (settable, string) Custom data key Description: Key Value: sessionId",
+    "text field (edit) (settable, string) Custom data value Description: Value Value: qa_diagnostic_session",
+    "text field (edit) (settable, string) Custom data key Description: Key Value: sessionVersion",
+    "text field (edit) (settable, string) Custom data value Description: Value Value: 1",
+    "text field (edit) (settable, string) Custom data key Description: Key",
+    "text field (edit) (settable, string) Custom data value Description: Value"
+  ],
+  "allPreparedValuesVerified": true,
+  "campaignPublished": false
+}

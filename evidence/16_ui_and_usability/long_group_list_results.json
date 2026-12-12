@@ -1,0 +1,164 @@
+{
+  "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "environment": "Local Firebase emulator debug build on Android17 QA emulator",
+  "fixturePreparation": "Local Admin SDK create-only, not UI group creation evidence",
+  "startedAt": "2026-12-12T00:21:06.972669+00:00",
+  "finishedAt": "2026-12-12T00:21:44.312432+00:00",
+  "uniqueGroupRowsObserved": 25,
+  "observedNumbers": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "scrollObservations": [
+    {
+      "step": 0,
+      "visibleFictionalGroupNumbers": [
+        "01",
+        "02"
+      ]
+    },
+    {
+      "step": 1,
+      "visibleFictionalGroupNumbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "step": 2,
+      "visibleFictionalGroupNumbers": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "step": 3,
+      "visibleFictionalGroupNumbers": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "step": 4,
+      "visibleFictionalGroupNumbers": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "step": 5,
+      "visibleFictionalGroupNumbers": [
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "step": 6,
+      "visibleFictionalGroupNumbers": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "step": 7,
+      "visibleFictionalGroupNumbers": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ]
+    },
+    {
+      "step": 8,
+      "visibleFictionalGroupNumbers": [
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "step": 9,
+      "visibleFictionalGroupNumbers": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "step": 10,
+      "visibleFictionalGroupNumbers": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "step": 11,
+      "visibleFictionalGroupNumbers": [
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ]
+    },
+    {
+      "step": 12,
+      "visibleFictionalGroupNumbers": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    }
+  ],
+  "result": "PASS",
+  "scope": "25-row filtered list rendering, scrolling and row preservation; no production group data changed"
+}

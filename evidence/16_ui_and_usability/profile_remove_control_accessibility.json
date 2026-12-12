@@ -1,0 +1,14 @@
+{
+  "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "screen": "QA A profile with one Saturday availability and no classes",
+  "observation": "Unlabelled clickable buttons in actual Android accessibility tree",
+  "controls": [
+    {
+      "class": "android.widget.Button",
+      "bounds": "[1080,1823][1260,2003]",
+      "accessibleText": "",
+      "accessibleDescription": ""
+    }
+  ],
+  "limitation": "TalkBack spoken output not tested"
+}

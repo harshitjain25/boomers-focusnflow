@@ -1,0 +1,4 @@
+{"at":"2026-12-11T23:41:14.079Z","label":"Duplicate logical foreground event","soleTarget":"Verified QA Android17 emulator","sameLogicalEventId":"qa_final_20261211_fg_01","testOnly":true,"published":false}
+{"at":"2026-12-11T23:41:47.178Z","label":"Background delivery and notification tap","soleTarget":"Verified QA Android17 emulator","sameLogicalEventId":"qa_final_20261211_fg_01","testOnly":true,"published":false}
+{"at":"2026-12-11T23:43:19.652Z","label":"Terminated-process delivery and initial-message tap","soleTarget":"Verified QA Android17 emulator","sameLogicalEventId":"qa_final_20261211_fg_01","testOnly":true,"published":false}
+{"at":"2026-12-11T23:47:01.410Z","label":"Repeated killed-process delivery for visual evidence; task removal not claimed","soleTarget":"Verified QA Android17 emulator","sameLogicalEventId":"qa_final_20261211_fg_01","testOnly":true,"published":false}

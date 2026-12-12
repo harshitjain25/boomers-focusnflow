@@ -1,0 +1,86 @@
+﻿i  emulators: Starting emulators: auth, functions, firestore, storage
+i  emulators: Detected demo project ID "demo-focusnflow", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  functions: Watching "C:\Users\parsh\AppData\Local\Temp\focusnflow-final-qa-20261211\functions_sessions" for Cloud Functions...
+!  functions: Your requested "node" version "22" doesn't match your global version "24". Using node@24 from host.
+Serving at port 8747
+
++  functions: Loaded functions definitions from source: processSessionRequest, notifySessionChange.
++  functions[us-central1-processSessionRequest]: firestore function initialized.
++  functions[us-central1-notifySessionChange]: firestore function initialized.
+
+[90m┌─────────────────────────────────────────────────────────────┐[39m
+[90m│[39m ✔  All emulators ready! It is now safe to connect your app. [90m│[39m
+[90m│[39m i  View Emulator UI at http://127.0.0.1:4000/               [90m│[39m
+[90m└─────────────────────────────────────────────────────────────┘[39m
+
+[90m┌────────────────[39m[90m┬────────────────[39m[90m┬─────────────────────────────────┐[39m
+[90m│[39m[33m Emulator       [39m[90m│[39m[33m Host:Port      [39m[90m│[39m[33m View in Emulator UI             [39m[90m│[39m
+[90m├────────────────[39m[90m┼────────────────[39m[90m┼─────────────────────────────────┤[39m
+[90m│[39m Authentication [90m│[39m 127.0.0.1:9099 [90m│[39m http://127.0.0.1:4000/auth      [90m│[39m
+[90m├────────────────[39m[90m┼────────────────[39m[90m┼─────────────────────────────────┤[39m
+[90m│[39m Functions      [90m│[39m 127.0.0.1:5001 [90m│[39m http://127.0.0.1:4000/functions [90m│[39m
+[90m├────────────────[39m[90m┼────────────────[39m[90m┼─────────────────────────────────┤[39m
+[90m│[39m Firestore      [90m│[39m 127.0.0.1:8080 [90m│[39m http://127.0.0.1:4000/firestore [90m│[39m
+[90m├────────────────[39m[90m┼────────────────[39m[90m┼─────────────────────────────────┤[39m
+[90m│[39m Storage        [90m│[39m 127.0.0.1:9199 [90m│[39m http://127.0.0.1:4000/storage   [90m│[39m
+[90m└────────────────[39m[90m┴────────────────[39m[90m┴─────────────────────────────────┘[39m
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500, 9150
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 172.3242ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'qa-session-group',
+>    sessionId: 'H3ZDcCmesbu8sFb7y4BV',
+>    status: 'processed',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 144.3161ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 85.1287ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'qa-session-group',
+>    sessionId: 'H3ZDcCmesbu8sFb7y4BV',
+>    status: 'processed',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 57.9491ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 73.4096ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'qa-session-group',
+>    sessionId: 'H3ZDcCmesbu8sFb7y4BV',
+>    status: 'processed',
+>    notificationCount: 0
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 59.8747ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 85.6272ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'qa-session-group',
+>    sessionId: 'H3ZDcCmesbu8sFb7y4BV',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 61.8651ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 52.6944ms
+i  functions: Beginning execution of "us-central1-notifySessionChange"
+>  Session notification result: {
+>    groupId: 'qa-session-group',
+>    sessionId: '9RD3YgkbZS86vJNZNPn1',
+>    status: 'processed',
+>    notificationCount: 1
+>  }
+i  functions: Finished "us-central1-notifySessionChange" in 77.2189ms
+i  functions: Beginning execution of "us-central1-processSessionRequest"
+i  functions: Finished "us-central1-processSessionRequest" in 63.7244ms

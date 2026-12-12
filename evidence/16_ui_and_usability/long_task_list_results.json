@@ -1,0 +1,99 @@
+{
+  "commit": "ba2c4b64cbb272f30ff76642f231fad7ac7834d4",
+  "environment": "Live Firebase release on Android17 QA emulator",
+  "account": "Dedicated fictional QA C",
+  "fixturePreparation": "Create-only authenticated REST, not UI creation evidence",
+  "startedAt": "2026-12-12T00:09:04.270987+00:00",
+  "finishedAt": "2026-12-12T00:09:24.506425+00:00",
+  "uniqueTaskRowsObserved": 25,
+  "observedNumbers": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "scrollObservations": [
+    {
+      "step": 0,
+      "visibleFictionalTaskNumbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "step": 1,
+      "visibleFictionalTaskNumbers": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "step": 2,
+      "visibleFictionalTaskNumbers": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "step": 3,
+      "visibleFictionalTaskNumbers": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    {
+      "step": 4,
+      "visibleFictionalTaskNumbers": [
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ]
+    },
+    {
+      "step": 5,
+      "visibleFictionalTaskNumbers": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    }
+  ],
+  "result": "PASS",
+  "scope": "25-row list rendering, scrolling and row preservation; no large-input schedule generation in this scenario"
+}

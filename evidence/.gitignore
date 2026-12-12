@@ -1,0 +1,13 @@
+# Local private course submission artifacts contain the application's Firebase
+# client configuration. Do not publish these binaries to GitHub.
+18_release_build/*.apk
+18_release_build/*.aab
+_support/private/
+_support/render_qa/
+_support/node_modules/
+
+# Original retained locally; unrelated phone notification banner visible.
+10_study_sessions/SESSION-002_local_accepted.png
+
+# Supplemental raw recordings have not received full-frame privacy review.
+11_shared_focus_timer/synchronization/*.mp4

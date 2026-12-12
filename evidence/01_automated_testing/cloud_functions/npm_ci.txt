@@ -1,0 +1,8 @@
+﻿npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'functions_sessions@1.0.0',
+npm warn EBADENGINE   required: { node: '22' },
+npm warn EBADENGINE   current: { node: 'v24.22.1', npm: '11.19.1' }
+npm warn EBADENGINE }
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 206 packages in 2s

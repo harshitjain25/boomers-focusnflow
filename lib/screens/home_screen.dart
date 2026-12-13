@@ -9,6 +9,15 @@ import 'profile_screen.dart';
 import 'study_planner_screen.dart';
 import 'room_discovery_screen.dart';
 
+/// Prefer a non-blank profile name, then the authentication display name.
+String resolveGreetingName(String? profileName, String? authName) {
+  for (final name in [profileName, authName]) {
+    final trimmed = name?.trim();
+    if (trimmed != null && trimmed.isNotEmpty) return trimmed;
+  }
+  return 'Student';
+}
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.user});
 
@@ -113,8 +122,10 @@ class _HomeScreenState extends State<HomeScreen> {
             builder: (context, snapshot) {
               final profile = snapshot.data;
 
-              final name =
-                  profile?.displayName ?? widget.user.displayName ?? 'Student';
+              final greetingName = resolveGreetingName(
+                profile?.displayName,
+                widget.user.displayName,
+              );
 
               final weeklyMinutes =
                   profile?.availability.fold<int>(
@@ -128,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Hi, $name!',
+                    'Hi, $greetingName!',
                     style: Theme.of(context).textTheme.headlineMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),

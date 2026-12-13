@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/study_task.dart';
+import '../models/user_profile.dart';
 import '../services/earliest_deadline_scheduler.dart';
 import '../services/profile_service.dart';
 import '../services/study_task_service.dart';
@@ -11,6 +13,7 @@ import '../services/study_history.dart';
 import '../services/app_insights.dart';
 import '../services/saved_plan_service.dart';
 import '../services/schedule_explanations.dart';
+import '../services/planner_computation.dart';
 import 'course_groups_screen.dart';
 
 class StudyPlannerScreen extends StatefulWidget {
@@ -225,6 +228,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       }
 
       final now = DateTime.now();
+      final maxDailyStudyMinutes = profile?.maxDailyStudyMinutes ?? 0;
       final useHistory = _useHistory;
       final planningTasks = useHistory ? adjustFromHistory(tasks) : tasks;
       final courses = profile?.courseIds ?? const <String>[];
@@ -236,34 +240,19 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   ? '${tasks[i].title}: limited history; original estimate retained.'
                   : '${tasks[i].title}: ${tasks[i].durationMinutes} → ${planningTasks[i].durationMinutes} min (based on completed tasks).',
       ];
-      final baseline = scheduleByEarliestDeadline(
+      final computed = await compute(computePlanningSchedules, (
         tasks: planningTasks,
         availability: availability,
         now: now,
-      );
-      final needsEstimate = planningTasks.any(
-        (task) => !task.completed && task.durationMinutes <= 0,
-      );
-      final slack = needsEstimate
-          ? null
-          : scheduleByEarliestDeadline(
-              tasks: planningTasks,
-              availability: availability,
-              now: now,
-              prioritizeBySlack: true,
-            );
-      final prerequisiteAware = scheduleByEarliestDeadline(
-        tasks: planningTasks,
-        availability: availability,
-        now: now,
-        respectPrerequisites: true,
-      );
-      final boundedSearch = scheduleWithBoundedSearch(
-        tasks: planningTasks,
-        availability: availability,
-        now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
-      );
+      ));
+      if (!mounted) return;
+      final baseline = computed.baseline;
+      final slack = computed.slack;
+      final prerequisiteAware = computed.prerequisiteAware;
+      final boundedSearch = computed.boundedSearch;
+      final sensitivityResults = computed.sensitivityResults;
       Map<String, String> explanations(
         StudySchedule schedule,
         ScheduleAlgorithm algorithm,
@@ -271,6 +260,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         schedule: schedule,
         algorithm: algorithm,
         now: now,
+        maxDailyStudyMinutes: maxDailyStudyMinutes,
         tasks: planningTasks,
         breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
@@ -301,12 +291,6 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 boundedSearch.schedule.unscheduled.length,
           },
         ),
-      );
-      final sensitivityResults = runSensitivityAnalysis(
-        tasks: planningTasks,
-        availability: availability,
-        now: now,
-        breakAfterMinutes: profile?.breakAfterMinutes ?? 0,
       );
       final save = await showDialog<bool>(
         context: context,
@@ -367,6 +351,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Today and the next six days'),
+                Text(
+                  'Maximum daily study time: '
+                  '${dailyStudyLimitOptions[maxDailyStudyMinutes]}',
+                ),
                 if (useHistory) ...[
                   const SizedBox(height: 8),
                   const Text('History-adjusted estimates'),

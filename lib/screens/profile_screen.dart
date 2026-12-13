@@ -19,6 +19,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _availability = <StudyWindow>[];
   final _classBlocks = <StudyWindow>[];
   int _breakAfterMinutes = 0;
+  int _maxDailyStudyMinutes = 0;
   bool _allowGroupContact = false;
   bool _loading = true;
   bool _saving = false;
@@ -62,6 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ..addAll(profile.classBlocks);
         _allowGroupContact = profile.allowGroupContact;
         _breakAfterMinutes = profile.breakAfterMinutes;
+        _maxDailyStudyMinutes = profile.maxDailyStudyMinutes;
       } else {
         _nameController.text =
             FirebaseAuth.instance.currentUser?.displayName ?? '';
@@ -172,6 +174,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 '${_formatTime(entry.value.endMinute)}',
               ),
               trailing: IconButton(
+                tooltip:
+                    'Remove ${title.toLowerCase()} on '
+                    '${_days[entry.value.weekday - 1]} from '
+                    '${_formatTime(entry.value.startMinute)} to '
+                    '${_formatTime(entry.value.endMinute)}',
                 icon: const Icon(Icons.delete_outline),
                 onPressed: _saving
                     ? null
@@ -217,6 +224,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           availability: List.of(_availability),
           classBlocks: List.of(_classBlocks),
           breakAfterMinutes: _breakAfterMinutes,
+          maxDailyStudyMinutes: _maxDailyStudyMinutes,
         ),
       );
 
@@ -343,6 +351,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       : (value) {
                           if (value != null) {
                             setState(() => _breakAfterMinutes = value);
+                          }
+                        },
+                ),
+                const SizedBox(height: 20),
+                DropdownButtonFormField<int>(
+                  initialValue: _maxDailyStudyMinutes,
+                  decoration: const InputDecoration(
+                    labelText: 'Maximum daily study time',
+                  ),
+                  items: [
+                    for (final option in dailyStudyLimitOptions.entries)
+                      DropdownMenuItem(
+                        value: option.key,
+                        child: Text(option.value),
+                      ),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (value) {
+                          if (value != null) {
+                            setState(() => _maxDailyStudyMinutes = value);
                           }
                         },
                 ),

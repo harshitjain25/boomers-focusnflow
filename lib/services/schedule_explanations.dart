@@ -15,6 +15,7 @@ Map<String, String> explainSchedule({
   required DateTime now,
   required Iterable<StudyTask> tasks,
   int breakAfterMinutes = 0,
+  int maxDailyStudyMinutes = 0,
 }) {
   final bounded = algorithm == ScheduleAlgorithm.boundedSearch;
   final checksPrerequisites =
@@ -24,7 +25,9 @@ Map<String, String> explainSchedule({
       for (final task in tasks)
         if (task.completed) task.id,
   };
-  final dailyMinutes = bounded ? studyMinutesByDay(schedule.blocks) : null;
+  final dailyMinutes = bounded || maxDailyStudyMinutes > 0
+      ? studyMinutesByDay(schedule.blocks)
+      : const <DateTime, int>{};
   final explanations = <String, String>{};
   var previousEnd = now;
   var studyMinutes = 0;
@@ -66,12 +69,29 @@ Map<String, String> explainSchedule({
           'The plan favors more tasks first, then higher combined priority '
           '(importance: ${task.importanceLabel.toLowerCase()}, '
           'difficulty: ${task.difficultyLabel.toLowerCase()}), then more '
-          'study time, then a lighter busiest day. '
-          '${_minutes(dailyMinutes![day]!)} of study are scheduled on the day '
-          'this block starts.',
+          'study time, then a lighter busiest day.',
         );
+        if (maxDailyStudyMinutes <= 0) {
+          parts.add(
+            '${_minutes(dailyMinutes[day]!)} of study are scheduled on the day '
+            'this block starts.',
+          );
+        }
     }
     parts.add(deadline);
+    if (maxDailyStudyMinutes > 0) {
+      final days = studyPortionsByDay(block.start, block.end).toList();
+      final limit = '$maxDailyStudyMinutes-minute';
+      final totals = days.map(
+        (portion) => _minutes(dailyMinutes[portion.day]!),
+      );
+      parts.add(
+        days.length == 1
+            ? 'This day has ${totals.single} of scheduled study with a $limit daily limit.'
+            : 'This block spans ${days.length} days. The daily study totals '
+                  'are ${totals.join(', ')} with a $limit daily limit.',
+      );
+    }
 
     if (checksPrerequisites && task.prerequisiteIds.isNotEmpty) {
       final completedCount = task.prerequisiteIds

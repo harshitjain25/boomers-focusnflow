@@ -479,22 +479,22 @@ scheduleWithBoundedSearch({
   );
   final current = <ScheduledStudyBlock>[];
   final scheduledIds = <String>{};
+  final currentDailyMinutes = <DateTime, int>{};
   var states = 0;
   var hitLimit = false;
 
-  void search(DateTime nextStart, int scheduledMinutes, int studyMinutes) {
+  void search(
+    DateTime nextStart,
+    int scheduledMinutes,
+    int studyMinutes,
+    int priority,
+    int dailyLoad,
+  ) {
     if (states >= maxStates) {
       hitLimit = true;
       return;
     }
     states++;
-
-    final dailyLoad = busiestDayMinutes(current);
-
-    final priority = current.fold<int>(
-      0,
-      (sum, block) => sum + block.task.priorityScore,
-    );
 
     if (current.length > bestBlocks.length ||
         (current.length == bestBlocks.length && priority > bestPriority) ||
@@ -537,6 +537,18 @@ scheduleWithBoundedSearch({
               : studyMinutes;
 
           final block = (task: task, start: start, end: end);
+          // Update only the days affected by this block instead of
+          // rescanning the entire partial schedule at every search state.
+          final portions = studyPortionsByDay(start, end).toList();
+          var nextDailyLoad = dailyLoad;
+          for (final portion in portions) {
+            if (portion.duration.inMinutes == 0) continue;
+            final used =
+                (currentDailyMinutes[portion.day] ?? 0) +
+                portion.duration.inMinutes;
+            currentDailyMinutes[portion.day] = used;
+            if (used > nextDailyLoad) nextDailyLoad = used;
+          }
           current.add(block);
           budget?.record(block);
           scheduledIds.add(task.id);
@@ -544,7 +556,19 @@ scheduleWithBoundedSearch({
             end,
             scheduledMinutes + task.durationMinutes,
             continuedMinutes + task.durationMinutes,
+            priority + task.priorityScore,
+            nextDailyLoad,
           );
+          for (final portion in portions) {
+            if (portion.duration.inMinutes == 0) continue;
+            final remaining =
+                currentDailyMinutes[portion.day]! - portion.duration.inMinutes;
+            if (remaining == 0) {
+              currentDailyMinutes.remove(portion.day);
+            } else {
+              currentDailyMinutes[portion.day] = remaining;
+            }
+          }
           scheduledIds.remove(task.id);
           budget?.record(block, remove: true);
           current.removeLast();
@@ -563,7 +587,23 @@ scheduleWithBoundedSearch({
     }
   }
 
-  search(now, 0, 0);
+  // If the valid seed already schedules every task, its first three
+  // objective values cannot improve. Peak daily minutes cannot be lower
+  // than the average over all available local calendar days. Equality
+  // proves the final objective is also optimal, so avoid needless search
+  // (notably a large list fitting into a single study day).
+  final availableDays = {
+    for (final window in windows)
+      for (final portion in studyPortionsByDay(window.start, window.end))
+        portion.day,
+  };
+  final seedIsOptimal =
+      pending.isEmpty ||
+      (bestBlocks.length == pending.length &&
+          availableDays.isNotEmpty &&
+          bestDailyLoad ==
+              (bestMinutes + availableDays.length - 1) ~/ availableDays.length);
+  if (!seedIsOptimal) search(now, 0, 0, 0, 0);
 
   var result = initialSchedule;
   final keptInitial = identical(bestBlocks, initialSchedule.blocks);

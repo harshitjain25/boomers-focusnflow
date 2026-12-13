@@ -40,15 +40,16 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
   late final DocumentReference<Map<String, dynamic>> _groupRef;
 
-  late final Stream<DocumentSnapshot<Map<String, dynamic>>> _membershipStream;
+  late Stream<DocumentSnapshot<Map<String, dynamic>>> _membershipStream;
 
-  late final Stream<DocumentSnapshot<Map<String, dynamic>>> _detailsStream;
+  late Stream<DocumentSnapshot<Map<String, dynamic>>> _detailsStream;
 
-  late final Stream<QuerySnapshot<Map<String, dynamic>>> _membersStream;
+  late Stream<QuerySnapshot<Map<String, dynamic>>> _membersStream;
 
   late final StudySessionService _sessionService;
 
   bool _busy = false;
+  int _membershipGeneration = 0;
 
   @override
   void initState() {
@@ -72,6 +73,12 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
       auth: widget.service.auth,
     );
 
+    _bindMembershipStreams();
+  }
+
+  // The private listeners must be fresh after joining or rejoining. A
+  // previously cancelled Firestore stream may not replay its latest event.
+  void _bindMembershipStreams() {
     if (_uid != null) {
       _membershipStream = _groupRef
           .collection('members')
@@ -89,6 +96,29 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
         .limit(StudyGroup.maximumCapacity)
         .snapshots(includeMetadataChanges: true);
   }
+
+  void _refreshMembership() {
+    if (!mounted ||
+        _uid == null ||
+        widget.service.auth.currentUser?.uid != _uid) {
+      return;
+    }
+    setState(() {
+      _bindMembershipStreams();
+      _membershipGeneration++;
+    });
+  }
+
+  Widget _membershipRetry(String message, {bool loading = false}) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (loading) _loading() else _notice(message),
+      TextButton(
+        onPressed: _busy ? null : _refreshMembership,
+        child: const Text('Retry group access'),
+      ),
+    ],
+  );
 
   // ============================================
   // Messages and confirmation dialogs
@@ -134,8 +164,9 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
   Future<void> _runAction(
     Future<MembershipResult> Function() action,
-    String successMessage,
-  ) async {
+    String successMessage, {
+    bool refreshMembership = false,
+  }) async {
     if (!mounted || _busy) return;
 
     // Verify authentication using the injected instance.
@@ -152,6 +183,8 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
       if (!mounted || widget.service.auth.currentUser?.uid != _uid) {
         return;
       }
+
+      if (refreshMembership) _refreshMembership();
 
       switch (result) {
         case MembershipResult.changed:
@@ -190,6 +223,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     await _runAction(
       () => widget.service.joinGroup(widget.groupId),
       'You joined the study group.',
+      refreshMembership: true,
     );
   }
 
@@ -204,6 +238,7 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     await _runAction(
       () => widget.service.leaveGroup(widget.groupId),
       'You left the study group.',
+      refreshMembership: true,
     );
   }
 
@@ -439,11 +474,11 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _notice('Member list access is unavailable.');
+          return _membershipRetry('Member list access is unavailable.');
         }
 
         if (!snapshot.hasData) {
-          return _loading();
+          return _membershipRetry('Checking group access…', loading: true);
         }
 
         final data = snapshot.data!;
@@ -623,11 +658,11 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _notice('Private group access is unavailable.');
+          return _membershipRetry('Private group access is unavailable.');
         }
 
         if (!snapshot.hasData) {
-          return _loading();
+          return _membershipRetry('Checking group access…', loading: true);
         }
 
         final data = snapshot.data!;
@@ -731,15 +766,16 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen> {
     }
 
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+      key: ValueKey(_membershipGeneration),
       stream: _membershipStream,
 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _notice('Unable to verify your membership.');
+          return _membershipRetry('Unable to verify your membership.');
         }
 
         if (!snapshot.hasData) {
-          return _loading();
+          return _membershipRetry('Checking group access…', loading: true);
         }
 
         final membership = snapshot.data!;

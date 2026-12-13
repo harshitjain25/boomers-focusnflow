@@ -174,6 +174,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 '${_formatTime(entry.value.endMinute)}',
               ),
               trailing: IconButton(
+                tooltip:
+                    'Remove ${title.toLowerCase()} on '
+                    '${_days[entry.value.weekday - 1]} from '
+                    '${_formatTime(entry.value.startMinute)} to '
+                    '${_formatTime(entry.value.endMinute)}',
                 icon: const Icon(Icons.delete_outline),
                 onPressed: _saving
                     ? null

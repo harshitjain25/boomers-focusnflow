@@ -1,0 +1,19 @@
+{
+  "algorithm": "bounded_search",
+  "blocks": 64,
+  "uniqueTasks": 64,
+  "firstStart": "2026-12-14T15:00:00-05:00",
+  "lastEnd": "2026-12-14T16:24:00-05:00",
+  "overlaps": 0,
+  "deadlineViolations": 0,
+  "outsideWindow": 0,
+  "nonMinuteBlocks": 0,
+  "missingExplanations": 0,
+  "unscheduled": 6,
+  "gapsMinutes": [
+    10,
+    10
+  ],
+  "breakExplanationCount": 2,
+  "exampleBreakExplanation": "Fits 1 minute into your availability. The plan favors more tasks first, then higher combined priority (importance: medium, difficulty: medium), then more study time, then a lighter busiest day. 64 minutes of study are scheduled on the day this block starts. Ends 139 minutes before the deadline. A gap of at least 10 minutes precedes this block because continuing would exceed your 30-minute study limit."
+}

@@ -1,0 +1,7 @@
+Device-only trigger window started 2026-12-13T15:20:57.239180-05:00
+12-13 15:20:58.323 planner_opened
+12-13 15:21:04.225 planner_opened
+12-13 15:21:04.744 planner_opened
+12-13 15:21:07.058 plan_generated
+12-13 15:21:07.567 plan_generated
+5 matching SDK log lines. Cloud receipt requires console confirmation.
